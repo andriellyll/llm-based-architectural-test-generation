@@ -1,0 +1,1225 @@
+comment_url,comment_body,é/contém regra de design,,is_design_restriction
+https://github.com/commercetools/commercetools-sunrise-java/pull/548#discussion_r89838081,"""Instead of adding a new method with different name, why don't you override the interface method returning the most concrete class instead? I will do that for the `SelectFacet` too. And don't forget the `@Override` annotation, I just realized I missed one in `SelectFacet#withSearchResult` :grin:""",Sim,,DESIGN_RULE
+https://github.com/flightstats/hub/pull/1220#discussion_r303151721,"""I usually try to avoid calling non-static nested classes from outside the class it's defined in...it breaks encapsulation, gets confusing, and tends to indicate that responsibilities are a bit muddled.""",Sim,,DESIGN_RULE
+https://github.com/infinispan/infinispan/pull/570#discussion_r168862,"""Again, I don't see any reason for this method to be on the AdvancedCache interface. I.e. In which scenarion a user would invoke this API call directly? IMO you should move the """"applyDelta"""" method in AtomicHashMapProxy.""",Sim,,DESIGN_RULE
+https://github.com/mulesoft/mule-maven-plugin/pull/96#discussion_r138608121,"""O now I see what you did here, you can either move this tests to the test of one of the implementations and remove this class or maybe instead of using one of the implementations create an inner class StubProjectValidator extends ProjectValidator 
+ So there are no confusions what's under testing""",Sim,,DESIGN_RULE
+https://github.com/hashgraph/hedera-services/pull/5799#discussion_r1155871508,"""I do not think that we should introduce new functionality in the mono repo. Maybe you can add a matching interface in the app-spi module and the implementation in the app module.""",Sim,,DESIGN_RULE
+https://github.com/osmlab/atlas/pull/258#discussion_r229404892,"""IMO the name """"global"""" should apply to as a large a space as is reasonably expectable, in this case system-wide. If we want a JVM specific cache, then that's worth either a toggle in the `GlobalNamespaceCachingStrategy` constructor or another subclass explicitly dedicated to that.""",Sim,,DESIGN_RULE
+https://github.com/pgjdbc/r2dbc-postgresql/pull/72#discussion_r254979441,"""Probably we want to move that code into an `ExceptionFactory`, wdyt @nebhale? 
+ 
+ The issue here is that we're creating a cycle between `PostgresqlServerErrorException ` and `PostgresqlAuthenticationFailure`. I think we can take care of this during the merge.""",Sim,,DESIGN_RULE
+https://github.com/molgenis/molgenis/pull/7151#discussion_r166214499,"""I think I see what is going wrong: you are missing a 'Questionnaire extends StaticEntity' class as well as a 'QuestionnaireFactory extends AbstractSystemEntityFactory' (see developer guidelines 7.4).""",Sim,,DESIGN_RULE
+https://github.com/apache/incubator-heron/pull/1629#discussion_r93199284,"""I noticed that the difference between `componentsResource` and `componentsParallelism` method is the return type and those methods were invoked several times by subclass separately. How about we combine two methods into one method named `componentsInfo` and create a `ComponentInfoBean` so that we can  change the return type to `Map<String, ComponentInfoBean>`. I'm not sure if we already have such a bean which contains enough component's informations we might need, such as `Resource`, `Parallelism` or something else. It might be more convenient for subclass processing.""",Sim,,DESIGN_RULE
+https://github.com/AuthMe/ConfigMe/pull/66#discussion_r215016358,"""Maybe, another users want to use float, why not?
+ I am not use it, but SneakyYML allows to do this
+ Maybe, we can make `NumberPropertyType implements PropertyType<Number>` for Double, Float, Short and Byte values""",Sim,,DESIGN_RULE
+https://github.com/apache/samza/pull/413#discussion_r167957784,"""Just curious. 
+ Why do we need to have this method inside this config class?
+ I think it's odd to have a factory method inside a immutable configuration object class.
+ Does it makes sense to move this createObject outside into a factory?""",Sim,,DESIGN_RULE
+https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/1929#discussion_r546671289,"""`LibertyHttpServerTracer` extends `Servlet3HttpServerTracer`""",Sim,,NOT_DESIGN_RULE
+https://github.com/ExpediaGroup/circus-train/pull/83#discussion_r206517616,"""Seems to be a lot going on here regarding the construction of paths. Perhaps better to move into a mockable `GCPCredentialPathFactory` or similar?""",Sim,,DESIGN_RULE
+https://github.com/GoogleCloudPlatform/cloud-spanner-r2dbc/pull/131#discussion_r295872961,"""O we need it in `AutoCommitSpannerStatement` - this was going back to our discussion about whether we believed a subclass of SpannerStatement was necessary. If we omit this subclass, then SpannerStatement will need the SpannerConnection.""",Sim,,DESIGN_RULE
+https://github.com/Activiti/Activiti/pull/1294#discussion_r129832343,"""@gmalanga Please change this to Set, the interface instead of the HashSet implementation here. 
+ The same applies to all the methods.""",Não,acho que quando ta falando de interface de fora do sistema (nesse caso set/hashset) é detalhe de implementacao e nao influencia no design,NOT_DESIGN_RULE
+https://github.com/spotify/completable-futures/pull/10#discussion_r55922814,"""Logic in constructor... Move to static factory method or to use-site.""",Sim,,DESIGN_RULE
+https://github.com/apache/shardingsphere/pull/17603#discussion_r874724157,"""It looks like another `isQueryWithCipherColumn(logicTable)` exists, how about to adopt that one, and pay attention to the inheritance order on `queryWithCipherColumn` from global to table and column.""",Sim,,DESIGN_RULE
+https://github.com/yahoo/fili/pull/1003#discussion_r371511819,"""Parameters seem to be pretty closely tied to Signal Metrics. I think this should be moved onto the `SignalMetric` interface.""",Sim,,DESIGN_RULE
+https://github.com/adobe/asset-share-commons/pull/409#discussion_r288315834,"""Can this Impl and the ImageImpl be combined into an abstract class/interface so there isn't so much code duplication?""",Sim,,DESIGN_RULE
+https://github.com/spring-cloud/spring-cloud-task/pull/30#discussion_r47519593,"""Why doesn't this implement `FactoryBean`?""",Sim,,DESIGN_RULE
+https://github.com/apache/pulsar/pull/4022#discussion_r274248555,"""I don't think you need to reimplement all the primitive schema handler. 
+ 
+ the schema handler should just wrap pulsar schema. reimplementing deserialization will cause inconsistent as time goes.
+ 
+ ```
+ public class PrimitiveSchemaHandler<T> implements SchemaHandler {
+ 
+     private static final Logger log = Logger.get(PrimitiveSchemaHandler.class);
+ 
+     private final Schema<T> schema;
+ 
+     public PrimitiveSchemaHandler(Schema<T> schema) {
+         this.schema = schema;
+     }
+ 
+     @Override
+     public Object deserialize(ByteBuf payload) {
+         // we need to convert a direct mem buffer into a byte[].
+         byte[] data = ByteBufUtil.getBytes(payload);
+         return schema.decode(data);
+     }
+ 
+     @Override
+     public Object extractField(int index, Object currentRecord) {
+         return currentRecord;
+     }
+ }
+ ```""",Sim,,DESIGN_RULE
+https://github.com/apache/brooklyn-server/pull/529#discussion_r98003723,"""Don't think this should be a `JcloudsLocationCustomizer`. Yes it customises the behaviour of the location. My thinking is that `JcloudsLocationCustomizer` is not properly named though - it's too generic and anything altering the behaviour of the location matches it. Something better describing it would be `LocationLifecycleCallback`.
+ To back the above - you are not implementing any of the methods of the customiser.
+ 
+ The primary task of this interface is to return the addresses we can ssh into. A name more fitting in this description would be `LocationConnectivityResolver`, `LocationAddressResolver`.""",Não,apenas renomeações,DESIGN_RULE
+https://github.com/googleapis/gax-java/pull/387#discussion_r146403982,"""Why did you move this logic from `CallOptionsUtil` to `GrpcCallContext`?
+ When this logic was all in `CallOptionsUtil` class, it served like `CallOptions` class """"extension"""" (without actually extending the class, because extending is not possible here).
+ 
+ Now, putting and extracting custom property in `CallOptions` is a mix of non-static `withRequestParamsDynamicHeaderOption()` and static `getDynamicHeadersOption()` calls on `GrpcCallContext`. If there was an easy way to have `getDynamicHeadersOption()` also as a non-static method in `GrpcCallContext` this would be a preferable solution. But since the getter method is static, honestly it looks like it was put in `GrpcCallContext` because there was no better place for it (but this still should not mean that it is a good place for it).
+ 
+ Please consider merging `CallOptionsUtil` as is (that class can be interpreted as an imitation for `GapicCallOptions extends CallOptions`, which is impossible, since CallOptions is final). 
+ 
+ Then we can just call `CallOptionsUtil.putRequestParamsDynamicHeaderOption()` from `GrpcCallContext.withRequestParamsDynamicHeaderOption()` non-static method, or explicitly call .`withOptions(CallOptionsUtil.putRequestParamsDynamicHeaderOption())` where appropriate. 
+ 
+ `GrpcHeaderInterceptor` does not need to know about contexts, so it can (and I believe should) call `CallOptionsUtil.getDynamicHeadersOption()` directly.""",Sim,,DESIGN_RULE
+https://github.com/yahoo/fili/pull/741#discussion_r202219462,"""We should deprecate it instead. A method can only be removed from an interface if it's deprecated and should be [removed in the next major release](https://github.com/yahoo/fili#deprecated).""",Não,,NOT_DESIGN_RULE
+https://github.com/WiIIiam278/HuskHomes2/pull/308#discussion_r1103626213,"""I'd like to abstract a lot of the networking stuff to the common module for better platform support in the future. I'd like to add an abstract method of having a player send a plugin message and along with that move the PluginMessage and extending RedisMessages classes to common. 
+ 
+ Have a look at what I did with HuskTowns for inspiration: https://github.com/WiIIiam278/HuskTowns/tree/master/common/src/main/java/net/william278/husktowns/network
+ 
+ While arguably a little out of scope for this PR, I'd rather do this work _with_ or alongside this PR in one go to avoid redigging up this code later""",Sim,,DESIGN_RULE
+https://github.com/palantir/hadoop-crypto/pull/77#discussion_r118756629,"""the SeekableCipherFactory is dangerous. would either remove the method that does generates key-material, or rename it to getCipherWithGeneratedKeyMaterial, or make the key material an `Optional<>` parameter.""",Sim,,NOT_DESIGN_RULE
+https://github.com/checkstyle/checkstyle/pull/4292#discussion_r113167431,"""See my comments at https://github.com/checkstyle/checkstyle/issues/3607#issuecomment-291342875
+ 
+ > > our naming notation that Check class should be """"*Check"""".
+ 
+ > We dropped this convention in test's CheckUtil because it missed out on our own checks that end with Holder instead of Check.
+ I think checking the class' inheritance is enough, who cares what it is named especially for 3rd party checks.
+ 
+ Please change this to do a check on class inheritance instead.
+ Since this is for 3rd party checks, we can't assume package or class name will make sense.
+ 
+ Please look at test code which does similar at
+ https://github.com/checkstyle/checkstyle/blob/ed5d4d98da5963b658eafaaa3aaee98ba989db65/src/test/java/com/puppycrawl/tools/checkstyle/internal/CheckUtil.java#L146
+ https://github.com/checkstyle/checkstyle/blob/ed5d4d98da5963b658eafaaa3aaee98ba989db65/src/test/java/com/puppycrawl/tools/checkstyle/internal/CheckUtil.java#L199
+ 
+ Maybe we may want to consider moving those utility methods to production, then along with your changes, all 3rd party libraries will be able to recognize and identify our modules by type atleast.""",Sim,,NOT_DESIGN_RULE
+https://github.com/hashgraph/hedera-services/pull/1303#discussion_r621498057,"""Thanks for adding some documentation.
+ 
+ I see that the class is non-final, yet the documentation doesn't give me any idea as to whether this is intentional or not. I don't want to see a comment that says something like """"This class is non-final so it can be extended"""", but rather something like """"This base class does X. Subclasses should override X, Y, and Z to implement ABC"""". Something with more meat to it. Or, if the class is not meant to be extended, lets forbid it by making the class final.
+ 
+ Another thought is that you can probably run the comment out to 80 chars instead of breaking at 60 or so.""",Não,"não da uma sugestao definitiva, é condicional",NOT_DESIGN_RULE
+https://github.com/apolloconfig/apollo/pull/3677#discussion_r633032242,"""Writing the `DeferredLogUtil.xxx` statements in many places don't seem like a very good way since it adds duplication and developer would probably forget to call this method in the future.
+ 
+ How about we wrap the original logger so that we don't need to duplicate the log statements? e.g.
+ 
+ ```java
+ private static final Logger logger = DeferredLogger.wrap(LoggerFactory.getLogger(DefaultConfig.class));
+ ```
+ 
+ or even
+ 
+ ```java
+ private static final Logger logger = DeferredLoggerFactory.getLogger(DefaultConfig.class));
+ ```""",Sim,,DESIGN_RULE
+https://github.com/smallrye/smallrye-config/pull/275#discussion_r404959705,"""Yes, I think it would be better.
+ 
+ We already use a `Factory` pattern for `SmallRyeConfig`. Might as well do it here as well to keep it consistent.""",Sim,,DESIGN_RULE
+https://github.com/TeamNewPipe/NewPipeExtractor/pull/230#discussion_r363273428,"""Yeah, you could add `obtainErrorMessage` to the base `Info` class and make it return `null` by default. When extractors override it, they can return a `String` to indicate there was an error or return null otherwise (as you did with youtube).""",Sim,,DESIGN_RULE
+https://github.com/JetBrains/jetpad-projectional-open-source/pull/237#discussion_r60304200,"""It is intended to be cell-specific position object. Like integer for text cell, Xpath for a DOM element etc. I expect 1-1 relationship between cell class and position type. It is possible to make it generic, but SelectionListener would expose Seelection<?,?> anyway. 19 Апр 2016 г. 20:35 пользователь """"Timur Zambalayev"""" < notifications@github.com> написал:  > In > projectional/src/main/java/jetbrains/jetpad/projectional/selection/Selection.java > https://github.com/JetBrains/jetpad-projectional/pull/237#discussion_r60275176 > : >  > > - \* distributed under the License is distributed on an """"AS IS"""" BASIS, > > - \* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. > > - \* See the License for the specific language governing permissions and > > - \* limitations under the License. > > - */ > >   +package jetbrains.jetpad.projectional.selection; > >   + > >   +import jetbrains.jetpad.cell.Cell; > >   + > >   +public class Selection { > > -  public final Cell start; > > -  public final Object startPosition; > > -  public final Cell end; > > -  public final Object endPosition; > >   + > > -  public Selection(Cell start, Object startPosition, Cell end, Object endPosition) { >  > What will we have in startPosition and endPosition? Objects of what class? > Why is it Object? >  > — > You are receiving this because you authored the thread. > Reply to this email directly or view it on GitHub > https://github.com/JetBrains/jetpad-projectional/pull/237/files/2628f5e56358c5e0e6538e95dd47cb1edce4d388#r60275176""",Sim,,DESIGN_RULE
+https://github.com/apache/storm/pull/1184#discussion_r55715681,"""is DaemonCommon going to be a interface that needs to be implemented by all Storm daemons? If so we need to move this file one directory up""",Sim,,DESIGN_RULE
+https://github.com/apache/pulsar/pull/2452#discussion_r213037262,"""While it might not be required for JDBC integration, in this interface we should support the notion of nested objects. 
+ I'd suggest to try to mimic the interface of `JsonObject` : https://docs.oracle.com/javaee/7/api/javax/json/JsonObject.html""",Sim,,DESIGN_RULE
+https://github.com/gentics/mesh/pull/1358#discussion_r852709629,"""We should avoid this cast (I saw the same cast in the other bootstrap initializer implementation).
+ Maybe we should move method HazelcastInstance getHazelcast(); from interface OrientDBClusterManager to ClusterManager and use that here and in the other bootstrap initializer implementation to get the Hazelcast instance?""",Sim,,DESIGN_RULE
+https://github.com/typetools/checker-framework/pull/1107#discussion_r104737663,"""This is only the implementation for systems where the invariant annotation is bottom.  If it is some other annotation, then a type is has the invariant annotation if the lower bound annotation is a subtype of (or equal to) the invariant annotation and the upper bound is a super type of (or equal to) the annotation.  
+ 
+ By making this method abstract, it forces future subclasses to implement this method.""",Sim,,NOT_DESIGN_RULE
+https://github.com/deephaven/deephaven-core/pull/953#discussion_r682928289,"""Are you sure you don't want this to be a `TableExport` (or the like)? It could implement TableOperations and feels very congruent to your immutables interface.""",Sim,,DESIGN_RULE
+https://github.com/AzureAD/azure-activedirectory-library-for-android/pull/736#discussion_r92708906,"""Are we expecting there will be subclass inheriting from the HttpEvent? if not, make it final.  #Resolved""",Sim,,DESIGN_RULE
+https://github.com/apache/shardingsphere/pull/21194#discussion_r979786743,"""It should not implements `InventoryIncrementalJobItemContext`, `PipelineJobItemContext` could be used""",Sim,,DESIGN_RULE
+https://github.com/temporalio/sdk-java/pull/616#discussion_r694351772,"""This should be private or it should be relocated into `io.temporal.internal.common.converter`. It's not intended for app developers.""",Sim,,DESIGN_RULE
+https://github.com/SonarSource/sonar-python/pull/244#discussion_r303299700,"""I believe that we could avoid exposing `getNewHighlighting` by extracting the 3 lines above in a method which would be defined in `PythonHighlighter`.""",Sim,,DESIGN_RULE
+https://github.com/datastax/java-driver/pull/1250#discussion_r289427459,"""That's right, for now i've only done this for Entity as there's no Dao interface-level annotations yet (that I know of).
+ 
+ There may be an exception or two, such as the class-level `@CqlName` on an entity, which I think we would not want to inherit.""",Sim,,NOT_DESIGN_RULE
+https://github.com/reactor/reactor-core/pull/2218#discussion_r445427183,"""should we deprecate the next/complete/error methods in favor of the emit ones? contrary to `MonoSink`, these don't seem to provide more value / guidance to the user. (on `MonoSink` the methods help you respect the mono contract). cc @reactor/core-team""",Sim,,DESIGN_RULE
+https://github.com/Azure/azure-iot-sdk-java/pull/1143#discussion_r588376599,"""We thought about this, however the class can be inherited and we didn't want to limit the ability to set the variable in the super class only. So, when thinking of that we decided that we should do it per member so we can get meaningful warnings in the future if we add a private member for example.""",Sim,,DESIGN_RULE
+https://github.com/netty/netty/pull/2554#discussion_r13537677,"""Should this extend ThreadLocal and override all methods ?""",Sim,,DESIGN_RULE
+https://github.com/CodelyTV/java-ddd-skeleton/pull/60#discussion_r520393012,"""I think a better approach would be to create an `EmailValidator` interface to not contaminate our domain with this dependency, but I tried to do it and I didn't manage to inject the implementation into this abstract class. Is it possible to do it?""",Sim,,DESIGN_RULE
+https://github.com/TerraFirmaCraft/TerraFirmaCraft/pull/2271#discussion_r1057977631,"""For these methods (ones which rotate `NORTH`, `SOUTH`, `EAST`, and `WEST`, and on blocks that inherit `DirectionPropertyBlock`, (`SheetPileBlock`, `CreepingPlantBlock`, also for `KelpTreeBlock`), could you delegate these to a static method in `DirectionPropertyBlock` ? As it's a fair amount of duplicated code otherwise.""",Sim,,DESIGN_RULE
+https://github.com/bisq-network/bisq/pull/3562#discussion_r344450826,"""This leads to data structure inconsistency in the event that two consumers listen for the same Payload type and one consumer calls into this function to remove the data. It also breaks encapsulation having the consumers know about the internals of the P2PDataStore. This isn't perfect now, anyway, but moving towards a model where P2PDataStore is private to P2PService may be a good goal.
+ 
+ It seems like a cleaner way to do the same thing would be to have the P2PDataStore validate each stored entry prior to becoming """"active"""" or signaling listeners. The ProtectedStorageEntry and/or payload could implement an interface that would do this check and remove the data before it was every available for consumers.
+ 
+ Is that what you were thinking with the """"generic validation method""""? Doing this would dovetail well with my existing refactoring and I can probably try it out and see how it looks. I think it would give a lot more flexibility for the future if there are certain Entrys or Payloads that we need to purge but made it past prior validation. Here is just one example I found while testing:
+ https://github.com/bisq-network/bisq/blob/0ab156f2496d1dda2dd0543b9653bdd126280f76/p2p/src/test/java/bisq/network/p2p/storage/payload/ProtectedMailboxStorageEntryTest.java#L96-L109""",Sim,,DESIGN_RULE
+https://github.com/dimagi/commcare-android/pull/2144#discussion_r331095630,"""Slight nitpick / style point - It's a tradeoff of 'correctness' v. verbosity, but patterns like this kind of defeat the point of the interface/inheritance structure. 
+ 
+ I think the """"Java"""" way to do this would be to make a new interface for References (like """"MetadataSupportedReference"""") which instead of returning the headers raw would return the Released On Date directly, and then do (if ref instanceof MetadatasupportedReference) { ref.getReleasedOnDate()}
+ 
+ That keeps the HTTP-centric code in the HTTP centric class and lets another reference extend this same behavior without needing to modify the locations where the behavior is relied upon.""",Sim,,DESIGN_RULE
+https://github.com/tensorflow/java/pull/5#discussion_r355207954,"""Stronger type bound for DataType, `<T extends TType>`.""",Sim,,DESIGN_RULE
+https://github.com/hibernate/hibernate-search/pull/1727#discussion_r216302090,"""Do we really want to use the impl in this class, given we have an interface?""",Sim,,DESIGN_RULE
+https://github.com/infinispan/infinispan/pull/1669#discussion_r3201930,"""I wonder whether it would be neater to have a `TotalOrderCommitCommand` and a `CommitCommand`, instead of cramming logic from both into the same command and have an extra reference to the configuration. The command factory could decide, based on `configuration.transaction().transactionProtocol().isTotalOrder()`.""",Sim,,DESIGN_RULE
+https://github.com/hibernate/hibernate-orm/pull/3332#discussion_r409576346,"""> @sebersole, do you have an opinion on this?
+ 
+ @gbadner I prefer dedicated integration contracts (`TypeContributor`, e.g.) rather than generic ones (`Integrator`).  Here, I'd actually even consider defining a contract for listener registration as well rather than relying on the generic `Integrator`.  Something like:
+ 
+ ```
+ interface EventSystemContributions {
+     <T> void registerEventType(EventType<T> type);
+ 
+     <T> void prependListener(EventType<T> type, T listener);
+     <T> void appendListener(EventType<T> type, T listener);
+ 
+     void registerDuplicationStrategy(DuplicationStrategy strategy);
+     void registerDuplicationStrategy(EventType type, DuplicationStrategy strategy);
+ }
+ 
+ interface EventSystemContributor {
+     void contribute(EventSystemContributions target);
+ }
+ ```""",Sim,,DESIGN_RULE
+https://github.com/opensearch-project/OpenSearch/pull/3454#discussion_r899422281,"""@reta marking `getRelativeTimeInMillis()` as deprecated while still abstract and forcing child classes to implement it because there is no path forward to implement, does not make sense to me. Deprecation is not inherited in java so if you deprecate `getRelativeTimeInMillis()`  in `SearchContext` and you have subclass `MySearchContext` which extends `SearchContext` and you call  `getRelativeTimeInMillis()` on `MySearchContext` it won't be marked as deprecated which somehow breaks  Liskov substitution principle because the behavior of compiler will change if you have your variable defined as  `SearchContext` vs `MySearchContext`, what do you think ? I don't see strong reason to deprecate this.""",Sim,,NOT_DESIGN_RULE
+https://github.com/spring-projects/spring-security/pull/8732#discussion_r443761550,"""> This looks like it would fail if there isn't a bean by that name and type or if there is more than one bean of this type
+ 
+ `OAuth2ClientRestOperationsPostProcessor` defined in `OAuth2ClientConfiguration` will register the `@Bean` using `OAuth2ClientBeanNames.REST_OPERATIONS` so it won't fail. It's expected to be registered.
+ 
+ > Is there a reason you think we should use a bean name here?
+ 
+ I thought this is what we decided on, as per [comment](https://github.com/spring-projects/spring-security/issues/5607#issuecomment-615496025)
+ 
+ Furthermore, an application may register one or more `RestOperations` `@Bean` so we need to ensure we pick up the correct `RestOperations` `@Bean` to be used for the client flows - hence the use of bean name.
+ 
+ Also, see tests in `OAuth2ClientConfigurationTests`  starting at `loadContextWhenPostProcessedThenRestOperationsRegistered()` which demonstrates that the `@Bean` is registered by default and how a user could override the `@Bean`""",Sim,,NOT_DESIGN_RULE
+https://github.com/DSpace/DSpace/pull/7962#discussion_r721553770,"""I'm not sure I agree. It seems like if Entity Type *must be inherited* via the Collection's `dspace.entity.type`, then that means there should no longer be a way for Items to be built with a different Entity Type (than the one specified in the Collection).  So, moving this from `ItemBuilder` to `CollectionBuilder` makes sense...entity must be specified at the Collection level.""",Sim,,DESIGN_RULE
+https://github.com/hazelcast/hazelcast-jet/pull/2098#discussion_r420053549,"""Already extending `CommonElasticSourcesTest`, which has subclasses not using cluster.
+ 
+ Ideally the functionality of `TestInClusterSupport` should be provided as JUnit `@Class` rule.""",Sim,,DESIGN_RULE
+https://github.com/java-operator-sdk/java-operator-sdk/pull/324#discussion_r564717408,"""The  `generateCRD` method only makes sense for `TypeElement` annotated with `CRD`.
+ Currently this is only enforced by the value of `@SupportedAnnotationTypes`. As, this is something that will definitely change moving forward it might be a good idea to actually guard it with code.""",Não,,DESIGN_RULE
+https://github.com/broadinstitute/gatk/pull/601#discussion_r34072877,"""Moved to interface""",Sim,,NOT_DESIGN_RULE
+https://github.com/scalecube/scalecube-services/pull/158#discussion_r95057636,"""Also I don't think it is totally good idea to expose from this interface Transport, btw the same is true about Cluster also. It seems a little bit awkward that ServiceRegistry interface exposes Cluster/Transport - it's like you have a pretty messy abstraction of service registry itself.""",Sim,,DESIGN_RULE
+https://github.com/apache/druid/pull/1728#discussion_r39915470,"""@guobingkun I'm not too worried about IndexMerger/IndexMaker duplication in this PR, basic problem here is to really avoid creating that static injector. That said, if we do end up creating a static one then it would make sense to create it only in one class and use in other.  @gianm agree with your ordering, will try to make methods in Index[Maker/Merger] non-static.""",Sim,,DESIGN_RULE
+https://github.com/dotCMS/core/pull/11951#discussion_r123117704,"""If we are going to use Constants it would be good to encapsulate somewhere, for instance a ContentConstants, ContentMap can implements it.""",Sim,,DESIGN_RULE
+https://github.com/DataDog/dd-trace-java/pull/212#discussion_r166174933,"""We just merged #213 which adds a new abstract parent for instrumentation to use.  Please rebase from master and change your new instrumentation to instead `extends Instrumenter.Configurable`, add a constructor that defines some useful names for this instrumentation and also add an override similar to what I did for [kafka](https://github.com/DataDog/dd-trace-java/blob/master/dd-java-agent/instrumentation/kafka-clients-0.11/src/main/java/datadog/trace/instrumentation/kafka_clients/KafkaConsumerInstrumentation.java#L45-L48) so that it is disabled by default.  This will allow folks to test it for a while if they desire.  At a later release we can then remove that and enable it by default.""",Sim,,DESIGN_RULE
+https://github.com/yahoo/fili/pull/797#discussion_r221743842,"""I suggest you looking at the very last comment at the bottom before going through this one.
+ 
+ Given that there are optional parameters in this constructor, we should have a separate constructor that accept only required Filter fields and defaults all the optional ones by calling this constructor. That will avoid API callers from doing some """"confusing"""" calls like `BoundFilter(..., false, false, ...)`
+ 
+ Lets use default values for optional parameters in accordance with the default-spec in http://druid.io/docs/latest/querying/filters.html#bound-filter in the new constructor""",Sim,,DESIGN_RULE
+https://github.com/spring-projects/spring-boot/pull/23990#discussion_r606044379,"""Since `MongoClientSettings` is shared by both the [reactive](https://github.com/spring-projects/spring-boot/blob/master/spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/mongo/ReactiveMongoClientFactory.java#L39) and [blocking](https://github.com/spring-projects/spring-boot/blob/master/spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/mongo/MongoAutoConfiguration.java#L54) client this allows the listeners to be shared by both flavors.""",Sim,,NOT_DESIGN_RULE
+https://github.com/idempiere/idempiere/pull/694#discussion_r636745161,"""WPreference extends WQuickEntry and have its own protected jbInit method. Therefore, if you change WQuickEntry's jbInit method to protected, you MUST rename it to something else, otherwise it will break WPreference.""",Sim,,DESIGN_RULE
+https://github.com/vaadin/flow/pull/396#discussion_r58208254,"""![MAJOR](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/severity-major.png) Annotate the """"Component"""" interface with the @FunctionalInterface annotation [![rule](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/rule.png)](https://sonar.projects.vaadin.com/coding_rules#rule_key=squid%3AS1609)""",Não,,NOT_DESIGN_RULE
+https://github.com/firebase/FirebaseUI-Android/pull/342#discussion_r82692005,"""Would it be better if each provider had a subclass of this?  so `new GoogleIdpConfig.Builder().build()`, etc.  This way you have more control over provider differences.  For example doesn't look like you're supporting Twitter scopes so that builder would not have `setScopes()`.  It would also hide the `GOOGLE_PROVIDER` and other Strings from the dev.  This one is up to you, I can see arguments both ways.""",Sim,,DESIGN_RULE
+https://github.com/fair-acc/chart-fx/pull/326#discussion_r537365015,"""Is this new interface really necessary? As an alternative: would it be an option to derive a new event type from 'UpdateEvent` e.g. `IOhlEvent' and -- as an API contract -- to put the IOhlcvItem to the event's payload? The rationale is to minimise the number of public API/interface definitions that need to be maintained long-term...  in any case, am open for discussion.""",Sim,,DESIGN_RULE
+https://github.com/temporalio/sdk-java/pull/1645#discussion_r1103312963,"""Great! Then I'm actually making this class final. There is just no reason to extend this class rather than implements the interface.""",Sim,,DESIGN_RULE
+https://github.com/apache/hudi/pull/1149#discussion_r374512864,"""I was trying to generalize the existing interface, since what we are doing here is not userdefined anyway.. 
+ 
+ >but it might be best to avoid a breaking change since it's simple in this case ?
+ 
+ this is also fair.. so we can leave the current interface as is and you can just extend/implement it.""",Sim,,DESIGN_RULE
+https://github.com/ota4j-team/opentest4j/pull/26#discussion_r88222838,"""I think we should separate `TestFixture` and related interfaces/classes that will be used by multiple testing frameworks from the mechanism to """"register"""" a fixture because the latter is bound to be framework-specific (as in the Javadoc). What do you think?""",Sim,,DESIGN_RULE
+https://github.com/vaadin/flow/pull/5477#discussion_r276630799,"""![MINOR](https://sonarsource.github.io/sonar-github/severity-minor.png 'Severity: MINOR') """"execute"""" is defined in the """"Command"""" interface and can be removed from this class. [![rule](https://sonarsource.github.io/sonar-github/rule.png)](https://sonar.projects.vaadin.com/coding_rules#rule_key=squid%3AS3038)""",Sim,,DESIGN_RULE
+https://github.com/miso-lims/miso-lims/pull/1076#discussion_r135826482,"""I agree that QualityControllable's type parameter is not useful as is, evidenced by using a wildcard on every consumption of it. Two ways to fix:
+ 
+ * Make QC generic `QC<T extends QualityControllable>` so the QualityControllable's type parameter can be useful
+ * Make the relationship unidirectional (remove `getEntity` method from `QC`), at which point the QualityControllable interface probably isn't useful anymore. It seems this method isn't really useful anyway. It saves a couple methods from requiring an additional parameter, but if you're working with a QC in Java code then you already know what entity it belongs to anyway
+ 
+ Out of scope, but QCs could probably also be stored in one DB table and use one Java class""",Sim,,DESIGN_RULE
+https://github.com/CorfuDB/CorfuDB/pull/1770#discussion_r263964668,"""Yep, I just try to avoid leaking abstractions. If I use some class I want to use its API. I prefer to avoid extracting underlying data structures and use them directly.""",Sim,,NOT_DESIGN_RULE
+https://github.com/vaadin/flow-components/pull/845#discussion_r622110657,"""![BLOCKER](https://sonarsource.github.io/sonar-github/severity-blocker.png 'Severity: BLOCKER') Remove this """"clone"""" implementation; use a copy constructor or copy factory instead. [![rule](https://sonarsource.github.io/sonar-github/rule.png)](https://sonar.projects.vaadin.com/coding_rules#rule_key=squid%3AS2975)""",Sim,,DESIGN_RULE
+https://github.com/Wynntils/Artemis/pull/1005#discussion_r1068807846,"""By tradition, when we have abstract events, we have put the concrete subclasses as static inner classes. I think it is kind of a nice pattern to follow, so you'd get a `TotemEvent.Activated` instead, etc.""",Sim,,DESIGN_RULE
+https://github.com/datastax/java-driver/pull/1032#discussion_r195860500,"""This leaks Typesafe Config through the public API (parameter of a public method in an `api.*` package).
+ 
+ More generally, `ProgrammaticDriverConfigLoader` only works with Typesafe config, so I think we should either:
+ 
+ a. extract an interface that has the `withXxx` methods and works with any `DriverConfigLoader`, but that's kind of hard given how generic the latter is.
+ b. make programmatic configuration an internal-only thing.
+ 
+ I'm leaning towards b, having the ability to change options programmatically is an implementation-dependent thing.""",Sim,,DESIGN_RULE
+https://github.com/powsybl/powsybl-core/pull/1947#discussion_r871120695,"""> It would be better to have classes for faults: we will never want to have alternative implementations --> I thin we can promote the `AbstractFault` to `Fault` :)
+ 
+ After thinking again: not necessary after all.
+ Interface is fine as long as:
+ - we have an enum telling the type of the implementation
+ - we remove info specific to an implementation from the interface (proportional location)
+ 
+ If we go for a class, it will be a little strange since it should not be instantiable, and we will need to provide a dummy implementation for `getType` (or make it abstract, bu then we have a naming issue with checkstyle rules).""",Sim,,NOT_DESIGN_RULE
+https://github.com/apache/calcite/pull/1127#discussion_r283076511,"""pls make all constructors package-private for now. Until API is stable people should use `KafkaTableFactory` only.""",Sim,,DESIGN_RULE
+https://github.com/hyphanet/fred/pull/198#discussion_r13841821,"""@bertm : I am strongly for using existing interface infrastructure and therefore also considered using the Set interface. But it would add a LOT of functions which the code which uses this class does not need, and I didn't want to write a total bloat of a class. If someone needs the Set interface, it can easily be added as the class probably already uses function names which are consistent with it. I will check the functions again to make sure that they would conform to the Set interface.""",Sim,,NOT_DESIGN_RULE
+https://github.com/netty/netty/pull/3516#discussion_r26848501,"""@buchgr now that we're adding a side-effect to `Http2Connection.goAwaySent` and `Http2Connection.goAwayReceived`, we should document it in the interface.""",Não,,NOT_DESIGN_RULE
+https://github.com/kolmafia/kolmafia/pull/293#discussion_r760402127,"""(and Token extends Range)""",Sim,,DESIGN_RULE
+https://github.com/vaadin/flow-components/pull/3046#discussion_r858445664,"""I'm in general a bit puzzled about what's going on here, specifically why `TreeGrid` and `HierarchicalDataCommunicator` have their own logic for generating default keys.
+ 
+ For `Grid`, `DataCommunicator` has a `KeyMapper` that generates an increasing number as unique key for each item. Also data communicator will ensure that key mapper gets cleaned up when data is removed.
+ 
+ For `TreeGrid`, `HierarchicalDataCommunicator` requires you to provide a unique key provider. This key provider is then used in a custom key mapper that extends from `KeyMapper` and uses the unique key provider to generate keys. Now we change the unique key provider to use an increasing number as key - which is the same thing the regular `KeyMapper` would have done. 
+ 
+ Why aren't we just using the default `KeyMapper` in `HierarchicalDataCommunicator`? The benefit here would be that we don't need to keep two maps of keys (one in `KeyMapper`, and one in `TreeGrid`). And the map in `KeyMapper` actually gets cleaned up when data changes, while the one that is being introduced here would just keep growing.""",Sim,,DESIGN_RULE
+https://github.com/telstra/open-kilda/pull/3604#discussion_r455824826,"""No... the idea here is to reset internal monitor state (ISL can reenter operational state), so you must not use any global monitor instances, you must create all of them here.""",Não,,DESIGN_RULE
+https://github.com/apache/druid/pull/910#discussion_r21504015,"""This is a very dangerous change.  Previously, a `ResourceHolder` could only be either a `ResourceHolder` or a `Closeable` and would always represent the requirement that the object be closed.  By adding the `Supplier` interface, you are allowing this to be cast to a `Supplier` and then used from there, effectively losing the fact that it can and **_must**_ be closed in order to be correctly used.  Please revert this.""",Sim,,DESIGN_RULE
+https://github.com/xwiki/xwiki-platform/pull/928#discussion_r232239006,"""Does this really need to be public ? I would keep that as an internal refactoring interface.
+ 
+ If a public interface it's really not in the right place since there is nothing related to refactoring in it.""",Sim,,DESIGN_RULE
+https://github.com/ExpediaGroup/styx/pull/219#discussion_r205052168,"""I am skeptical about `? extends StyxObservable<? extends U>` bit. Due to some technical limitations, we don't intend `StyxObservable` to be extendable (although it is implemented by a package private subclass).
+ 
+ But the above annotation suggests that it is OK to provide a mapping function that provides `StyxObservable` subclasses. Perhaps the function signature needs to be just: 
+ 
+ `Function<? super T, StyxObservable<? extends U>> transformation`
+ 
+ In fact this remark probably applies to all instances where this pattern is repeating.""",Sim,,DESIGN_RULE
+https://github.com/apache/brooklyn-server/pull/285#discussion_r77455765,"""Minor: Doesn't make sence to have a builder for an implementation in the interface.""",Sim,,DESIGN_RULE
+https://github.com/dcm4che/dcm4che/pull/1210#discussion_r905122228,"""I don't mind the change that much. I doesn't affect the client at all anyways, so it's your decision.
+ But I would maybe suggest a larger refactoring. Maybe replace this abstract class with an interface, or something like that.""",Sim,,NOT_DESIGN_RULE
+https://github.com/vaadin/flow/pull/4014#discussion_r184340176,"""`C` is indirectly `Serializable` through `extends Component`.
+ 
+ For `T`, we don't want to make it an explicit requirement even though it's highly recommended. `AbstractField` and `AbstractCompositeField` are mostly intended for use by applications, and we don't want to make things needlessly complicated for applications where serializability is not a requirement. This is in line with the principle we're using with e.g. `Grid` item types as well.""",Sim,,DESIGN_RULE
+https://github.com/apache/helix/pull/770#discussion_r380874975,"""As I explained, the issue was trying to
+ 
+ > cast superclass to subclass which is not allowed
+ 
+ I had to override so that these setters return an instance of HelixZkClient.ZkClientConfig instead of RealmAwareZkClientConfig. I suggest thinking more carefully about the return types and their inheritance relationships.""",Sim,,DESIGN_RULE
+https://github.com/apache/cassandra/pull/1321#discussion_r752451114,"""What I'm trying to do, in the absence of any improvements introduced by CASSANDRA-15234, is trying to keep the public fields in the class used to parse yaml used exclusively for that, parsing yaml. That way we don't have any other class besides `Config` constantly having to choose between using the public attributes and their setters. That ways any class around trying to change the config properties for guardrails has to do so through the setters on `GuardrailsConfig`, where there aren't any exposed attributes. The attributes in `GuardrailsOptions` are exposed, sure, but once we have built our `GuardrailsConfig` changing those doesn't have any effect.
+ 
+ Those setters in `GuardrailsConfig` are trying to avoid the problem of duplicated config validation that we usually have. Very commonly we have a validation done in `DatabaseDescriptor` when we read the yaml, and another validation in the JMX-exposed setters in classes like `StorageService` and such. Those two validations are commonly repeating the same checks, and there is a risk that we miss the proper checks in one of the places. 
+ 
+ For example, let's see the checks for validating `conf.track_warnings.coordinator_read_size`. We have one set of validation checks in [`TrackWarnings.LongByteThreshold#validate`](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/config/TrackWarnings.java#L62-L70) that is used when parsing yaml. This method ensures that the property is positive and that it's not greater that the abort threshold. Similar checks are done in [`StorageService#setCoordinatorLargeReadWarnThresholdKB`](https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/service/StorageService.java#L6221-L6227), but this time we miss the check for verifying that the warn threshold isn't greater than the abort threshold. As a result, a user can set a warn threshold that is greater than the abort threshold through JMX, but not through the yaml config. And that's not the first time that we find differences between JMX and yaml validation. I'm trying to avoid these type of problems caused by duplicated validation by centralizing validation on the config setters, and it would be ideal to do so without leaving exposed attributes that allow to accidentally ignore those setters.
+ 
+ Of course I'd be happy to combine both `GuadrailsOptions` and `GuardrailsConfig` into a single class if we were able to keep the attributes private, with the proper casing and with annotations defining the property names in the yaml, as we'd do with Jackson. But I think we don't have that option available, is this right? Is this something that is going to be done in CASSANDRA-15234?""",Sim,,NOT_DESIGN_RULE
+https://github.com/apache/commons-rdf/pull/24#discussion_r81655494,"""Rather than naming those interfaces """"TripleLike"""", it may be more useful to be upfront that Commons RDF is based on Generalised RDF by naming them GeneralisedTriple or similar. Ie, to support Jena as a lowest common denominator, the basic entity isn't an RDF-1.1 Triple but a Generalised Triple (assuming that means `<RDFTerm, RDFTerm, RDFTerm>` for the three positions but not familiar with Jena so not sure if the predicate is restricted to `BlankNodeOrIRI` or `IRI`).  One issue with potential uptake of Commons RDF in the community would be to make sure that users could structure their code to avoid the generics arguments that are unnecessary in almost all cases. Ie, if users know that their code cannot accept or deal with Generalised RDF, they should have a simple way of saying that in their APIs, leaving any conversion/reification to the small percentage of users who need Generalised RDF.  I am not yet clear on why `Triple` cannot inherit from `TripleLike<BlankNodeOrIRI, IRI, RDFTerm>`. Ie, I don't see why another heirarchy, for `RDFTripleLike`, needs to be created for the typical RDF user to work through rather than just subinterfacing Triple onto GeneralisedTriple with a different set of generics arguments.""",Sim,,DESIGN_RULE
+https://github.com/apache/iceberg/pull/73#discussion_r248040856,"""> I think better would be that instead of caching the FileIO object and trying to maintain its state, we should just make a new one with the most up to date metadata every time it's needed to write something.
+ 
+ Yes, that sounds reasonable.
+ 
+ > Meaning, add an interface on top of TableMetadata?
+ 
+ Yeah. That's what we've done with the rest of the API to avoid exposing implementation details. I'd prefer to avoid adding one, though. I like the idea of refreshing FileIO better.""",Sim,,DESIGN_RULE
+https://github.com/palantir/docker-compose-rule/pull/304#discussion_r316291335,"""Yeah, it looks that way. My big worry is about all the duplication of common builder helper methods in 3 places - I'm wondering whether there is any way we can not repeat them using interface default methods or something similar.""",Sim,,DESIGN_RULE
+https://github.com/scalecube/scalecube-services/pull/711#discussion_r392621685,"""Leave `Microservices` as it was. If u need references to some parts of `Microservices` during some phases in external pluggable 3party components => then expose those _microservices parts_ via `Microservices.Context` (inner `public`  interface, implementation is inner `private static`).""",Sim,,DESIGN_RULE
+https://github.com/apache/incubator-uniffle/pull/383#discussion_r1038149403,"""Could we add an interface `supportPending` for storageManager?""",Sim,,DESIGN_RULE
+https://github.com/quarano/quarano-application/pull/124#discussion_r485465520,"""Yes, that could be useful. But shouldn't it be better separated from the client interface?""",Sim,,DESIGN_RULE
+https://github.com/FoundationDB/fdb-record-layer/pull/276#discussion_r248067550,"""I think it would make more sense if the """"evolvedFileDescriptor"""" were another field on the `RecordMetaDataBuilder` and then it would be added with another `setEvolvedFileDescriptor` method. (This I think would also simplify the number of methods here.)
+ 
+ I think the most straightforward way of doing that would require that `setEvolvedFileDescriptor` be called before calling `setRecords`, which isn't the greatest contract, but maybe is fine. I think we already require it for the dependencies.""",Sim,,DESIGN_RULE
+https://github.com/wso2/product-is/pull/1251#discussion_r118873186,"""Use the interface instead of concrete class""",Sim,,NOT_DESIGN_RULE
+https://github.com/strongbox/strongbox/pull/414#discussion_r156048209,"""Similar to my comment regarding not having to have separate packages called `org.carlspring.strongbox.*.interface`, we should avoid having `org.carlspring.strongbox.storage.validation.exceptions`. In such cases, just add the respective exception, or interface class, under the base package and that should be alright.""",Sim,,DESIGN_RULE
+https://github.com/hazelcast/hazelcast/pull/8901#discussion_r79604164,"""Imho the executor should not know about backups. It is a concern taken care of by the OperationService/OperationRunnerImpl.  I would create the counter on the OperationServiceImpl and pass it to the OperationRunnerFactory so it can be dropped off in the right runner instances.""",Sim,,DESIGN_RULE
+https://github.com/spotify/semantic-metrics/pull/79#discussion_r480362712,"""why add the new `Distribution` type to this package, instead of `com.spotify.metrics.core`? There are interfaces in `core` that refer to this type, so I think it would be natural to have it live in `com.spotify.metrics.core` as well
+ 
+ If you want to add it in a subpackage, I'd still recommend against this specific name, its not like any classes live in or `com.spotify.metrics.core.codahale` `com.spotify.metrics.core.codahale.metrics`""",Sim,,DESIGN_RULE
+https://github.com/SonarSource/sonar-java/pull/2036#discussion_r190513920,"""mentioning the super-interfaces explicitly can also come from the fact that an interface/class can extend/implement multiple interfaces. Having it mentioned explicitly remove any ambiguity.""",Não,,DESIGN_RULE
+https://github.com/fasten-project/fasten/pull/22#discussion_r423531858,"""This interface does not look very useful. A graph connector should return a reference to an initialised `GraphDBDAO` to plug-ins so that the plug-in can directly query, same as the PostgresConnector.  A plug-in should not care about the location of the underlying database.""",Sim,,DESIGN_RULE
+https://github.com/eclipse-hono/hono/pull/476#discussion_r166281712,"""No, it is not - there are several things that need to be refactored, since code duplication would otherwise increase.
+ I would keep that outside of this PR, though (and no concerns, I am not forgetting these refactorings!).
+ 
+ IMHO we should have something like `RequestResponseResultJson extends RequestResponseResult<JsonObject>`, which then is used by the Tenant and the Registration API.
+ Would affect quite some places and should thus be contained in a different commit.
+ WDYT?""",Sim,,DESIGN_RULE
+https://github.com/vespa-engine/vespa/pull/9942#discussion_r300993651,"""If `MessageBusVisitorSessionFactory` is only used in context of JDisc, consider having it as a component instead. That is the idiomatic way of doing singletons in JDisc.""",Sim,,DESIGN_RULE
+https://github.com/commercetools/commercetools-sync-java/pull/878#discussion_r1049441103,"""I think we can use `ProductUpdateAction` instead of `ResourceUpdateAction` since this `SyncOption` class is specifically for Product resource, not about something at the top of inheritance tree.""",Sim,,DESIGN_RULE
+https://github.com/Alluxio/alluxio/pull/395#discussion_r16821228,"""We could move checkPermission to a new SecureBlockHandler interface so local block hanlder implement this interface and implement checkPermission method.  This way, the abstract BlockHandler will not have the method defined.""",Sim,,DESIGN_RULE
+https://github.com/aws/random-cut-forest-by-aws/pull/276#discussion_r711126039,"""This method makes it look like we should have a  preprocessor base class or interface with 4 implementations. BasicPreprocessor does not seem very basic!""",Não,,DESIGN_RULE
+https://github.com/jenkinsci/github-branch-source-plugin/pull/162#discussion_r145706817,"""Have this take a `List` and have the list replace the existing list.
+ 
+ Then have a `withNotificationStrategy` method that adds to the list if that *instance* is not already present (if you mandate that `AbstractGitHubNotificationStrategy` must implement `equals`, e.g. by declaring `equals` as `abstract` in `AbstractGitHubNotificationStrategy` then you could compare based on equality to make the list behave as a set (while still being a list).
+ 
+ The important part is that the notifications are ordered, a set will not give the ordering""",Não,,DESIGN_RULE
+https://github.com/DataDog/dd-trace-java/pull/3023#discussion_r693945837,"""I don't think we should send the whole `span` over to the other side, since that makes it impossible to know exactly what data is used and/or changed by the other side. Instead if you can add the `spanId/traceId` to a new event which could be sent early in `onRequest`. As for the tags, I would propose that you add a new `TagsProvider` interface that doesn't do a copy of the tags in the same spirit as the `processTagsAndBaggage` method in the `CoreSpan` and send in that as an argument to the `REQUEST_ENDED` event.
+ 
+ Yeah, the different span types `AgentSpan`, `MutableSpan` and `CoreSpan` makes my head hurt and they should be cleaned up 😞.""",Sim,,DESIGN_RULE
+https://github.com/improbable-research/keanu/pull/261#discussion_r221554443,"""I think that's a great idea.
+ 
+ I'd probably make a new class for this, rather than putting it into `Vertex`. Also (optional) it could take a `Vertex` rather than a `Function<T, U>` - that way you can put the shape checking into the method too, rather than repeat it 3 times.
+ 
+     package io.improbable.keanu.vertices;
+     
+     import java.util.ArrayList;
+     import java.util.List;
+     
+     import io.improbable.keanu.tensor.Tensor;
+     import io.improbable.keanu.tensor.TensorShape;
+     import io.improbable.keanu.vertices.dbl.KeanuRandom;
+     
+     public class ScalarSampler<U> {
+     
+         public List<U> sample(Vertex<? extends Tensor<U>> vertex, int[] shape, KeanuRandom random) {
+             if (!TensorShape.isScalar(vertex.getShape())) {
+                 throw new IllegalArgumentException(""""Vertex to sample must be scalar"""");
+             }
+     
+             final int length = Math.toIntExact(TensorShape.getLength(shape));
+             ArrayList<U> samples = new ArrayList<>();
+             for (int i = 0; i < length; i += 1) {
+                 samples.add(vertex.sample(random).scalar());
+             }
+             return samples;
+         }
+     }""",Sim,,DESIGN_RULE
+https://github.com/greenplum-db/pxf/pull/567#discussion_r581219650,"""not sure what you mean by collapse, but I extracted this call from subclasses and pushed here to make `bridgeFactory` a private final member of the base class, subclasses just pass it to `super(..)` in their constructors and forget about it.""",Sim,,DESIGN_RULE
+https://github.com/mathworks/jenkins-matlab-plugin/pull/112#discussion_r444042632,"""This interface change for getProcessToRunMatlabCommand still seems a bit odd and unnecessary. The callers are creating the ProcStarter object, making a change to the cwd, and then calling getProcessToRunMatlabCommand. Instead can we
+ 1. pass the cwd to getProcessToRunMatlabCommand as a parameter. This way the construction of the ProcStarter method is still self contained in one method. 
+ or
+ 2. set the cwd on the ProcStarter object after calling getProcessToRunMatlabCommand. This way, there is no need to change the interface.""",Sim,,DESIGN_RULE
+https://github.com/xwiki/xwiki-platform/pull/1713#discussion_r746572210,"""Because XWikiDocument contains the interface DocumentAuthor, not the DefaultDocumentAuthor: in the future we can imagine that there's others implementations, and it would still work.""",Sim,,DESIGN_RULE
+https://github.com/googleapis/gax-java/pull/494#discussion_r174313042,"""It is, but then we have to move the `instanceof` check into `GrpcCallContext` right?
+ 
+ I think if we want to """"do it right"""" the OOP way, we have to stop using the plain `Channel` abstraction and pass around `ChannelPool` instead, where a single `Channel` must be converted into a pool of one. I think this is too disruptive though.
+ 
+ Another way, we can define
+ ```java
+ interface ChannelWithAffinity {
+   Channel getWithAffinity(int affinity);
+ }
+ ```
+ and check `instanceof ChannelWithAffinity` instead similar to how `ArrayList` implements `RandomAccess`.
+ 
+ I don't particularly like any of the above options, so I went with the current code because it takes the least work :laughing: and easiest to change later.""",Sim,,DESIGN_RULE
+https://github.com/cdapio/cdap/pull/1079#discussion_r23435656,"""The `Aggregator`classes in `DistributedStreamService` and `LocalStreamService` look very similar. I see that this one is an `AbstractScheduledService` and overrides its methods. Can the other methods be shared with the `Aggregator` class in `LocalStreamService`? Some sort of a hierarchy/injection?""",Sim,,DESIGN_RULE
+https://github.com/jdi-testing/jdi-light/pull/4738#discussion_r1088966956,"""Please use interfaces Theme, Measurement (height, width), Color, etc.""",Não,,DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/1932#discussion_r122600606,"""> I'm aiming to replace those classes with the stream API
+ 
+ That's effectively what this change (for `CompositeMatchOr`) and a forthcoming change (for `CompositeMatchAnd`) are doing.  A `Match` is really just a `Predicate`, and a composite `Match` is just a collection of `Predicates` that uses `Stream#anyMatch()` or `Stream#allMatch()` to evaluate the condition.  Actually, by the end of this series of PRs, there should be no need for `Match` subclasses at all (anonymous or otherwise).
+ 
+ Were you thinking of something different when you said, """"replace those classes with the stream API?""""""",Sim,,DESIGN_RULE
+https://github.com/ow2-proactive/scheduling/pull/2427#discussion_r48845893,"""![MAJOR](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/severity-major.png) The type of the """"jvmArguments"""" object should be an interface such as """"List"""" rather than the implementation """"ArrayList"""". [![rule](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/rule.png)](http://nemo.sonarqube.org/coding_rules#rule_key=squid%3AS1319)""",Sim,,NOT_DESIGN_RULE
+https://github.com/SonarSource/sonar-java/pull/627#discussion_r50841504,"""![MAJOR](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/severity-major.png) Override this superclass' """"equals"""" method. [![rule](https://raw.githubusercontent.com/SonarCommunity/sonar-github/master/images/rule.png)](https://dory.sonarsource.com/coding_rules#rule_key=squid%3AS2160)""",Sim,,NOT_DESIGN_RULE
+https://github.com/eclipse/buildship/pull/761#discussion_r217375945,"""These prefixes should be constants in the corresponding subclasses.""",Sim,,DESIGN_RULE
+https://github.com/apache/pinot/pull/1062#discussion_r101530350,"""I did not see a reason why we need this AlertFilterAutotuneFactory. Thirdeye only call autotune from anomaly-detection lib, how we tune it is determined in anomaly-detection lib. On thirdeye, we at most need a interface and a dummyAutoTune as the base class. We do not need a factory.""",Sim,,DESIGN_RULE
+https://github.com/redhat-developer/quarkus-ls/pull/671#discussion_r928090844,"""We must have no dependency to jdt ls because jboss tools which integrate qute in eçlipse ide has no dependency to jdt ls.
+ 
+ The solution are
+ 
+  * copy paste jdt ls ChangeUtils etc in qute jdt like I did in lsp4mp
+  *   * provide an interface like ijdtutils to wrap implemntation of jdt ls. I think it was hard to do that.""",Sim,,DESIGN_RULE
+https://github.com/hazelcast/hazelcast-simulator/pull/487#discussion_r23759255,"""Could be moved into the base class Employee,  as its really only for init the Employee name""",Sim,,DESIGN_RULE
+https://github.com/apache/iceberg/pull/688#discussion_r362062571,"""Looks like you changed the method name from `setNamespaceMetadata` to `alterNamespace`, but that doesn't fix the problem I pointed out. I pointed out that the implementation was preserving properties instead of replacing the old set with the new map.
+ 
+ The reason for that behavior -- and the method name that describes it -- is to make the expected result clear and to make it possible to edit the set of properties. For example, if I call `alterNamespace(""""db"""", Map(""""a"""" -> """"1"""", """"c"""" -> """"3""""))` and the namespace properties are `Map(""""a"""" -> """"x"""", """"b"""" -> """"y"""")` then what happens to `""""b""""`? Should it be removed or left unchanged? If it should not be changed, then how does the caller remove a property? The name `setNamespaceMetadata` or a better one, `replaceNamespaceMetadata`, makes it clear that the entire set of properties is being replaced.
+ 
+ There are a couple of alternatives to replacing the entire set of namespace metadata that are easier for the caller. The one I prefer is to mirror Spark's API and expose `alterNamespace(Namespace, NamespaceChange...)` where `NamespaceChange` can be `SetProperty` or `RemoveProperty`. That would look like this, with factory methods for the changes:
+ 
+ ```java
+ catalog.alterNamespace(ns, setProperty(""""a"""", """"1""""), removeProperty(""""b""""));
+ ```""",Não,,DESIGN_RULE
+https://github.com/optimizely/java-sdk/pull/259#discussion_r263211777,"""I think I agree with this.
+ 
+ But if we're still interested in leveraging generics, I have an alternative proposal for our class structure. What if we had one set of classes for condition trees:
+ ```java
+ interface ConditionNode<T extends Condition> {
+   Boolean evaluate(...);
+ }
+ 
+ class AndCondition<T extends Condition> implements ConditionNode<T> {
+   ...
+ }
+ 
+ class OrCondition<T extends Condition> implements ConditionNode<T> {
+   ...
+ }
+ 
+ class NotCondition<T extends Condition> implements ConditionNode<T> {
+   ...
+ }
+ 
+ class LeafCondition<T extends Condition> implements ConditionNode<T> {
+   ...    
+ }
+ ```
+ where each node is parameterized by the type of thing stored in the tree (at the leaves):
+ ```java
+ interface Condition {
+   ...
+ }
+ 
+ class AudienceIdCondition implements Condition {
+   ...
+ }
+ 
+ class CustomAttributeCondition implements Condition {
+   ...
+ }
+ ```
+ I suspect this may help in our parsers, where we currently have ad-hoc logic to make sure we're only parsing the correct type of leaf for a given context.""",Sim,,DESIGN_RULE
+https://github.com/amino-os/Amino.Run/pull/86#discussion_r180522796,"""I think we have a begin and end transaction for the distributed transaction as a whole, and then a begin and end transaction for each individual participant's transaction.  I think we should just use the existing sapphire/policy/serializability/LockingTransaction.java rather than invent new interfaces/classes.""",Sim,,DESIGN_RULE
+https://github.com/spring-cloud/spring-cloud-netflix/pull/2579#discussion_r159543137,"""It is, as now the RouteLocator interface defines 2 getMatchingRoute methods. The first one is the original one which I made deprecated and the new one is a *default* method with the following implementation:
+ `return getMatchingRoute(request.getPath());`
+ meaning that we won't have method here.
+ 
+ This means that if someone already had a special RouteLocator implementation, we don't want to break that but just falling back to it's original implementation.
+ 
+ The reason is that I just didn't want to introduce any breaking API changes, but if you are OK with that, I can remove the original method from the interface.""",Sim,,DESIGN_RULE
+https://github.com/apache/helix/pull/924#discussion_r401186639,"""Agreed here, we should never add a public method to a public class just for testing.  If you really need to expose ZkClient, either change it to protected, and inherit this class in your test, such that:
+ 
+ class SharedZkClient {
+    protected _zkClient;
+ }
+ 
+ class testSharedZkClient extends SharedZkClient {
+ 
+  Protected getZkClient() {
+       return _zkClient;
+  }""",Sim,,DESIGN_RULE
+https://github.com/VirtusLab/git-machete-intellij-plugin/pull/194#discussion_r408992427,"""Hmm possibly partly not your doing but I wouldn't assume any defaults in `BaseGraphElement` for `hasBulletPoint`, `hasSubelement`, `isBranch`... but instead let the subclasses override them explicitly (I mean, why the state of """"**non**-branchness"""" or **not** having a bullet point is chosen as the default and not the opposite?)""",Sim,,DESIGN_RULE
+https://github.com/Netflix/runtime-health/pull/2#discussion_r53822292,"""I'd follow the approach of ArchaiusModule where you'd do something like this,  ``` java public class HealthCheckModule extends AbstractModule {     @Override      final protected void configure() {         install(new InternalHealthModule()); // this one can be installed multiple times         configureHealth();     }      protected LinkedBindingBuilder<HealthIndicator> bindAdditionalHealthIndicator() {         return Multibinder<HealthIndicator>.newSetBinder(binder(), HealthIndicator.class).addBinding();     }      protected abstract void configureHealth(); } ```  Here's how you'd use it.  We can also make this less verbose by using labmda's and annotating with @FunctionalInterface  ``` java InjectorBuilder.fromModules(     new HealthModule() {         @Override          void configureHealth() {               bindAdditionalHealthIndicator().toInstance(healthy);         }     } ); ```""",Não,,NOT_DESIGN_RULE
+https://github.com/apache/ignite/pull/4837#discussion_r232504057,"""The class should be immutable. `synchronized` is not needed if it's true
+ 
+ The class should implement comparable for convenient version comparison.""",Sim,,DESIGN_RULE
+https://github.com/eclipse/kura/pull/4415#discussion_r1124114232,"""Additionally... why do you rely on the name of the device (which is set by the user during tests) when you can use the `NMDeviceType`?
+ 
+ If I need to update these tests I would expect the simulated properties to be built from the type and not the name of the interface.""",Não,,DESIGN_RULE
+https://github.com/jenkinsci/git-plugin/pull/841#discussion_r382068901,"""That's an interesting idea, since the repository browsers all inherit from the GitRepositoryBrowser class.  Some portion of this check might be placed into the GitRepositoryBrowser class and be callable from the specific implementations.""",Não,,DESIGN_RULE
+https://github.com/iluwatar/java-design-patterns/pull/599#discussion_r130228052,"""Sonarqube reported """"This class has 6 parents which is greater than 5 authorized""""
+ Here is the inheritance hierarchy. 
+ FileSelectorJFrame -> JFrame -> Frame -> Window -> Container -> Component implements ImageObserver, MenuContainer, Serializable
+ 
+ I believe, it is most common to subclass JFrame for creating window. 
+ Alternate design by following """"Use composition over inheritance"""". I thought it would make more changes and may spoil the brevity of explaining the design pattern. 
+ Please let me know if you want me to think about the alternate design""",Sim,,DESIGN_RULE
+https://github.com/camunda-community-hub/spring-zeebe/pull/317#discussion_r1073644178,"""I wonder if it make sense to have the message properties here and the startEvent properties in the super class - should be both in subclasses I guess?
+ 
+ That's said maybe we should have `AbstractMEssageInboundTarget` with those properties in the SDK and only the """"triggerEvent"""" part here? Same for StartEvent""",Sim,,DESIGN_RULE
+https://github.com/pmd/pmd/pull/4233#discussion_r1039006288,"""These `log` calls with level debug or trace should be changed to calls on a Logger instance defined here (or eg in PmdCli). The MessageReporter interface is supposed to be used only with levels info and up. #3816""",Sim,,DESIGN_RULE
+https://github.com/PhoenicisOrg/phoenicis/pull/1677#discussion_r244542839,"""I think it is better to locate why this happens.
+ Like I mentioned the """"contract"""" for `selection` is that it should be always contained inside `getControl().getElements()`.""",Não,,DESIGN_RULE
+https://github.com/eclipse/rdf4j/pull/3655#discussion_r809881818,"""If a class doesn't support concurrent reads then it shouldn't implement this class. Wrapper classes that implement this interface should call the delegate if the delegate implements this interface.
+ 
+ That being said I've noticed that most of the implementations at the moment are overriding this to provide a conditional return (eg. the memory store connection that supports concurrent reads up to, but not including SERIALIZABLE).  Which has made me think maybe it shouldn't have a default implementation.""",Sim,,DESIGN_RULE
+https://github.com/jenkinsci/maven-hpi-plugin/pull/26#discussion_r49009542,"""I'd end the previous line with a period and then say something like """"Jenkins plugins generally inherit from the Jenkins parent POM.""""""",Não,,NOT_DESIGN_RULE
+https://github.com/keycloak/keycloak/pull/7731#discussion_r590263610,"""Instead of checking HttpMethod here, it will be slightly better if there is private method introduced like `verifyUserCode(String userCode, boolean isActionRequest)` .  When this private method is called from the GET method, it will use `isActionRequest` as false. When there is a call from the verifyUserCode POST method, it will use true. This will also allow to avoid duplicating creation of authenticationSession as I described below.""",Sim,,NOT_DESIGN_RULE
+https://github.com/apache/hudi/pull/1678#discussion_r439523467,"""lets move this to some place else? better to avoid such feature specific methods in a external facing class""",Sim,,DESIGN_RULE
+https://github.com/hibernate/hibernate-search/pull/1727#discussion_r216312015,"""This inconsistency is pre-existing: there's an (internal) interface for index managers on the Lucene side, but not on the Elasticsearch side.
+ 
+ On the Elasticsearch side the interface is clearly useless, because there's no reason to have multiple index manager implementations; worst case some *internal* components could have multiple implementations.
+ 
+ On the Lucene side, we talked about it, and I wanted to just remove the interface, but you were worried that we might need multiple index manager types in the future and thought it was better this way. Maybe there was more to it, but then I don't remember.
+ 
+ Currently the interface is only used in a single package, which is the package where its only implementation is defined, so the interface is not really useful.
+ 
+ Maybe I should just replace references to the interface with references to the implementation class, and we can reintroduce the interface later if necessary, once we know what exactly is generic to every implementation and what is specific to the """"directory-based"""" index managers?
+ 
+ Note that in any case, since the """"index manager"""" already implements SPIs defined in the engine, in my mind it already has one responsibility and should not assume another one. If we ever need index-scoped, backend-specific, internal operations to be exposed to other packages, I'd rather create separate objects, much like what we did with `org.hibernate.search.backend.lucene.index.impl.IndexingBackendContext` and `org.hibernate.search.backend.lucene.search.query.impl.SearchBackendContext`. It helps keep the inter-package dependencies straightforward and manageable.""",Sim,,DESIGN_RULE
+https://github.com/mzmine/mzmine3/pull/235#discussion_r647384558,"""1. We have a lot of annotations already, what exactly is this for? 2. Also it should implement AnnotationType interface (modifiers package), or? 3. This should have a different name, or AnnotationType (interface) should be renamed. 4. All new annotations should be moved to a sepratate packe called annotation.""",Sim,,DESIGN_RULE
+https://github.com/next-step/java-ladder/pull/510#discussion_r444616525,"""사다리 타기의 전체 흐름을 다음과 같은 구조로 구현해 보는 것은 어떨까?
+ main()은 MVC에서 Controller의 역할로 가능한 가볍게 구현해야 한다.
+ Controller 내에는 로직은 최대한 배제하고 Model과 View 사이의 연결 역할만 하도록 구현한다.
+ 
+ ```java
+ public static void main(String[] args) throws Exception {
+     Players players = InputView.createPlayers();
+     Rewards rewards = InputView.createRewards();
+ 
+     Ladder ladder = LadderFactory.createLadder(players.countOfPeople(), InputView.getHeight());
+     OutputView.printLadder(players, ladder, rewards);
+ 
+     MatchingResult matchingResult = ladder.play();
+     LadderResult result = matchingResult.map(players, rewards);
+ 
+     OutputView.printResult(result);
+ }
+ ```
+ 
+ MatchingResult는 Map<Integer, Integer>에 대한 일급콜렉션 객체이다.
+ Map의 key는 시작 위치, values는 사다리를 실행한 결과 위치이다.
+ 
+ LadderResult는 위치 값만 가지고 있는 MatchingResult의 값을 이름과 결과로 매핑한 결과를 가지는 일급콜렉션 객체이다.
+ 
+ 반드시 위와 같은 구조로 개발하지 않아도 된다.
+ 단, 위 코드 힌트를 참고해 개선할 부분이 있으면 개선해 본다.""",Sim,,DESIGN_RULE
+https://github.com/burtcorp/jmespath-java/pull/3#discussion_r66748469,"""Do you have a suggestion on how to parameterize this differently to avoid that issue? One alternative is to require the subclasses to implement a method that does the test.""",Sim,,DESIGN_RULE
+https://github.com/StuyPulse/StuyLib/pull/30#discussion_r862371313,"""add `extends IFilter`""",Não,,DESIGN_RULE
+https://github.com/ModeShape/modeshape/pull/975#discussion_r6957473,"""I would not do this check; instead, reverse the direction of the String `equals` calls in the next few blocks so that the null `binaryKeyMode` can be passed into the `equals`, which would return `false`.  Actually, `binaryKeyMode` should never be checked here, IMO. Instead, it should be checked only once in `FileSystemConnector.initialize(...)`. In fact, there really isn't a reason to have this class since it doesn't do any file-size checks anymore, and `FileSystemConnector.initialize(...)` can instead just instantiate the correct factory based upon the `binaryKeyMode` value.""",Não,,DESIGN_RULE
+https://github.com/open-telemetry/opentelemetry-java/pull/720#discussion_r371850299,"""Looks like this inject(Context, ...) and extract(Context, ...) could be moved to some abstract base class like `SingleAspectPropagator<SpanContext>`.""",Sim,,DESIGN_RULE
+https://github.com/GoogleCloudDataproc/hadoop-connectors/pull/552#discussion_r605443888,"""For future reference, I dont think this is the right place for the `useDirectPath` logic , we might be better off with a Factory impl here, so that this logic does not get duplicated now that it is extracted out of the `StorageStubProvider` class""",Sim,,DESIGN_RULE
+https://github.com/pmd/pmd/pull/2039#discussion_r329354981,"""Shouldn't we move these interfaces into a internal package (e.g. `net.sourceforge.pmd.lang.java.ast.internal`)?
+ Then they would need to be public, but we defined, that everything in """"internal"""" is private API anyways...""",Sim,,DESIGN_RULE
+https://github.com/hazelcast/hazelcast/pull/7752#discussion_r59510629,"""@jerrinot regarding to your thoughts, should we prefer abstract class over interface in all cases? So what is the use case for interface in general?  My point is that you can extend from only one abstract class but can implement multiple interfaces.""",Sim,,DESIGN_RULE
+https://github.com/hyperledger/besu/pull/4146#discussion_r942609965,"""This aggregation is part of the contract of the response of this method. But I agree it can be carved out somewhere else in another class in `org.hyperledger.besu.ethereum.api.jsonrpc.internal.results` package.
+ Maybe a static method of `InvalidTransactionResult` class, `#createResults(...)`, WDYT?""",Sim,,DESIGN_RULE
+https://github.com/Terracotta-OSS/terracotta-core/pull/1109#discussion_r388134020,"""As discussed, to make this class unit testable, lets pass a factory to the constructor to create a `ClientVoterManager`s instead of directly using `ClientVoterManagerImpl::new`""",Sim,,DESIGN_RULE
+https://github.com/eclipse-hono/hono/pull/1093#discussion_r266802387,"""I wonder if the default implementation should not return a succeeded future instead. The authorization check has already been performed so this method basically represents *optional* behavior. If a subclass wants to support it, then it needs to override it with an appropriate implementation. However, if not, then nothing would need to be done.
+ On the other hand, if we want to force people to think about this feature when creating a subclass, then we should define this method as abstract. WDYT?""",Sim,,DESIGN_RULE
+https://github.com/strimzi/strimzi-kafka-operator/pull/1248#discussion_r252646178,"""Many IT inheritors (`AbstractCrdIT, TopicOperatorIT`) of this class have the `KubeClusterResource` initialization inside, so maybe you need to remove initialization at those classes?""",Não,,DESIGN_RULE
+https://github.com/project-ncl/pnc/pull/425#discussion_r33681336,"""@alexcreasy no worries...  I would like to avoid sending you the internal events. Mapping internal events to external acts like a safety buffer between Backend and UI. Without it we couldn't safely refactor Backend internals without breaking UI. Let's keep it separated for now. If that won't scale - we will change it...""",Sim,,DESIGN_RULE
+https://github.com/Terracotta-OSS/terracotta-platform/pull/919#discussion_r541102141,"""Could you take this opportunity to remove `implements Runnable` from `LocalConfig ` ?
+ 
+ LocalConfig and RemoteConfig are now just configuration classes passed to the service provider to create the services.
+ 
+ The problem is that they are also used to execute something (setup of the logging system). Which is wrong.
+ 
+ We could then introduce a `MainAction` that would be used in the `LocalMainCommand` and a `MainRemoteAction` that would be used in `RemoteMainCommand`, to match what is done elsewhere.""",Sim,,DESIGN_RULE
+https://github.com/cBioPortal/cbioportal/pull/8086#discussion_r552201734,"""ah ha .. I see that this class came down from the web layer. So it used to specify the web layer argument options to the outside user. Like I said elsewhere in this PR, there is tension because of using the model module to represent types both for the persistence layer interface and also the web layer interface. It seems redundant to have both enums (the full set plus the subset) in the model class. If we wanted to avoid that, I guess we could use the full set as the input type to the API but validate arguments passed in to the API endpoint to make sure no illegal argument arrives. I'm not positive that this is actually an accepted parameter anymore though. If not, then I really recommend we drop the subset enum.""",Sim,,DESIGN_RULE
+https://github.com/micrometer-metrics/tracing/pull/204#discussion_r1139368687,"""Should not we use a `Link` interface everywhere in our public APIs and convert `Link`s to `Map` at the end when we need it?""",Não,,DESIGN_RULE
+https://github.com/aionnetwork/aion/pull/558#discussion_r207046877,"""So, right now I have InFlightConfigChangeException and then two subclsases InFlightConfigChangeNotAllowedException and RollbackException.  
+ 
+ I think I can get rid of InFlightConfigChangeNotAllowedException and just use InFlightConfigChangeException all the time.
+ 
+ RollbackException probably needs to stay because the logic is if a config change failed, do a rollback, but if the rollback fails, don't try to rollback again (avoid endless rolling back loop).  It should also probably not subclass from InFlightConfigChangeException""",Sim,,DESIGN_RULE
+https://github.com/SpongePowered/Sponge/pull/131#discussion_r59655775,"""You should now use `registerDualProcessor` for `AchievementDataProcessor` and `StatisticDataProcessor` since it's a single key. Make the processors subclasses of `AbstractSingleDataSingleTargetProcessor` (or one of it's derivatives)""",Sim,,DESIGN_RULE
+https://github.com/finos/legend-sdlc/pull/304#discussion_r733166940,"""As mentioned above, it should be factory classes that are loaded with the service loader. Then the server config should be passed to them to instantiate the authorizers.""",Sim,,DESIGN_RULE
+https://github.com/spring-projects/spring-boot/pull/31258#discussion_r890721318,"""ℹ️ This hierarchy is a bit forced and brittle by nature of the config properties method / naming convention. Using inheritance makes the get/set available. Otherwise I would have explored composition.""",Sim,,DESIGN_RULE
+https://github.com/grpc/grpc-java/pull/902#discussion_r38682742,"""The naming would be less confusing if `ChannelBuilder` were an interface instead of an abstract class.  But I like your idea of just getting rid of it. I don't see any material downside to `AndroidChannelBuilder` just extending `Object` and not implementing any interface while providing the same operations as `AbstractChannelBuilder`. So why would removing it just be """"for the moment""""?""",Sim,,DESIGN_RULE
+https://github.com/palantir/docker-compose-rule/pull/384#discussion_r340259118,"""I would avoid having behaviour like this in junit5 version only. Instead this should live in `DockerComposeManager.before()` so both junit4 and 5 have the same behaviour""",Sim,,DESIGN_RULE
+https://github.com/apache/cassandra-sidecar/pull/42#discussion_r1022036661,"""should we instead register an exception mapper to handle `IllegalArgumentException` errors?
+ 
+ ```java
+ public class IllegalArgumentExceptionMapper implements ExceptionMapper<IllegalArgumentException>
+ {
+     @Override
+     public Response toResponse(IllegalArgumentException exception)
+     {
+         return Response.status(Response.Status.BAD_REQUEST)
+                        ...
+     }
+ }
+ ```
+ 
+ and then inside `org.apache.cassandra.sidecar.MainModule#configureServices()` we can register it
+ ```
+ resteasyDeployment.getProviderFactory().registerProvider(IllegalArgumentExceptionMapper.class);
+ ```""",Não,,DESIGN_RULE
+https://github.com/samtools/htsjdk/pull/1172#discussion_r208828405,"""If there is a factory/builder for the writer, the static methods can be moved there""",Sim,,DESIGN_RULE
+https://github.com/substrait-io/substrait-java/pull/27#discussion_r882178165,"""Yeah, the multiples are a mix. I agree. A utility can clean up the part of this (the latter part of the function). Maybe something like this:
+ 
+ ```
+ // this uses a variable
+ public T Optional<T> compose(Supplier<T> supplier, Optional... optionals) {
+   for (Optional<?> optional : optionals) {
+     if (optional.isPresent()) {
+       return supplier.get();
+     }
+   }
+ 
+   return Optional.empty();
+ }
+ ```
+ 
+ This cleans things up some. 
+ 
+ I actually seriously considered introducing a class something like `OptionalWithDefault<T>` that holds the original value or the alternative. Could be similarly composable but avoids the excess elsewhere.""",Sim,,NOT_DESIGN_RULE
+https://github.com/kiegroup/drools/pull/1627#discussion_r154165485,"""@tarilabs I don't think so. To be honest, I think we should have a separate interface (e.g. DMNRuntimeConfiguration) that would aggregate the configuration methods and then the DMNRuntime API would only expose the getConfiguration/setConfiguration() methods, not individual ones. But for now, what you did here is enough.""",Sim,,DESIGN_RULE
+https://github.com/SpongePowered/Sponge/pull/2573#discussion_r410478466,"""This is not the appropriate section to put this bridge method.
+ 
+ It needs to go into org.spongepowered.common.bridge.item.MapItemBridge (make the interface if it doesn't exist)
+ 
+ You need to then implement that with a mixin in org.spongepowered.common.mixin.core.item.MapItemMixin
+ 
+ Lastly, this should be get/setDimensionId
+ 
+ **EDIT**
+ 
+ Lastly, this should be bridge$get/setDimensionId""",Não,,DESIGN_RULE
+https://github.com/GoogleCloudDataproc/hadoop-connectors/pull/977#discussion_r1133667966,"""why no create a base class which can do this, instead of code duplication>""",Sim,,DESIGN_RULE
+https://github.com/cnescatlab/sonar-cnes-report/pull/265#discussion_r679273829,"""As discussed together, we should extract the logic inside if/else to a dedicated abstract method, which will be specifically implemented inside Plugin and Standalone classes.
+ This way we avoid a boolean parameter and implement the specific behaviour inside the dedicated class, not in the abstract one.""",Sim,,DESIGN_RULE
+https://github.com/mulesoft/mule-maven-plugin/pull/222#discussion_r205609958,"""I would remove the static, find the common behaviour, and create the abstract class/interface, if it clashes with smth that already exists, then this is not the correct place to put it. Otherwise, you've found a new concept in the domain of what this repo models, and it'll probably be of use for future cases""",Sim,,DESIGN_RULE
+https://github.com/ocpsoft/prettytime/pull/249#discussion_r1013070955,"""Please use explicit scope keywords in interfaces. (Use/retain the `public` keyword in these scenarios.)""",Não,,NOT_DESIGN_RULE
+https://github.com/line/decaton/pull/71#discussion_r508333066,"""btw I should've caught this in last review, but I think this class should be put under `decaton.processor` package rather than `decadton.processor.runtime` as in the former is the place to put public interfaces that's supposed to be implemented by users.""",Sim,,DESIGN_RULE
+https://github.com/SonarSource/sonar-java/pull/1245#discussion_r102182519,"""please favor composition over inheritance : that would simplify the code and avoid a complex uneeded hierarchy""",Sim,,DESIGN_RULE
+https://github.com/adobe/aem-core-wcm-components/pull/2196#discussion_r893181612,"""one use case is currently not covered by the interface: how to build a link **pointing to an asset** (e.g. PDF download)? there is no signature for it. it could be confused with `get(<Resource>)` by passing the resource pointing to the asset, but that will not work as the resource is only used to read the link properties from.
+ probably best to add a new method to avoid having to create a synthetic resource with a link property pointing to an asset.
+ 
+ alternatively `get(<String>)` could be made more magic by infer from the string if it is an external url, a page path or an asset path. parameter name and javadoc need to be updated in that case.""",Não,,DESIGN_RULE
+https://github.com/apache/storm/pull/2789#discussion_r208010887,"""No, I meant declare a new interface that extends AutoCloseable but doesn't throw Exception
+ 
+ ```
+ interface NotThrowingAutoCloseable extends AutoCloseable {
+   void close();
+ }
+ ```""",Não,,DESIGN_RULE
+https://github.com/gocd/gocd/pull/840#discussion_r23218706,"""PluginNotificationService is a component, why initialize it here again. You could pass it along through the autowired constructor of PluginNotificationListenerFactory.""",Sim,,DESIGN_RULE
+https://github.com/apache/jackrabbit-oak/pull/485#discussion_r804791005,"""Won't change it here. This test is not responsible to test the implementation of the JCR, so it should just rely on the API contract.""",Não,,DESIGN_RULE
+https://github.com/apereo/cas/pull/255#discussion_r4297878,"""I'm not sure that we should rely on the CAS authentication manager directly, maybe we should use the `CentralAuthenticationServiceImpl` and its `createTicketGrantingTicket` method to perform authentication and create the TGT...""",Sim,,DESIGN_RULE
+https://github.com/AzureAD/microsoft-authentication-library-common-for-android/pull/1177#discussion_r577957670,"""It's kind-of less important because the broker should never be able to read this cache and <->.  I'd prefer to handle these keys as an interface that doesn't ever expose the key material to a cavalier user rather than as the key itself, but that detail will be in the cpp code review.""",Sim,,DESIGN_RULE
+https://github.com/line/armeria/pull/1479#discussion_r242780801,"""How about moving this method to `AnnotatedHttpServiceFactory`?
+ Because 1) it's not related to the feature that retrieves a name from an `AnnotatedElement`, and 2) there are more methods for finding an annotation in `AnnotatedHttpServiceFactory`.""",Sim,,DESIGN_RULE
+https://github.com/MobilityData/gtfs-validator/pull/302#discussion_r451053027,"""True, however here we implement an interface which does not allow us to declare methods as `static` if we want to follow the clean architecture principles: if the method is declared static within the interface, we have to implement it there. Which means that external libraries will be present within the `usecase` layer.""",Sim,,DESIGN_RULE
+https://github.com/Alluxio/alluxio/pull/1118#discussion_r34748655,"""@calvinjia you mean make Evictor/Allocator extend BlockStoreEventListener? I don't think they (interface) can extend BlockStoreEventListenerBase (class). In this case each implementation of Evitor/Allocator will have to implement all the methods specified by BlockStoreEventListener, right? Is that what we want? Shall we introduce an abstract class here?""",Sim,,DESIGN_RULE
+https://github.com/prebid/prebid-server-java/pull/199#discussion_r234660674,"""In order to avoid mixing wire-protocol related specifics with """"business"""" logic I suggest keeping this map as it was previously. It's `ExchangeService#extractDeprecatedBiddersErrors` who will  be convert them to `ExtBidderError`.""",Não,detalhe de implementacao,DESIGN_RULE
+https://github.com/Azure/azure-libraries-for-java/pull/111#discussion_r160524109,"""One suggestion here is: It would be nice to be more explicit here. Instead of returning `ManagedServiceIdentity` we could have two separate properties 
+ 
+ `string systemAssignedManagedServiceIdentityTenantId()`, 
+ `string systemAssignedManagedServiceIdentityPrincipalId()`. 
+ 
+ This will guard us from making breaking change when web app eventually supports `user assigned` managed service identity.  Also ensures consistency in MSI interface across fluent resources (VM, VMSS, Storage).
+ 
+ Btw just FYI we also enabled `isManagedServiceIdentityEnabled()` getter in other resources (VM, VMSS, Storage) that supports MSI""",Sim,,DESIGN_RULE
+https://github.com/jplag/JPlag/pull/534#discussion_r963605000,"""Are we actually generating unmodifiable lists here (as in `Collections.unmodifiableList()`)? In my opinion, they are really problematic as they violate Liskov. They are maybe the biggest design flaw in the Java API. I would argue for avoiding unmodifiable lists as much as possible.""",Não,- detalhe de implementacao,DESIGN_RULE
+https://github.com/javaparser/javaparser/pull/256#discussion_r48497232,"""Perhaps instead of using a boolean parameter we could either: - provide an enum with three values (TypeParamsNotSpecified, TypeParamsDerived, TypeParamsNotSpecified) - make this constructor private and expose two static factory methods""",Sim,,DESIGN_RULE
+https://github.com/unicode-org/cldr/pull/41#discussion_r290349850,"""Avoiding CLDRPaths is necessary, not preferable.  Because CLDRPaths are staticly configured paths which assume a single instance. Not true for SurveyТооl""",Sim,,DESIGN_RULE
+https://github.com/spring-projects/spring-integration-extensions/pull/154#discussion_r48389505,"""The `@author` block is in the wrong place here. Should be exactly before class name. (OK before class-level annotations).  From other side I don't like this class name. You do here the `Book` stuff. So, maybe something like `BookFactory` or `BookSampler`, but that definitely isn't `Utils`. And move it, please, to the `domain` package.""",Sim,,DESIGN_RULE
+https://github.com/micronaut-projects/micronaut-core/pull/1353#discussion_r264404984,"""This class should either not be a factory, or not be injected directly. Factories are responsible for creating beans and should not be used directly.""",Sim,,DESIGN_RULE
+https://github.com/FasterXML/woodstox/pull/106#discussion_r414216434,"""Since this does not actually really implement `XMLValidationSchemaFactory`, it might be better NOT to extend `BaseSchemaFactory` (so users do not try to use it as pluggable factory that way)?
+ Or does it require something from the base class?""",Sim,,DESIGN_RULE
+https://github.com/MyCoRe-Org/mycore/pull/1329#discussion_r709353977,"""MCRCryptKeyFileNotFoundException now inherits from NoSuchFileException""",Sim,,DESIGN_RULE
+https://github.com/prestodb/presto/pull/5351#discussion_r64609386,"""Rather than check every time, use a factory method that returns the correct function for the type""",Sim,,DESIGN_RULE
+https://github.com/AntennaPod/AntennaPod/pull/5243#discussion_r682042944,"""Hmmm. Please avoid using reflection. It took me quite long to understand what this does. When using proguard with variable name compression (which we currently don't), this could also break. How about making an `enum` that has 3 instances (none, gpodder, nextcloud) and each instance has attributes for name, icon, etc?""",Não,- detalh de implementacao,DESIGN_RULE
+https://github.com/OpenFeign/feign/pull/674#discussion_r188084468,"""I will go back to my favorite quote from *Clean Code*:
+ 
+ > You know you are working on clean code when each routine you read turns out to be pretty much what you expected.  You can call it beautiful code when the code also makes it look like the language was made for the problem -- Ward Cunningham
+ 
+ Looking at our discussion, the code we are reviewing does not fit this particular definition.  This is not an admonishment of the contributor, nor a critique of the existing approach of which this change is based.  It's an observation that, if it did fit this definition, we would be more concerned with the intent of the work and not the name of the objects.  We should always be looking to follow the Boy Scout Rule:
+ 
+ > Leave the campground cleaner than you found it.
+ 
+ Those not from the United States may not get that reference, but the spirit of the quote is the same.  It means that we should strive to refactor and remove ambiguity from our code as preventative maintenance, with an eye towards knowing that others should be able to understand our intent long after we are gone.  *Leave things better than we found it.*  Just because it has been done this way doesn't mean we can't change it.
+ 
+ Case in point, our confusion over the initial interface `Expander`.   Those who came before us had a mental model of how all of these objects should interact.  Their choice of naming fit that model however, the clarity they shared when building these components is missing from the rest of the design.
+ 
+ To bring this back to my initial comment, I still feel that the name of the components both `Expander` and `ToStringExpander` do not properly express their intended use, regardless of the components history or genesis.    Doing a search for where `Expander` is used in the rest of the library and how it is being used indicates that it's purpose is to `Convert`.  
+ 
+ https://github.com/OpenFeign/feign/blob/9fd1b1dd31dc29834b293edfbd16a967fa746a89/core/src/test/java/feign/ContractWithRuntimeInjectionTest.java#L35-L52
+ 
+ In this example it's used to convert values into lower case.  And in `ReflectiveFeign`
+ 
+ https://github.com/OpenFeign/feign/blob/5e2fdeed0dc72cf7022993ad9877f7bb8e011e14/core/src/main/java/feign/ReflectiveFeign.java#L209-L221
+ 
+ It's used to convert the request parameters before submitting the request.  With that I suggest that the interface `Expander` should be changed to `Converter`, with the interface method also changed to `convert` and that the default implementation of the `Converter` be what is already in place.
+ 
+ ```java
+ public interface Converter {
+    public String convert(Object value);
+ }
+ ```""",Não,- mudanca de nome (?),DESIGN_RULE
+https://github.com/tony-framework/TonY/pull/456#discussion_r474692012,"""Connection is a misnomer here. Connection interface with no """"::connect(endpoint)"""".
+ The type you are looking for is say, """"ServerPort"""".  
+ For example, you can structure your types this way:
+ (Names are only for demonstration purposes)
+ 
+ static factory methods:
+ ```java
+ ServerPort.newEphemeralPort()
+ ServerPort.newReusablePort()
+ ```
+ 
+ ServerPort interface method. (same as what you have for Connection:
+ ```java
+ int getPort();
+ ```
+ 
+ EphemeralPort implements ServerPort
+ ReusablePort implements ServerPort""",Sim,,DESIGN_RULE
+https://github.com/spring-projects/spring-security/pull/9520#discussion_r605094799,"""Should `T` be bound to subclasses of `AbstractOAuth2AuthorizationGrantRequest`?""",Sim,,DESIGN_RULE
+https://github.com/bardsoftware/ganttproject/pull/1381#discussion_r109063672,"""Please move comparators into the table column class. It was mentioned in the [design document](https://github.com/bardsoftware/ganttproject/wiki/Feature-Notes:-Task-Sorting):
+ > add sortComparator property to TaskDefaultColumn interface and its implementation in BEGIN_DATE and END_DATE
+ 
+ and it will encapsulate column logic in a single place.""",Sim,,DESIGN_RULE
+https://github.com/hashgraph/hedera-services/pull/5996#discussion_r1172862361,"""What's the restriction on only these two classes?  Also, an alternative would be to have a common interface (perhaps simply a marker interface if that was all that was required), declared `sealed` and naming only `GlobalConfig` and `NodeConfig` - records can implement an interface - what would be the pros/cons of that in this design? (I assume we can use `sealed`?)""",Sim,,DESIGN_RULE
+https://github.com/datastax/java-driver/pull/312#discussion_r27603424,"""This is pretty awkward, but understand its to cover a certain need.  I think as a follow on task for [JAVA-616](https://datastax-oss.atlassian.net/browse/JAVA-616) we should make Cluster an interface.""",Sim,,DESIGN_RULE
+https://github.com/typetools/checker-framework/pull/1807#discussion_r167105192,"""How about simply
+ 
+ ```
+      * Create {@link QualifierDefaults} which handles checker specified defaults, and initialize the
+      * created {@link QualifierDefaults}. Subclasses should override {@link
+ ...
+ ```""",Sim,,DESIGN_RULE
+https://github.com/vavr-io/vavr/pull/1654#discussion_r85748578,"""theoretically this is a breaking change -- but practically it is not :-) - there existed no API that returns a Case0...CaseN (only Case is returned) - there was no way to directly construct Case0...CaseN (constructors where private) - I think (99.9999%) that Case is only used within Match, which is an ad-hoc computation. Nobody (hopefully) will persist a Case.  I consider this change to be safe.  _(Note: Because Case0...CaseN are now nested classes of the interface Case, they are implicitly public static.)_""",Sim,,NOT_DESIGN_RULE
+https://github.com/amino-os/Amino.Run/pull/216#discussion_r219893345,"""But the parent class already defines sapphire_getRegion. It should inherit the method from the parent class.""",Sim,,DESIGN_RULE
+https://github.com/infinispan/infinispan/pull/1236#discussion_r1381926,"""What's the role of all these synchronized (this) calls?   You seem to be protecting multiple variables: transfersBySource, transfersBySegment, isTopologyUpdate, topologyId... and it's not clear what the relationship between them is and whether from a performance perspective you really need to avoid checking whether a key's state transfer is in progress if you're updating the topology id.  From a debugging perspective as well, it looks rather complicated to find a problem with the logic. If all parameters need to be synchronized, why not wrap them in a mutable object and synchronize on it?  ...etc, this needs some rethinking to make it easier to reason about.""",Não,- detalhe de implementacao,DESIGN_RULE
+https://github.com/gridgain/gridgain/pull/622#discussion_r336448711,"""I think you should use AccountsRepository instead of plain ignite caches.""",Sim,,DESIGN_RULE
+https://github.com/OpenWiseSolutions/openhub-framework/pull/94#discussion_r232507129,"""I would add final modifier to this method - this method represents """"core"""" of this class and should be unchangeble. You can override each delete method but core logic should be always same.""",Sim,,DESIGN_RULE
+https://github.com/ExpediaGroup/styx/pull/435#discussion_r298922028,"""I believe this is the only reason to add the `startupConfig` into `Environment`. We should look into moving the `FROM_CONFIG` out of this file. Perhaps it could be just a lambda in the `StyxServer` class.
+ 
+ If so, then `startupConfig` could be removed from environment. This would be a big plus as it would narrow down `startupConfig` usage to just admin interface where it is used merely to display the config file locations.""",Sim,,DESIGN_RULE
+https://github.com/commercetools/commercetools-sunrise-java/pull/521#discussion_r82639258,"""Basically the rule of thumb to decide whether to put a binding in this module or in SunriseModule is how likely is that the developer would like to override this binding. In SunriseModule is not possible to override without having to create your own SunriseModule with the desired changes, whereas Module is supposed to be in the project itself so you just have to modify the code. Therefore I've put in SunriseModule the `global` SphereClient because it's a special client that people shouldn't need to override. But this one, is very likely that they'll want to add some metrics or wrap it for some other purpose.""",Sim,,DESIGN_RULE
+https://github.com/brettwooldridge/NuProcess/pull/109#discussion_r403383012,"""It doesn't seem like this should be mutable. This is clearly intended to be a constant.
+ 
+ Rather than initializing this here and changing it in the `static` block, which requires this to be mutable, leave it uninitialized here and update the `static` block to set the """"right"""" value:
+ ```java
+ public static final int SYS___pthread_chdir;
+ 
+ static {
+    // O_NONBLOCK initialization as now
+ 
+    SYS___pthread_chdir = System.getProperty(""""os.name"""").toLowerCase().contains(""""freebsd"""") ? 12 : 348;
+ 
+    // Register Native
+ }
+ ```
+ 
+ If this constant is going to move to `LibC`, should it be further down, with the others (like `O_NONBLOCK`)? Alternatively, perhaps the constant should just stay where it was, paired with a new `static` block inside `SyscallLibrary` to initialize it?""",Não,- detalhe de implementacao (?),DESIGN_RULE
+https://github.com/vert-x3/vertx-service-proxy/pull/135#discussion_r915720830,"""For completeness we should have a factory method here to avoid exposing the `impl` package:
+ 
+ ```java
+ static AuthenticationInterceptor create() {
+   return new AuthenticationInterceptorImpl();
+ }
+ ```
+ 
+ This hiddes the impl package and class.""",Sim,,DESIGN_RULE
+https://github.com/griddynamics/jagger/pull/617#discussion_r81322246,"""should be immutable after creation. use builder or factory method for creation""",Sim,,DESIGN_RULE
+https://github.com/apache/flink-ml/pull/191#discussion_r1050546362,"""Hi @zhipeng93, I've made some changes, you can check if it is OK with you.
+ 
+ The general idea is: from the view of pure LSH algorithms, it is the coefficient array (representing a family of hash functions) other than the random seed that being used in LSH algorithms. So the random seed should not be considered as a model parameter. 
+ 
+ Following the idea, a new interface `LSHModelParams` is added, only including parameter `INPUT_COL` and `OUTPUT_COL`. Then, `LSHModel` is made to implement `LSHModelParams` instead of `LSHParams`.""",Sim,,DESIGN_RULE
+https://github.com/AzureAD/azure-activedirectory-library-for-android/pull/1065#discussion_r157583552,"""Let's also consider changing the return type to `Map` -- I know the class is called _HashMapExtensions_, but we should still try to code to an interface where possible :-)""",Não,- detalhe de implementacao,DESIGN_RULE
+https://github.com/MegaMek/mekhq/pull/2817#discussion_r691802861,"""```suggestion
+  * Inheriting classes must call initialize() in their constructors and override getText().
+ ```""",Sim,,DESIGN_RULE
+https://github.com/apple/servicetalk/pull/782#discussion_r327813718,"""Should we have the `CowList` implement `AsyncCloseable` interface?""",Sim,,DESIGN_RULE
+https://github.com/apache/cassandra-sidecar/pull/41#discussion_r1014219858,"""Thinking more about this, I think I'm mixing the interface that sidecar exposes to the endpoints, and the interface used for the Storage Service in Cassandra. This specific `StorageOperations` is an interface for the REST layer, and this doesn't have to be a mirror of the JMX interface that Cassandra exposes. So I will go ahead and refactor this code to separate the two interfaces.""",Sim,,DESIGN_RULE
+https://github.com/eclipse-vertx/vert.x/pull/734#discussion_r6320376,"""Not sure but ChoosableSet sounds like it should implement Set ?""",Sim,,DESIGN_RULE
+https://github.com/palantir/atlasdb/pull/2014#discussion_r121346129,"""`LockServiceImpl` isn't a `CloseableRemoteLockService` though (it implements both interfaces, but separately). Since this is in lock-api it's probably OK to have it just extend CRLS instead of C and RLS separately?""",Sim,,DESIGN_RULE
+https://github.com/hazelcast/hazelcast/pull/4773#discussion_r29583686,"""To be able to handle partition-aware naming, you should use `StringPartitioningStrategy` here. For example in `QueueProxySupport` this is done with:  ``` java this.partitionId = nodeEngine.getPartitionService().getPartitionId(getNameAsPartitionAwareData()); ```  `AbstractDistributedObject .getNameAsPartitionAwareData()` is:  ``` java protected Data getNameAsPartitionAwareData() {      String name = getName();      return getNodeEngine().getSerializationService().toData(name, PARTITIONING_STRATEGY); } ```""",Sim,you should use `StringPartitioningStrategy` here,DESIGN_RULE
+https://github.com/SpongePowered/Sponge/pull/1776#discussion_r166560184,"""How is this strictly incorrect? TippedArrow extends Arrow.
+ Also as in the linked issue. 
+ As a plugin dev if you want to shoot an arrow your first idea will not be to shoot a TippedArrow instead. This could be explained by javadocs but still.
+ Imo the fact that there is an AbstractArrow in the impl doesn't matter and we should not expose this in the API.""",Sim,,DESIGN_RULE
+https://github.com/jdi-testing/jdi-light/pull/4322#discussion_r975571002,"""Please refactor TimeLine class (use """"IsDense"""" interface and delete """"isDense"""" method)""",Sim,,DESIGN_RULE
+https://github.com/apache/maven-surefire/pull/161#discussion_r130447743,"""I guess this is in method `getProviderClasspath()`
+ Please split the method in two. First it would call `protected abstract Artifact getMojoArtifact()` and then the original statement `return dependencyResolver.addProviderToClasspath( pluginArtifactMap, plugin );` where `plugin` is `Artifact`. Then force both subclasse to implement `getMojoArtifact` which means surefire mojo will implement it as follows:
+ `final Map<String, Artifact> pluginArtifactMap = getPluginArtifactMap();
+             Artifact plugin = pluginArtifactMap.get( """"org.apache.maven.plugins:maven-surefire-plugin"""" );`.""",Sim,,DESIGN_RULE
+https://github.com/PelionIoT/java-coap/pull/36#discussion_r574589692,"""I think this class should be this simple:
+ ```
+ public class DuplicationDetector {
+     public static final CoapPacket EMPTY_COAP_PACKET = new CoapPacket(null);
+ 
+     private final ConcurrentMap<CoapRequestId, CoapPacket> requestMap;
+ 
+     public DuplicationDetector(ConcurrentMap<CoapRequestId, CoapPacket> requestMap) {
+         this.requestMap = requestMap;
+     }
+ 
+     public CoapPacket isMessageRepeated(CoapPacket request) {
+         CoapRequestId requestId = new CoapRequestId(request.getMessageId(), request.getRemoteAddress());
+ 
+         CoapPacket resp = requestMap.putIfAbsent(requestId, EMPTY_COAP_PACKET);
+         return resp;
+     }
+ 
+     void putResponse(CoapPacket request, CoapPacket response) {
+         CoapRequestId requestId = new CoapRequestId(request.getMessageId(), request.getRemoteAddress());
+         requestMap.put(requestId, response);
+     }
+ 
+     static class CoapRequestId {
+ 
+         private final int mid;
+         private final InetSocketAddress sourceAddress;
+ 
+         public CoapRequestId(int mid, InetSocketAddress sourceAddress) {
+             this.mid = mid;
+             this.sourceAddress = sourceAddress;
+         }
+ 
+         @Override
+         public boolean equals(Object obj) {
+             if (this == obj) {
+                 return true;
+             }
+             if (obj == null || getClass() != obj.getClass()) {
+                 return false;
+             }
+ 
+             CoapRequestId objRequestId = (CoapRequestId) obj;
+ 
+             if (mid != objRequestId.mid) {
+                 return false;
+             }
+             return sourceAddress != null ? sourceAddress.equals(objRequestId.sourceAddress) : objRequestId.sourceAddress == null;
+         }
+ 
+         @Override
+         public int hashCode() {
+             int result = mid;
+             result = 31 * result + (sourceAddress != null ? sourceAddress.hashCode() : 0);
+             return result;
+         }
+     }
+ }
+ ```
+ 
+ And maybe CoapRequestId should be extracted to it's own file.""",Sim,,DESIGN_RULE
+https://github.com/apache/incubator-brooklyn/pull/592#discussion_r28205082,"""The other keys in `PROVISIONING_PROPERTIES` correspond to `ConfigKey`s, such as those in `CloudLocationConfig`. It would be good to include `required.ports` as a `ConfigKey` there, rather than as a hard-coded string. If we do that, then it also needs to be respected by `JcloudsLocation` etc.  Also, there is a `CloudLocationConfig.INBOUND_PORTS` config key. If you set that in `PROVISIONING_PROPERTIES` then it (unfortunately but understandably) overrides all other values from the `getRequiredOpenPorts`. We could augment this with a `ADDITIONAL_INBOUND_PORTS` config key perhaps?""",Não,- detalhe de implementacao,DESIGN_RULE
+https://github.com/prmr/JetUML/pull/441#discussion_r710448684,"""This would be better pushed down into an intermediate abstract class `AbstractTestClassDiagramLayout`, since it's irrelevant to non-class-diagrams. Same idea for `verifyObjectNode...`""",Sim,,DESIGN_RULE
+https://github.com/geotools/geotools/pull/1253#discussion_r74133155,"""I'm not sure if we're going to have time to make this change in this PR. It's slightly more involved because PropertyCollector itself makes assumptions about having a list of properties. I think ideally PropertyCollector would be an interface, or PropertyCollector itself would be even more generic and have different Multi/Single value implementations.""",Sim,,DESIGN_RULE
+https://github.com/pmd/pmd/pull/1846#discussion_r289612457,"""I'll mark this also as `@InternalApi` - `setScope()` should be a package private method on one of the abstract base classes of java nodes rather than being a public method on any node...""",Sim,,DESIGN_RULE
+https://github.com/Alluxio/alluxio/pull/361#discussion_r16518644,"""Please move this into the local impl.  At this level, having this doesn't really help the interface and restricts support for creating blocks that are not file based (LevelDB impl?).""",Sim,,DESIGN_RULE
+https://github.com/hibernate/hibernate-validator/pull/838#discussion_r139381686,"""I don't think we should add this method. One can get the configured value via `BootstrapConfiguration#getProperties()`. And `BootstrapConfiguration` is not meant to expose the implementation-specific class names, instead there should be `HibernateValidatorConfiguration#getDefaultScriptEvaluatorFactory()` which returns an _instance_.""",Sim,,DESIGN_RULE
+https://github.com/INRIA/spoon/pull/1018#discussion_r91838050,"""OK, let's first agree on this. I'm not fan on this because you cannot really say that a CtElement is a QueryComposer. However, I understand the idea of having an interface here because you want to have a starting point from any element, and the methods could also be used for chaining. 
+ So we have to find a better name that grasps the responsibility. What do you think of `QueryStartingPoint`? (a CtElement is a query starting point).""",Sim,,DESIGN_RULE
+https://github.com/apache/samza/pull/30#discussion_r92560947,"""Why do we need an abstract base class here? I am leaning more toward changing this to an interface class Trigger { TriggerFunction<M, WS, Boolean> getTriggerFunction() }.""",Sim,,DESIGN_RULE
+https://github.com/alpha-asp/Alpha/pull/157#discussion_r269762410,"""It seems this method is only used in the `TrailAssignmentTest`. A method purely for testing should not spoil our interfaces. Please avoid/remove if possible.""",Sim,,NOT_DESIGN_RULE
+https://github.com/micronaut-projects/micronaut-starter/pull/877#discussion_r689377547,"""Instead of creating a custom validator for this I think it's enough making `ReactiveFeature` implements/extends from `OneOfFeature`""",Sim,,DESIGN_RULE
+https://github.com/Netflix/eureka/pull/548#discussion_r32438705,"""Why not mock SourcedEurekaRegistry which is an interface?""",Não,,DESIGN_RULE
+https://github.com/TDesjardins/gwt-ol/pull/127#discussion_r168218419,"""This is a vendor option that isn't a part of the WMS specification. Therefore it shouldn't be in ImageWmsParams. I see two options to solve this issue:
+ 
+ 1. Create a class ImageWmsGeoServerParams that extends ImageWmsParams with special params
+ and/or
+ 2. Extent all parameter types for supporting any additional properties (using JsPropertyMap)
+ 
+ The second options make sense at all and I already planned the implementation.""",Sim,,DESIGN_RULE
+https://github.com/FAForever/downlords-faf-client/pull/2544#discussion_r794513374,"""Right now this completely avoids the current caching system which uses the @ Cacheable annotation. 
+ As put here this will load the image from the file system everytime the getCurrentAvatarByPlayerName is called. Rather than storing your own cache map of string to AvatarBean you should probably use the playerService to get the playerBean by player name and then get the avatarBean from the player bean and load it using the loadAvatar function.
+ 
+ The other issue with this method is that the avatar is not updated in the map you have if the player changes avatar while online. and it wouldn't even get updated if the player logs out and back in.
+ 
+ As it stands this is just a little redundant information and causes too much coupling.""",Não,- detalhe de implementacao,DESIGN_RULE
+https://github.com/fcrepo/fcrepo/pull/1726#discussion_r467171390,"""It seems like every call to `ResourceFactory.getResource()` outside of `org.fcrepo.kernel.impl.models` goes through `TransactionUtils.openTxId(transaction)` or an equivalent implementation. 
+ 
+ Would it make sense to add back in a `ResourceFactory.getResource(Transaction tx, FedoraId resourceId)` signature which does `TransactionUtils.openTxId` internally and calls the `getResource(String txId, FedoraId resourceId)` rather than calling `TransactionUtils.openTxId` everywhere?""",Sim,,DESIGN_RULE
+https://github.com/yahoo/fili/pull/191#discussion_r105942331,"""Ok, in general comments on classes are a good idea, and necessary on interfaces.
+ 
+ However, I'm not sure I understand the connection between this interface and it's name.  Further, there's already a class ConfigurationLoader, which I think this interface could easily be confused with.
+ 
+ Also, this interface appears to be a single method function.  It's possible rather than have this be an explicit interface, you could instead make anything that is currently implementing it instead to implement:
+ 
+ Supplier<List<? extends DruidConfig>>
+ 
+ https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html""",Sim,,DESIGN_RULE
+https://github.com/graphhopper/graphhopper/pull/1179#discussion_r144979451,"""If we want to use package private and still use this method (and `pqOpenSetFrom/To`) we need to move `DijkstraBidirectionCHWithSOD` to the same package as `DijkstraBidirectionRef`. In this case I would also move `DijkstraBidirectionCH` and `AStarBidirectionCH` from `PrepareContractionHierarchies` to `com.graphhopper.routing`. I would find this cleaner anyway ;)""",Sim,,DESIGN_RULE
+https://github.com/Talend/components/pull/777#discussion_r119862416,"""here and all the method below should not use the dataset concept for writing data, what is eventually used for writing data is an output component, that may require a dataset as properties but also may not require one.""",Não,,DESIGN_RULE
+https://github.com/fcrepo/fcrepo/pull/1583#discussion_r345984130,"""my sense is the map should be parameterized with the interface rather than the implementation, and for the most part the local and class PersistStorageSession variables should be typed by interface rather than implementation (like how we generally hold references to List's instead of ArrayLists)""",Não,,DESIGN_RULE
+https://github.com/microsoft/azure-tools-for-java/pull/2350#discussion_r233337789,"""Looks like we need a new `DcAuthManager` class which can inherit `AdAuthManager`""",Sim,,DESIGN_RULE
+https://github.com/apache/cassandra/pull/1546#discussion_r851527929,"""One more thing. Maybe a good thing will be to have a getter for the value in the default internal unit; returns the parameter value in the unit we should use internally which is the one used in Config class. In this case we use Bytes. Then everywhere internally we can use that getter ensuring we don't get tempted to use wrong conversion, going up for example and loosing precision. The reason why we have the smallest unit introduced for users to ensure they don't run into that problem with the old parameters I transferred without changing what the parameters use internally. Every parameter is different of course so we always need to think what is the best for the particular one. Nothing has changed from before in regards to thinking what should be the boundaries for a parameter that we want to accept and what units we want to encourage or not, except time/storage and rate are not negative things.. At the end of the day the new types are only wrappers that we need for a  parser but upper boundary is something we still need to consider on a per case basis. 
+ I am actually thinking maybe to move to abstract Boundary classes and split into Int and long ones to make people think more in particular about that... That is a topic for another ticket of course, just sharing thoughts.""",Sim,,DESIGN_RULE
+https://github.com/dmfs/opentasks/pull/591#discussion_r158985077,"""You're right, this can be more generic. How about something like this?:
+ 
+ ```java
+ interface Showable<C extends Context>
+ {
+     void show(C context);
+ }
+ ```
+ 
+ It could represent a 'meaningful' UI of the app that can be shown. By 'meaningful' I mean that it represents a use-case, like 'details of the task', or like a 'permission request dialog'. Something that makes sense on its own and may be fired/shown independently of the place(s) where it is used.
+ 
+ The followings could be covered by this for example:
+ - opening a new screen by starting an `Activity` (C as Context)
+ - showing a `DialogFragment`  (C as Activity to call getFragmentManager())
+ - showing a `Toast` (C as Context)
+ - showing a `SnackBar` ([using](https://stackoverflow.com/a/8817003/4247460) findViewById(..content) (C as Activity)
+ - showing a `Notification` (using activity.getSystemService(NotificationManager).notify(n)) (C as Context)
+ 
+ Fragment transactions would not be included. (Except for `DialogFragment`)
+ 
+ Of course we wouldn't need to actually start to use it everywhere, I mentioned them just for the concept.
+ Let me know if you think that interface makes sense, I would update the code in this PR in that case.""",Não,,DESIGN_RULE
+https://github.com/eclipse-hono/hono/pull/1693#discussion_r363844482,"""I think an `AutoProvisioningService` that is not a `DeviceBackend` could be possible. But tbh, it just follows the very modular structure of interfaces within the Device Registry. Which to my understanding should provide great flexibility for *other* implementations, while their usage cannot be fully derived from the implementation of the example device registry.""",Sim,,DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/1959#discussion_r123361256,"""The implementation type is probably not needed.
+ We should prefer returning just the interface type instead, e.g. Map<Territory, Integer>""",Não,,NOT_DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/3118#discussion_r170413025,"""Suggestions on how you'd like to see this changed. Yes these methods are very similar to other image factories but it also uses member variables and is fairly simple. Are you thinking inheritance or utility methods?""",Sim,,DESIGN_RULE
+https://github.com/square/javapoet/pull/365#discussion_r48097248,"""And make it package private - the static factory `AnnotationSpec get(Annotation annotation, boolean includeDefaultValues)` needs it, but it does not have to be public.""",Sim,,DESIGN_RULE
+https://github.com/Alluxio/alluxio/pull/1144#discussion_r35218195,"""Just to stay consistent with the Allocator factory in PR #1133 , maybe this should be moved to an inner class of Evictor, and called createEvictor().  To be consistent, please re-order the parameters to be (conf, view)""",Sim,,DESIGN_RULE
+https://github.com/linkedin/brooklin/pull/223#discussion_r68345914,"""sent you a note on slack as this may need a longer discussion.. Should we abstract this behind a credential interface.""",Sim,,DESIGN_RULE
+https://github.com/remkop/picocli/pull/1266#discussion_r532452098,"""@remkop ok, let's try it, f.y.i, it shouldn't affect current API ( it should be still context aware ), but I can make it traverse the model after it's built. But there are issues with that, so let's first communicate those. Let's take your tree for example :
+ ```
+ Top
+   - Sub1
+     - Sub1Sub1
+     - Sub1Sub2
+   - Sub2
+     -Sub2Sub1
+     -Sub2Sub2
+ ```
+ 
+ So let's say we define 2 transformers 1 for Sub1 and second for Sub2,  Sub1 transformer moves subcommand Sub2Sub1 ( eg. Sub1 transformer would look something like this ( pseudo code ) `spec.getParentCommand().subcommands(""""Sub2"""").subcommands(""""Sub2Sub1"""").moveTo(spec)` , and than you have transformer in Sub2 that says `spec.removeSubcommand(""""Sub2Sub1"""")`. They are clashing, 2 ways possible, if Sub1 transformer is executed first, the second one will fail, , and the other way around  , and it's up to library user to do that sensitive handling. Operating on partial model is much more stable, your model preprocessor can rest assured that hierarchy down the tree from what you're processing is 100% built, can't operate on parallel or branches up the tree. I think this is just more secure approach, and there are no API limitations, just some rules are enforced, ( parent can only process it's children and itself ) 
+ 
+ Also there can be model transformers in the way that's you're suggesting that would work, but only if executed in predictable order.""",Não,,NOT_DESIGN_RULE
+https://github.com/confluentinc/kafka-connect-storage-common/pull/73#discussion_r340891743,"""Would `FieldPartitioner` be a better place for the field extraction logic, then we could simply return `fieldPartitioner.encodePartition(sinkRecord) + delim + super.encodePartition(sinkRecord)`. I am using a very basic implementation now
+ ```
+ public final class FieldAndTimeBasedPartitioner<T> extends TimeBasedPartitioner<T> {
+ 
+     FieldPartitioner<T> fieldPartitioner;
+ 
+     public FieldAndTimeBasedPartitioner() {
+         this.fieldPartitioner = new FieldPartitioner<>();
+     }
+ 
+     public void configure(Map<String, Object> config) {
+         super.configure(config);
+         fieldPartitioner.configure(config);
+     }
+ 
+     public String encodePartition(SinkRecord sinkRecord, long nowInMillis) {
+         return fieldPartitioner.encodePartition(sinkRecord) + delim + super.encodePartition(sinkRecord, nowInMillis);
+     }
+ 
+     public String encodePartition(SinkRecord sinkRecord) {
+         return fieldPartitioner.encodePartition(sinkRecord) + delim + super.encodePartition(sinkRecord);
+     }
+ }
+ ```""",Sim,,DESIGN_RULE
+https://github.com/vert-x3/vertx-micrometer-metrics/pull/124#discussion_r667673349,"""this interface is in an impl package, I think instead we should rely on Java function types to do this, i.e the provider should simply be a `Function<T, Iterable<Tag>>`""",Sim,,DESIGN_RULE
+https://github.com/AuthMe/AuthMeReloaded/pull/2000#discussion_r371411796,"""Most cases I'm thinking of would compare the IP address with another string IP from elsewhere, or store it somewhere, no? I'm worried it will be a more annoying type than helpful as I'd anticipate a lot of uses having to unwrap it. But if you think otherwise I'm happy to change it.
+ 
+ (Also I'm lazy because constructing InetAddresses might throw UnknownHostException, which should never happen, but we'd still have to handle them properly :laughing:). It's not an excuse to not do it and as mentioned, I'm happy to do it if you really want.
+ 
+ Another alternative is offering both `String` and `InetAddress` but I think we should be careful with our interface(s), i.e. choose an approach and kind of stick with it. Say, if we added more fields to the AuthMePlayer it would quickly become confusing.""",Sim,,NOT_DESIGN_RULE
+https://github.com/appium/java-client/pull/1531#discussion_r729687248,"""You can also implement a `Filter` to add the header if it's missing. That avoids the need for subclassing the httpclient""",Sim,,DESIGN_RULE
+https://github.com/eclipse-hono/hono/pull/789#discussion_r211559911,"""This should be `extends BaseRegistrationService<T>` to avoid erasure errors""",Sim,,DESIGN_RULE
+https://github.com/apache/inlong/pull/7526#discussion_r1125850051,"""I think **_ClickHouseFieldInfo_** is a better class name, since it inherit from SinkFields.""",Sim,- so por causa do  it inherit from SinkFields.,DESIGN_RULE
+https://github.com/hashgraph/hedera-mirror-node/pull/2103#discussion_r649303659,"""Could move this method into an abstract class for the 3 test classes to share since they are exactly the same""",Sim,,DESIGN_RULE
+https://github.com/GoogleCloudPlatform/google-cloud-eclipse/pull/808#discussion_r83223562,"""I think you can just inherit this method instead.""",Sim,,NOT_DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/5416#discussion_r342047201,"""Interesting article you linked there 👍
+ 
+ However the article also notes that in practice the JIT Compiler optimizes away some of that slower lookup, so it likely won't be noticeable at all.
+ 
+ If you really insist on having concrete types for local variables, I'd kindly ask you to use the java 11 `var` keyword to keep the code shorter, but I personally dislike having concrete implementations even for helper methods. We ran into some issues in the past that make it sheer impossible to change the implementation type, because it is being passed so many layers deep and I really want to avoid that.""",Não,,NOT_DESIGN_RULE
+https://github.com/seznam/euphoria/pull/174#discussion_r151993820,"""I have a feeling, that same class should not implement both Bounded and Unbounded interfaces, because sematics differ a lot. Only case where it is used right now is ListDataSource... What do you think? Can we get rid of this and rely on type information?""",Sim,,DESIGN_RULE
+https://github.com/apache/qpid-broker-j/pull/76#discussion_r595129146,"""This leads to the sharing of the connection counters among VistualHosts, because broker connection limit providers are common for all VistualHosts. But, it is stated in documentation that VistualHosts are independent, hence every VistualHosts needs it's own ConnectionLimiter with independent connection counters. ConnectionLimitProvider works as factory that build a new independent limiter for each VirtualHost.""",Sim,,DESIGN_RULE
+https://github.com/bignerdranch/expandable-recycler-view/pull/2#discussion_r31336534,"""Should expanded be protected in scope? So that subclasses can also access this variable?""",Sim,,DESIGN_RULE
+https://github.com/powsybl/powsybl-core/pull/2377#discussion_r1090853613,"""The status should be in the interface I think.""",Sim,,DESIGN_RULE
+https://github.com/marklogic/java-client-api/pull/1052#discussion_r251925925,"""On looking at the concrete refactoring, I'm concluding that the Technical Story has a design error.
+ 
+ We always want to convert CSV to JsonNodes, so we should expose ObjectReader.
+ 
+ Instead, we should expose CsvMapper.  That is, instead of having a setCsvMapper() that initializes a private field, we should have a private factory that constructs a default mapper only if the user didn't provide a CsvMapper.  
+ 
+ Then, in the configureObjReader() private factory, we can construct a private ObjectReader for JsonNode objects.""",,,DESIGN_RULE
+https://github.com/TerraFirmaCraft/TerraFirmaCraft/pull/1576#discussion_r499199801,"""As per the javadoc comment on `ClimateRenderCache`:
+ 
+ > This stores the climate parameters at the current client player location, for quick lookup in rendering purposes
+ 
+ None of that applies or can be used here. You're making the fire spread speed dependent on the current *client player* location, which makes no logical sense but also either crash servers or be completely defunct.
+ 
+ As mentioned in discord I'd like to look into extending `AbstractBlock.Properties` for this, as there's a number of methods (tool type, fire spread speed, tile entity creation, etc.) that would be useful to avoid creating a pile of unnecessary `Block` subclasses.""",,,DESIGN_RULE
+https://github.com/apache/zookeeper/pull/959#discussion_r294024950,"""On one hand, I definitely agree with you that the name is confusing and could be improved. Going into implementation details, I think it would be the best to create a `MultiOperationRecord` base (super) class which could have `MultiReadRecord` and `MultiTransactionRecord` subclasses.
+ On the other hand, (besides resolving confusion caused by the name) I do not see how it helps as to avoid any checks. It would require us to overload some function for Txn/Read operations which would lead to more duplicated code. Another way is that we could have an `instanceof` check at the beginning of these function instead of the `OpKind` checks but again, this would result the some checks.
+ Since `Op`, `OpResult,` and `MultiResponse` is preserved as a single class (though these could be extended into more subclasses as well like `ReadOp/TransactionOp`, `MultiTxnResponse/MultiReadResponse`) to maintain the current workflow, I say it is better and more consistent to preserve it as well and make decisions based on `OpKind`.
+ But of course, I am convincible on this topic so feel free to argue! :) What do you think?""",,,DESIGN_RULE
+https://github.com/cdapio/cdap/pull/824#discussion_r22250743,"""Should this extends from `NotificationException`?""",,,DESIGN_RULE
+https://github.com/DSpace/DSpace/pull/2663#discussion_r383362740,"""@abollini : Tests for reloading configs exist in the `dspace-services` layer.  Here's the one that tests for an automatic reload. There's others in this same Test class that test other areas of configuration reload/population, etc. https://github.com/DSpace/DSpace/blob/master/dspace-services/src/test/java/org/dspace/servicemanager/config/DSpaceConfigurationServiceTest.java#L529
+ 
+ I still have a strong preference for avoiding any static references to beans/classes.  It's really unnecessary here, since you can get a reference via the `DSpaceServicesFactory` rather than re-caching it locally.
+ 
+ That said, I'll let it slide here since you've added tests to prove that it works as expected, regardless of the static reference.""",,,DESIGN_RULE
+https://github.com/geotools/geotools/pull/1670#discussion_r145558337,"""+1, don't reuse ``javax.imageio`` classes/interfaces since we are breaking the API at this point anyway, and Oracle have shown that they don't want those classes reused widely by locking down ``ServiceRegistry`` itself.""",,,NOT_DESIGN_RULE
+https://github.com/maven-download-plugin/maven-download-plugin/pull/123#discussion_r241080382,"""@ok2c let's use interface `CredentialsProvider` for the field type instead of `BasicCredentialsProvider`""",,,DESIGN_RULE
+https://github.com/stargate/stargate/pull/1077#discussion_r661844783,"""I'm not sure it makes sense to inherit the consistency levels from the original queries for the tracing queries. For example the java-driver uses a default consistency of ONE for tracing queries. 
+ 
+ https://github.com/datastax/java-driver/blob/4.x/core/src/main/java/com/datastax/oss/driver/api/core/config/OptionsMap.java#L293""",,,DESIGN_RULE
+https://github.com/apache/samza/pull/627#discussion_r218886430,"""I agree with Cameron on this point to move the generation of task.broadcast.inputs to JobNode, similar to task.inputs. We do have a fragmentation of configuration generation code across multiple stages of the planner: JobPlanner creating the system and stream configuration (and potential override of system and streams) to create the StreamManager, and then the ExecutionPlanner. The ExecutionPlanner creates JobGraph assuming the system stream configuration are already in the configure and use it to generate StreamSpec to create StreamEdge and JobNode. Then, finally JobNode generates the configuration for tables, stores, sideInputs, and serdes. It would be much cleaner if we can just use system, stream, store, and table descriptors in the planners and only use the descriptors to generate configuration and apply overrides in JobNode. This would require the following refactoring:
+ 1. make sure that we don't rely on configuration to create StreamManager, ExecutionPlanner, JobGraph, StreamEdge, and JobNode
+ 2. configuration is only generated from descriptors in JobNodeConfigureGenerator (in my PR, I separated the logic to generate configuration for JobNode to JobNodeConfigureGenerator).
+ 
+ In this PR, I would still prefer to move the generation of task.broadcast.inputs to JobNode. I don't see a need to use the configuration task.broadcast.inputs in ExecutionPlanner and JobGraph.""",,,DESIGN_RULE
+https://github.com/ikasanEIP/ikasan/pull/844#discussion_r491137797,"""should this interface have  some default implementation.
+ 
+ Should BusinessStreamNotificationJob be extending default imple of  DashboardJob""",,,DESIGN_RULE
+https://github.com/java-operator-sdk/java-operator-sdk/pull/722#discussion_r759080668,"""Thanks for the nice comment!
+ 
+ That's right, it is advantageous for unit tests later to solve it by combination rather than inheritance.
+ 
+ I think what if we proceed init with `EventInitializer` in `Controller` ?
+ 
+ To make that possible, we'll probably need some change in some APIs.
+ 
+ for example, users can inject their own custom event sources if they wish. Using the API like below.
+ 
+ ```
+ final var operator = new Operator(client, DefaultConfigurationService.instance());
+ final List<EventSourceInitializer<?>> eventSourceInitialzers = ...
+ 
+ operator.register(reconciler, eventSourceInitialzers);
+ ```
+ 
+ Then, `io.javaoperatorsdk.operator.processing.Controller` receives EventSourceInitializer parameter and passes `eventSourceManager` to process it.
+ 
+ With this improvement, I think that Reconciler can de-couple with EventSourceInitilizer.""",,,DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/3764#discussion_r209464815,"""Since `Player` and `Territory` are the only types that implement `UnitHolder`, and they both implement it through `NamedUnitHolder`, it might be easier to just add a `getName()` method to `UnitHolder` and get rid of `NamedUnitHolder`.  I think that's backwards compatible because  information about implemented interfaces is not serialized.  I will investigate further and submit a follow-up PR if it's possible.""",,,DESIGN_RULE
+https://github.com/DSpace/DSpace/pull/2353#discussion_r262709042,"""Was there a specific reason why this integration test cannot use the DSpace CLI command `metadata-import` anymore? 
+ 
+ I know that functionally this is the same thing. But I think that preferably our integration tests should be as [black-box](https://en.wikipedia.org/wiki/Black-box_testing) as possible (e.g. They should not need to know that they have to use the `MetadataImport` class. They should use REST API calls and CLI commands as much as possible).""",,,DESIGN_RULE
+https://github.com/grpc/grpc-java/pull/3839#discussion_r162813960,"""Consider having `ChannelBufferMeter` also track the `channelBufferLimit`? That way the buffer handles determining when it is full, avoiding the situation where `bufferUsed > channelBufferLimit`, and the code no longer has to pass the pair `(channelBufferUsed, channelBufferLimit)` and perform checks like this.""",,,DESIGN_RULE
+https://github.com/OpenEMS/openems/pull/2041#discussion_r1093094192,"""Could or Should be an Abstract Class imo (as far as i can tell you'll only use extending classes)""",,,DESIGN_RULE
+https://github.com/rakovets/course-java-core/pull/151#discussion_r368828912,"""inheritance for inheritance looks awful""",,,NOT_DESIGN_RULE
+https://github.com/ExpediaGroup/styx/pull/263#discussion_r214634591,"""I believe we need to remove the `getMetricRegistry` going forward. It exposes the implementation detail outside of the metrics interface. Ideally, a Coda Hale metrics registry required for Graphite & Jmx reporters would be bridged to Styx metrics registry.
+ 
+ But that is another story and I don't think necessary for this PR.""",,,DESIGN_RULE
+https://github.com/oracle/graal/pull/3732#discussion_r734411984,"""Extending `CVSymbolLData32Record` from `CVSymbolGData32Record` looks a bit artificial. Why not have a common base class?""",,,DESIGN_RULE
+https://github.com/apache/hadoop/pull/1899#discussion_r404589011,"""Same method was present in earlier patch. Move to base class and reuse.""",,,DESIGN_RULE
+https://github.com/PCGen/pcgen/pull/639#discussion_r40626999,"""This is actually risky, because it can be publicly modified.  public _final_ might be doable, but even that is against our current standards enforced by checkstyle.  We should have an accessor (getter) method for cssfile based on our current code standards.  (Target is get all fields to private if we can)""",,,DESIGN_RULE
+https://github.com/ls1intum/Artemis/pull/2237#discussion_r508149567,"""Codacy found an issue: [An empty method in an abstract class should be abstract instead](https://app.codacy.com/gh/ls1intum/Artemis/pullRequest?prid=6366573)""",,,NOT_DESIGN_RULE
+https://github.com/datastax/java-driver/pull/1435#discussion_r413155098,"""Is there a reason this isn't a top-level interface (like TokenRingDiagnostic)?""",,,DESIGN_RULE
+https://github.com/hashgraph/hedera-services/pull/4177#discussion_r1015896712,"""After looking at this class in more depth, I feel like it doesn't need a dependency on the `AccountStore` class at all. The only place the `AccountStore` is used is during the constructor call (see `addPayerKey(payer)` on line 57). The rest of the class is a pojo. Makes more sense to me to take `AccountStore` out of this class entirely and pass in the data that the pojo needs to store. 
+ 
+ @rbair23 this class feels a bit like what you're talking about, 'going through a back door.' No data is changed here, but this code does utilize the account storage mechanism to query for information. If instead the stores are gated by services (and thus interfaces) that have explicit operations on those services, we can truly encapsulate the stores just like we would encapsulate a more traditional persistence object (DAO, Spring repository, etc.) in a layered application. I guess I would ask, how is an `AccountStore` different than encapsulating persistence logic? From my (admittedly n00b) perspective, I don't see any difference.
+ 
+ Of course we don't have to do this--I know some people hate the boilerplate of having an interface on top of persistence classes–-but it feels like a much cleaner separation of responsibilities, and a more controlled approach that makes persistence-related queries and mutations less 'free-for-all.'""",,,DESIGN_RULE
+https://github.com/kiegroup/kogito-runtimes/pull/585#discussion_r454851737,"""we clarified the overall strategy on a voice call :) for all the others:
+ 
+ - refactor all common logic to an abstract class or a method library
+ - simplify and strip down templates to a bare minimum necessary to enable (constructor) injection and delegate to the library methods/abstract classes
+ 
+ this should make repetitive code only a minor annoyance, while keeping the flow of the codegen procedures clearer to follow. While we both agree that mechanical derivation is the optimum, the idea is to find the sweet spot between full automation and simple readability.""",,,DESIGN_RULE
+https://github.com/OpenCubicChunks/CubicChunks/pull/144#discussion_r97064639,"""This should be in proxy. It will most likely fail on dedicated server. Or even better: In the client world subclass.""",,,DESIGN_RULE
+https://github.com/kiegroup/kogito-runtimes/pull/2689#discussion_r1048529319,"""One nitpick, since you are using """"camel"""" constant in two different places, I think is worthy to use a constant to be added to a common file, for example CamelFunctionStaticValidator (I know the name is not the right one, you can maybe rename it to CamelFunctionUtils and add the constant there)
+ Anyway, my point is to try to avoid the hardcoded string in two different classes in not example addon""",,,DESIGN_RULE
+https://github.com/DGEXSolutions/osrd/pull/617#discussion_r814805356,"""If you do this, you can't use inheritance for attribute values anymore. I'd like to avoid that. We would have to ensure all attribute values are final. This API allows having interfaces as keys and classes as value, for example.
+ 
+ How about allowing both APIs?""",,,DESIGN_RULE
+https://github.com/artipie/http/pull/80#discussion_r394136492,"""@Guseyn let's move this class to `Slice` interface to be packed together with the API. Rename the class to `Wrap` so that we can use it as `Slice.Wrap`.""",,,DESIGN_RULE
+https://github.com/neo4j/neo4j/pull/6477#discussion_r53613582,"""Why is null ok in `filter.accept` and not here? Because the Log interface/superclass defines the methods as NonNull.""",,,NOT_DESIGN_RULE
+https://github.com/kiegroup/kogito-runtimes/pull/1612#discussion_r714403497,"""@Scuilion maybe this would best fit as an Interface instead?""",,,DESIGN_RULE
+https://github.com/eclipse-ee4j/krazo/pull/126#discussion_r360713030,"""I'm not completely sure if we should use CDI for discovery here. The existing Krazo code uses `ServiceLoader` SPIs instead. And IMHO we should be consistent in this regard.""",,,DESIGN_RULE
+https://github.com/stargate/stargate/pull/366#discussion_r517451237,"""Thanks for the info, @dougwettlaufer ! This is LGTM. However, given a very specific nature of the key column links to JWT and the """"authz"""" service, I believe this adds weight to having separate interfaces for the old `AuthenticationService` and the new """"authz"""" methods. WDYT?""",,,DESIGN_RULE
+https://github.com/HiveRunner/HiveRunner/pull/12#discussion_r43724375,"""Let's leave it as is, but we could consider moving the lifecycle of the HCatClient to a more central location in HiveRunner. All resources like this should preferably be handled at the """"before"""" and """"after"""" stages of the unit test.  For one thing that makes it easier to assert that there is no leakage between test cases and that resources are cleaned up properly.  By passing the HiveShell to the factory method for InsertIntoTable it would be possible to later on move the life cycle without affecting the test case API.""",,,DESIGN_RULE
+https://github.com/pmd/pmd/pull/958#discussion_r176490842,"""Yes, if you do that, subclasses will not need to write a constructor like so:
+ ```java
+  XXRule() {
+   definePropertyDescriptor(ignoredAnnotationsDescriptor);
+ }
+ ```
+ 
+ The idea is to add this line to a noargs protected constructor in the abstract class, so that it's automatically called before subclass construction.""",,,DESIGN_RULE
+https://github.com/tensorflow/java/pull/5#discussion_r353547744,"""In a future version of Java we will be able to seal this interface so it only has the implementations that we specify, which will make it more useful & reliable (as we'll be able to switch on the subclasses with exhaustiveness checking, and users won't be able to do their own implementations that our code can't work with).""",,,NOT_DESIGN_RULE
+https://github.com/googleads/google-media-framework-android/pull/67#discussion_r43040698,"""Yes, it is. VideoAdPlayer now extends AdProgressProvider which provides the newly-named method and the old method is gone.""",,,DESIGN_RULE
+https://github.com/apache/cassandra/pull/706#discussion_r465213524,"""I see where you are coming from, but mutable state can still be brittle for tests, so simpler to avoid it in the API.
+ 
+ Since this is public and mutable, anyone is able to modify it
+ 1) public means any other class can have access, and do with it what Is allowed by the object
+ 2) the object is mutable, given the fact that it is public, any class could mutate unexpectedly 
+ 3) you can't add to this list, so """"modifiable to your linking"""" wouldn't work
+ 
+ ```
+ jshell> var v =Arrays.asList(1, 2)
+ v ==> [1, 2]
+ 
+ jshell> v.add(3)
+ |  Exception java.lang.UnsupportedOperationException
+ |        at AbstractList.add (AbstractList.java:153)
+ |        at AbstractList.add (AbstractList.java:111)
+ |        at (#3:1)
+ 
+ jshell> v.remove(1)
+ |  Exception java.lang.UnsupportedOperationException
+ |        at AbstractList.remove (AbstractList.java:167)
+ |        at (#4:1)
+ 
+ jshell> v.set(0, 42)
+ $5 ==> 1
+ 
+ jshell> v
+ v ==> [42, 2]
+ ```
+ 
+ Given this, it makes sense to be the `defaultCleanersList`, also makes sense to expose so the caller can add to their own list; but if it is exposed, it should be immutable""",,,NOT_DESIGN_RULE
+https://github.com/eclipse/n4js/pull/1605#discussion_r356673992,"""The UI injector """"inherits"""" it from the runtime injector""",,,DESIGN_RULE
+https://github.com/edmunds/databricks-rest-client/pull/100#discussion_r981486108,"""oh right ok. Perhaps it is best to take a step back and think about making a brand new interface for this new job service? This way you can decide what is best to implement as part of it given the new api definition/constraints. 
+ 
+ We can then still keep the old implementation for this initial release but mark it as deprecated with a future planned removal.
+ 
+ What do you think?""",,,DESIGN_RULE
+https://github.com/BuildCraft/BuildCraft/pull/3394#discussion_r71599727,"""Instead of `Pair<Integer, Integer>` you should use `ChunkPos` as that's a better class for it.  You _might_ want to consider changing this to  ``` java private final Map<ChunkPos, Deque<Consumer<ZonePlannerMapChunk>> requestors = new ConcurrentHashMap<>(); ```  Where you add requesters to a `ConcurrentLinkedDeque<>`, if the chunk doesn't exist. (I say concurrent mostly so that we can look into threading the chunk rendering later, although it could be changed if its just an unnecessary addition).""",,,DESIGN_RULE
+https://github.com/mesosphere/dcos-commons/pull/110#discussion_r78491597,"""Prefer composition over inheritance.""",,,DESIGN_RULE
+https://github.com/eclipse-vertx/vertx-sql-client/pull/549#discussion_r396479953,"""@BillyYccc What about `Cursor` and `RowStream` result types that only apply to prepared queries? I think it's important to have the return-type-setting `asXXX()` methods on the interface for consistency. This is the main reason why I had the extended `PreparedQuery` interface in the original proposal. If we can apply Cursor and RowStream results to non-prepared statements, then it wouldn't be an issue.
+ 
+ Also, I think it's important to have consistent naming convention on the query execution methods (i.e. `execute()` and `executeBatch()`), it's not really clear that `query()` is so similar to `execute()`, and having a separate `Query` and `PreparedQuery` interface would alleviate that.""",,,DESIGN_RULE
+https://github.com/prestodb/presto/pull/1468#discussion_r14976567,"""Maybe move this to a base class? seems like it's duplicated in all the fixed types""",,,DESIGN_RULE
+https://github.com/OpenNMS/opennms/pull/2282#discussion_r241168983,"""yeah, here we are using builder for building and executing as well.  That allows us to do 
+ `poll().withService().withClassName()...execute()`.    By separating builder we need to build first and then executes the request.  Also it needs to know actual instance of the builder not just the interface.   I guess the current one makes it easier for the clients to call without actually bothering about the implementation.   This follows the pattern that we used for all `LocationAware` builders.""",,,DESIGN_RULE
+https://github.com/candlepin/candlepin/pull/2865#discussion_r555042817,"""I don't think we can add Pattern constrains on parameter here. Since its a overridden method & breaks the rules of inheritance, when I tried this I got the compiler error something like below - 
+ ```Method parameters do not respect the inheritance rules. In subtypes, no parameter constraints may be declared on overridden or implemented methods, nor may parameters be marked for cascaded validation.```""",,,NOT_DESIGN_RULE
+https://github.com/apache/activemq-artemis/pull/3448#discussion_r574052199,"""I got that you want to remove the current api. But still can have an interface even if an internal one""",,,DESIGN_RULE
+https://github.com/commercetools/commercetools-sunrise-java/pull/538#discussion_r87453083,"""The solution for the mini cart issue. The good thing is that the only thing they need to change if they find a better solution is to inject the normal mini cart bean factory instead of this in their own extended version of the `CartInSession` class.""",,,DESIGN_RULE
+https://github.com/SAP/neonbee/pull/69#discussion_r720859429,"""`getVertx()` of `AbstractVerticle` will internally return the reference to this.vertx, however in abstract classes, or classes that extension is intended (e.g. WatchVerticle) it is considered a code smell to use the direct reference to a field, if a getter is available. This enables for instance overriding getVertx in tests to return a mocked Vert.x instance instead.""",,,DESIGN_RULE
+https://github.com/data-integrations/google-cloud/pull/425#discussion_r526344876,"""Is ReceivedMessage here the reason the pubsub and protobuf packages are being exported? It may seem a bit silly, but it would be better to create a separate class in this project that encapsulates the needed information from ReceivedMessage, in order to avoid the issues that would be introduced by exporting the classes.""",,,DESIGN_RULE
+https://github.com/wso2/wso2-synapse/pull/1316#discussion_r274424110,"""Avoid `import .*` and must import specific classes.""",,,NOT_DESIGN_RULE
+https://github.com/allenai/science-parse/pull/49#discussion_r53397639,"""totally minor but why not `List<Double>` for the interface on the LHS instead of concrete class (ditto below)""",,,NOT_DESIGN_RULE
+https://github.com/zalando/problem-spring-web/pull/33#discussion_r62744729,"""I was expecting to find a method like this  ``` java default StatusType convert(final HttpStatus status) {     // ... } ```  Concrete advice implementations could then decide to override it. Having a separate concrete (non-public, final) class for it makes it harder to extend. Alternatively I could imagine having a separate interface with that single default method in there and `AdviceTrait` extending it.""",,,DESIGN_RULE
+https://github.com/line/centraldogma/pull/548#discussion_r559366247,"""Don't we need a dedicated interface if we choose to approach in the same way as `ArmeriaClientConfigurator` such as:
+ ```java
+ public interface DnsAddressEndpointGroupConfigurator {
+     void configure(DnsAddressEndpointGroupBuilder builder);
+ }""",,,DESIGN_RULE
+https://github.com/apache/hudi/pull/1540#discussion_r414296761,"""if you need some method in both Append and Create Handle factories, perhaps move it as a default method in the interface?""",,,DESIGN_RULE
+https://github.com/eclipse-glsp/glsp-server/pull/101#discussion_r599381166,"""I'm wondering if this is something that we could store in the `DiagramConfiguration` (similar to the needsClientLayout flag).  This way the user doesn't have to subclass the `ModelSubmissionHandler` and can configure it directly in the DiagramConfiguration.""",,,DESIGN_RULE
+https://github.com/triplea-game/triplea/pull/3715#discussion_r207698726,"""An enum with zero elements just to hold a few static methods smells a bit.  Is this an IDE recommended change?  Would be interested in understanding the reasoning.
+ 
+ **ALSO:** For a follow-up PR, this type should be completely removed and the `Logger` calls inlined.  The purpose of this type was to simply provide a counterpart to `ClientLogger` so devs wouldn't use `ClientLogger` within the map making tools (used to cause problems when the tools could run out-of-process).""",,,DESIGN_RULE
+https://github.com/adorsys/xs2a-adapter/pull/157#discussion_r312483461,"""I think this code should be in `AspspController` and `AspspService` is removed. It's confusing in it's implements relation to controller compared to `AspspSearchService` and `AspspModifyService`.""",,,DESIGN_RULE
+https://github.com/apache/lucene/pull/992#discussion_r916062643,"""On a related note, maybe it's a bit confusing now that we have two merge-related methods you can override (`mergeOneField` and `merge`). Maybe we could make `merge` final and remove the special handling in `PerFieldKnnVectorsFormat`? I added the ability to override `merge` in https://github.com/apache/lucene/pull/601, but I ended up refactoring it later so don't never need it anymore.""",,,DESIGN_RULE
+https://github.com/AzureAD/microsoft-authentication-library-common-for-android/pull/1896#discussion_r1062086891,"""Maybe we should extract this into a separate interface, and expose it only in the usb manager?""",,,DESIGN_RULE
+https://github.com/dhis2/dhis2-core/pull/1767#discussion_r177351524,"""Introduce CacheProvider interface and DefaultCacheProvider impl?""",,,DESIGN_RULE
+https://github.com/cdapio/cdap/pull/262#discussion_r17403490,"""This interface should extends from the `HttpServiceHandler` as well.""",,,DESIGN_RULE
+https://github.com/apollographql/federation-jvm/pull/38#discussion_r367615261,"""We could, although I'd rather explicitly require that the map is intended to be thread-safe via types.
+ 
+ I'm fine with it being `ConcurrentMap`.""",,,DESIGN_RULE
+https://github.com/onthegomap/planetiler/pull/502#discussion_r1126272511,"""It might make sense to extract this code to a helper method `byte[] getBytes(long start, int length)` since it looks like that's all you're using the `SeekableByteChannel` for - you could even make an interface and pass that into the constructor instead of `SeekableByteChannel`.
+ 
+ The simplest thing to make it thread safe would just be to do that lookup in a synchronized block, or you could use a thread-local byte channel, or you could use `AsynchronousFileChannel` `read(ByteBuffer dst, long position)` method that does a thread-safe seek/read and returns a future.  Extracting that method would also make it trivial to do stuff like a version that does HTTP byte range requests to get bytes.""",,,DESIGN_RULE
+https://github.com/broadinstitute/picard/pull/1852#discussion_r1106036249,"""I'm not sure what the gcs provider does in this case. It looks like a folder isn't a unique entity in gcs (https://cloud.google.com/storage/docs/folders), rather it just defines part of an object's name. So its unclear to me what happens when this is executed within a gcs bucket, or whether the resulting directory is navigable after this.
+ 
+ If its problematic, one option might be to only make this call when the `PicardHtsPath` URI scheme is """"file:"""" (`picardHtsPath.getScheme().equals(""""file"""")`). Ideally, rather than implementing that logic wherever we need it, we would extend the base `IOPath` interface with additional methods for creating a directory, resolving a sibling, asserting something is writable, etc., and then add default implementations to`HtsPath`, `PicardHtsPath`, and `GATKPath`, but maybe thats for another day. We can discuss at the next meeting whether we want to do this as part of this PR, or defer, (in which case we might want to choose tools that don't write out folders).""",,,DESIGN_RULE
+https://github.com/OpenAPITools/openapi-style-validator/pull/388#discussion_r953782955,"""Yes.. we should move all the existing rules in the design and make it backward compatible. We can implement rules for common scenarios(i.e the current validation supported by the library) into the new framework and provide library for them to write their own rules by extending  `OpenAPIRule` abstract class.  If you look at the custom generator approach user will provide their library for their own generator in the class path and openapi-geneator is smart enough find the users custom generator from classpath. I want to do the same approach here as well.""",,,DESIGN_RULE
+https://github.com/PGMDev/PGM/pull/519#discussion_r433272485,"""I think we should define a `PlayerComponent` interface, which contains static methods for building a player `TextComponent`.
+ 
+ So something like this:
+ ```java
+ interface PlayerComponent {
+   static TextComponent of(Player player);
+   static TextComponent of(UUID playerId); // could show """"Unknown""""
+   static TextComponent of(CommandSender sender);  // could show """"Console"""" when null or console sender
+ }""",,,DESIGN_RULE
+https://github.com/microstream-one/microstream/pull/376#discussion_r903646920,"""Should be called `BineraPersistenceExceptionTypeImportTypeNotFound`, extends from `BinaryPersistenceException` and be in package `one.microstream.persistence.binary.exceptions`.""",,,DESIGN_RULE
+https://github.com/deltachat/deltachat-android/pull/2464#discussion_r1096106093,"""it can't be in `NotificationCenter` only because then `CHAT_ID_EXTRA` would also need to be moved there and it is used by the maps activities as well not only by `NotificationCenter`, I find it fine to have the """"*EXTRA"""" in the class that process the Intent, and when used in the classes launching the Intent they are used with the class name prefix ex. `ConversationActivity.ACCOUNT_ID_EXTRA` so it is clear what `ACCOUNT_ID_EXTRA` is referred.
+ 
+ OTOH, using unique values for  each one of them (perhaps using the class name as prefix) would avoid using the wrong *EXTRA""",,,DESIGN_RULE
+https://github.com/zaproxy/zap-extensions/pull/3030#discussion_r672538628,"""I think i am overthinking, but my point was that the caller to this method doesn't needs to know the concrete implementation. It can be written over the interface.""",,,DESIGN_RULE
+https://github.com/apache/phoenix/pull/281#discussion_r151016226,"""How about passing in groupBy instead of just groupBy.isUngroupedAggregate() as I think we'd want to get more info eventually out of the groupBy (for example, if it's ordered or unordered which impacts memory usage substantially)? This might help keep the interfaces a little more stable.""",,,DESIGN_RULE
+https://github.com/bytedance/bitsail/pull/185#discussion_r1027037815,"""Done, PbKafkaDeserializationSchema is renamed to PbDeserializationSchema and extends Flink's deserialization schema""",,,DESIGN_RULE
+https://github.com/apache/iceberg/pull/989#discussion_r421661929,"""Instead of having an interface that uses `VectorizedRowBatch`, why not just have the top-level reader create a `StructColumnVector` and pass the batch's columns using that?
+ 
+ You can even make a reusable `StructColumnVector` to avoid needing to create a new one for every batch if you want:
+ 
+ ```java
+   class ReusableStructColumnVector extends StructColumnVector {
+     public ReusableStructColumnVector(int len, ColumnVector... fields) {
+       super(len, fields);
+     }
+ 
+     public ReusableStructColumnVector replaceVectors(ColumnVector[] fields) {
+       this.fields = fields;
+       return this;
+     }
+   }
+ ```
+ 
+ Then we'd only need one `OrcValueReader` interface.""",,,DESIGN_RULE
+https://github.com/spring-projects/spring-vault/pull/216#discussion_r174102347,"""I wonder whether it makes sense to introduce a factory method along a separate `VaultLoginException` that lives in the `authentication` package and that isn't necessarily bound to a status code. Since we don't have control over Vault authentications we can't rely on the fact that failed login is caused by an HTTP status code.""",,,DESIGN_RULE
+https://github.com/inception-project/inception/pull/1777#discussion_r529247846,"""Panel already implements serializable. Why implement it again?""",,,DESIGN_RULE
+https://github.com/pmd/pmd/pull/1309#discussion_r211094230,"""Given that the `Lexer` implementation requires a `CharStream` input we decided to define the method as: `protected abstract Lexer getLexerForSource(CharStream charStream);` to avoid duplicated code in every `AntlrTokenizer` subclass.""",,,DESIGN_RULE
+https://github.com/web3j/web3j/pull/955#discussion_r305678620,"""It may be better to have RawPrivateTransaction store the PrivateFrom/For as byte[32] (or something akin to 'PrivacyAddress' which wraps a 32-byte data-item), rather than as as String.
+ 
+ The Base64 decoding resolves prior problems regarding character encoding - however, a type-safe interface may offer benefits, rather than assuming the user of the API will know to provide a Base64 encoded string.""",,,DESIGN_RULE
+https://github.com/ForgeRock/forgerock-android-sdk/pull/14#discussion_r397521133,"""This is not used, I like the idea of creating relationship between data model, however, it seem the StorageClient interface did not utilize it. The interface defines store and retrieves independently, they will eventually have data integrity issue, for example, we remove all account but not mechanism, or we remove Push Mechanism but did not remove Notification?""",,,DESIGN_RULE
+https://github.com/quarkusio/quarkus/pull/3823#discussion_r320608833,"""Should be moved to user-facing. 
+ Core extension should not use the event bus and if they do, they would retrieve it using `vertx.eventBus()`""",,,DESIGN_RULE
+https://github.com/NASA-AMMOS/aerie/pull/312#discussion_r961890304,"""I noticed that we have two versions of `NoSuchActivityTypeException`s, one from `MissionModelFacade` (seen here), and one in `MissionModelService` (seen in the `validateActivityInstantions` above). The behavior in both seem to be approximately the same, and neither depend on anything from the class/interface they reside in. Not this PR, but we should talk about potentially pulling these out to some kind of top-level exception class.""",,,DESIGN_RULE
+https://github.com/apache/syncope/pull/207#discussion_r457932073,"""Since `WAConfigEntry` extends `ProvidedKeyEntity`, this class must extend `AbstractProvidedKeyEntity`.
+ 
+ As said above, `name` should be removed.""",,,DESIGN_RULE
+https://github.com/improbable-research/keanu/pull/153#discussion_r208297661,"""I know part of the goal of this PR was to remove the Probabilistic* abstract classes but you can avoid this awkward casting if you have a simple tagging class like:
+ 
+ ```
+ public abstract class ProbabilisticDoubleVertex extends DoubleVertex implements ProbabilisticDouble {
+ 
+     public ProbabilisticDoubleVertex(ValueUpdater<DoubleTensor> valueUpdater) {
+         super(valueUpdater);
+     }
+ }
+ ```
+ 
+ and in Gaussian for example:
+ 
+ ```
+ public class GaussianVertex extends ProbabilisticDoubleVertex {
+ ```
+ 
+ This doesn't change anything functionally and you can still remove the code duplication but this would clean up the generics in a few places. Because the actual use cases for the methods on the DoubleVertex abstract class and the ProbabilisticDouble interface often coincide, I think this casting will happen quite a bit.""",,,DESIGN_RULE
+https://github.com/SonarSource/sonarqube/pull/1424#discussion_r90647112,"""it's not classic WS, that's why you don't declare them via a marker interface? Couldn't we still use a common `WsAuthenticationAction` marker interface?""",,,DESIGN_RULE
+https://github.com/palantir/atlasdb/pull/2006#discussion_r120851536,"""This wasn't previously required because the information you need to make the TrustManagerFactory (i.e. the keystore info) is already part of the SSLContext which the SSLSocketFactory impl knows about (but you can't retrieve it without said gross reflection code - the context is private, and the trust manager is private in the context). 
+ 
+ Within AtlasDB the creation of this takes place in `ServiceCreator.createSslSocketFactory` (for clients), or in `PaxosTimeLockServer.constructOptionalSslSocketFactory` (for timelock). We can pipe the atlas config through. Alternatively a cleaner way to do this might be to define some immutables data-class that's basically a pair of SSLSocketFactory and X509TrustManager, build that in the ServiceCreator/timelock part that touches the config, and pass the pair in.""",,,DESIGN_RULE
+https://github.com/apache/flink-kubernetes-operator/pull/141#discussion_r840325547,"""Actually I am wondering maybe it would be better to use the plugin mechanism here similar to how metrics reporters are loaded:
+ 
+ ```
+  private static Iterator<MetricReporterFactory> getAllReporterFactories(@Nullable PluginManager pluginManager) {
+         Iterator<MetricReporterFactory> factoryIteratorSPI = ServiceLoader.load(MetricReporterFactory.class).iterator();
+         Iterator<MetricReporterFactory> factoryIteratorPlugins = pluginManager != null ? pluginManager.load(MetricReporterFactory.class) : Collections.emptyIterator();
+         return Iterators.concat(factoryIteratorPlugins, factoryIteratorSPI);
+     }
+ ```
+ 
+ @wangyang0918 @morhidi wdyt?""",,,DESIGN_RULE
+https://github.com/spring-projects/spring-security/pull/6748#discussion_r283407693,"""Please make the `Jwt.Builder` constructor `private`, following the pattern of other builders across the codebase and add a static factory method to `Jwt` called `builder()`.""",,,DESIGN_RULE
+https://github.com/dimagi/commcare-android/pull/89#discussion_r21846763,"""I don't super love the way we check this here as well, it seems a bit ugly and error prone (IE: the flag should ideally be triggered/processed once and then just end up resulting in all of the changes later.  Can I suggest that instead we have   MenuAdapter  and   GridMenuAdapter extends MenuAdapter  with gridmenuadapter doing nothing differently other than providing a different getView() method?  Should keep the code a bit cleaner, and allow a bit more flexibility in the future if we need to make the adapters function/initialize any differently.""",,,DESIGN_RULE
+https://github.com/pgjdbc/r2dbc-postgresql/pull/203#discussion_r357578836,"""Should we convert `TargetServerType` to an `abstract class`/`interface` + default `enum` so that users can implement their own logic into `allowStatus`?""",,,DESIGN_RULE
+https://github.com/marklogic/java-client-api/pull/1198#discussion_r395282498,"""Should this test derive from ArrayVisitor? Should ArrayVisitor refactor the increment and decrement operations into public incrementArrayDepth() and decrementArrayDepth() methods as conveniences for subclasses that need to manage the array depth?""",,,DESIGN_RULE
+https://github.com/amino-os/Amino.Run/pull/121#discussion_r183907669,"""I think you may not need to create `RemoteRaftServerInvocation`. 
+ 
+ How about make the current Consensus ServerPolicy implements `RemoteRaftServerInvoker` directly?""",,,DESIGN_RULE
+https://github.com/hernanponcedeleon/Dat3M/pull/186#discussion_r775130652,"""Move into different packages (see above). I think it could also inherit from a new `EncodingException` supertype.""",,,DESIGN_RULE
+,,226,,Empty

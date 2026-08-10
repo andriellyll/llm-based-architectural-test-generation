@@ -1,0 +1,191 @@
+repository,comment_url,author,author_association,file_path,line,comment_body,matched_keywords,is_design_restriction,source_file,owner,repo,comment_id,comment_year,num_characters,num_words,num_sentences,avg_sentence_length,comment_file_path_depth,pr_additions,pr_deletions,pr_total_lines_changed,pr_changed_files_count,pr_commits,pr_review_comments,pr_total_comments,num_unique_directories,avg_path_depth,max_path_depth,avg_path_distance,max_path_distance,project_size_kb,project_stars,project_forks,project_open_issues,project_primary_language,project_watchers,project_has_pom,project_has_gradle,is_design_restriction_2,topic_id,topic_keywords,topic_label,generated_test,approach,model
+openmrs/openmrs-module-fhir2,https://github.com/openmrs/openmrs-module-fhir2/pull/229#discussion_r445819077,ibacher,MEMBER,api/src/main/java/org/openmrs/module/fhir2/api/dao/impl/BaseDao.java,,"""Thanks for this! This actually quite clever and solves the problem well. However, I think this method rightly belongs in the `FhirServiceRequestDaoImpl` file rather than here, since it's pretty specific to the implementation of `ServiceRequest`. The functions in `BaseDao` are largely intended to be used in more than one place.""",intended to,Yes,comentarios_classificados_pt9_2a_exec.csv,openmrs,openmrs-module-fhir2,445819077.0,2020.0,330,50,4,12.5,11,1143.0,22.0,1165.0,11.0,4.0,11.0,15.0,11.0,10.1818,11.0,11.5273,18.0,7243.0,85.0,155.0,29.0,Java,85.0,True,False,DESIGN_RULE,5,"bean, config, service, beans, configuration",topic_5_bean_config_service,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
+
+public class MethodLocationTest {
+    @Test
+    public void service_request_specific_methods_should_be_in_FhirServiceRequestDaoImpl() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.openmrs.module.fhir2.api.dao"");
+        ArchRule rule = methods().that().haveName(""getServiceRequestById"")
+                .should().beDeclaredIn(""org.openmrs.module.fhir2.api.dao.impl.FhirServiceRequestDaoImpl"")
+                .as(""ServiceRequest-specific methods should be in FhirServiceRequestDaoImpl"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+apache/ignite-3,https://github.com/apache/ignite-3/pull/290#discussion_r698457060,ibessonov,CONTRIBUTOR,modules/configuration/src/main/java/org/apache/ignite/internal/configuration/asm/ConfigurationAsmGenerator.java,,"""BTW, change interfaces would be enough, given that they extend view interfaces already!""",interface,Yes,comentarios_classificados_pt8_2a_exec.csv,apache,ignite-3,698457060.0,2021.0,89,13,1,13.0,11,2657.0,472.0,3129.0,62.0,33.0,32.0,32.0,31.0,10.7097,12.0,15.3231,21.0,107672.0,330.0,143.0,82.0,Java,330.0,False,True,DESIGN_RULE,1,"interface, impl, interfaces, api, default",topic_1_interface_impl_interfaces,NO_ARCHITECTURAL_TEST_POSSIBLE,prompt_only,codestral-latest
+hibernate/hibernate-orm,https://github.com/hibernate/hibernate-orm/pull/6278#discussion_r1141898569,beikov,CONTRIBUTOR,hibernate-core/src/main/java/org/hibernate/boot/model/internal/BinderHelper.java,,"""Theoretically, a `PersistentClass` could have a `MappedSuperclass` instead which then extends from a `PersistentClass`, so it might be worth using a similar approach as in `org.hibernate.metamodel.internal.MetadataContext#applyGenericEmbeddableProperties` to traverse the super types.""",extends,Yes,comentarios_classificados_pt2_2a_exec.csv,hibernate,hibernate-orm,1141898569.0,2023.0,286,31,1,31.0,9,265.0,20.0,285.0,6.0,1.0,2.0,7.0,2.0,9.5,10.0,9.0,15.0,351665.0,6435.0,3757.0,140.0,Java,6435.0,False,True,DESIGN_RULE,4,"query, table, repository, dao, entity",topic_4_query_table_repository,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class PersistentClassHierarchyTest {
+    @Test
+    public void persistent_classes_should_handle_mapped_superclasses() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.hibernate.boot.model"");
+        ArchRule rule = classes()
+                .that().haveSimpleName(""PersistentClass"")
+                .should().dependOnClassesThat().haveSimpleName(""MappedSuperclass"")
+                .as(""PersistentClass should handle MappedSuperclass hierarchy"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+micrometer-metrics/micrometer,https://github.com/micrometer-metrics/micrometer/pull/2553#discussion_r613642595,jonatan-ivanov,MEMBER,implementations/micrometer-registry-dynatrace/src/main/java/io/micrometer/dynatrace/DynatraceConfig.java,,"""InfluxConfix does something similar though, in this case, I would create a `validateV1` and a `validateV2` method (the current `validate` becomes `validateV1`). With them you can do:
+ ```
+ @Override
+ default Validated<?> validate() {
+     return apiVersion() == V1 ? validateV1() : validateV2();
+ }
+ ```""",override,Yes,comentarios_classificados_pt3_1a_exec.csv,micrometer-metrics,micrometer,613642595.0,2021.0,305,43,3,14.3333,8,648.0,336.0,984.0,16.0,13.0,30.0,37.0,4.0,8.625,9.0,5.4833,12.0,39844.0,4847.0,1098.0,300.0,Java,4847.0,False,True,DESIGN_RULE,7,"exception, validator, retry, exceptions, validation",topic_7_exception_validator_retry,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
+
+public class DynatraceConfigValidationMethodsTest {
+    @Test
+    public void dynatrace_config_should_have_versioned_validation_methods() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""io.micrometer.dynatrace"");
+        ArchRule rule = methods()
+                .that().areDeclaredIn(""io.micrometer.dynatrace.DynatraceConfig"")
+                .and().haveName(""validateV1"")
+                .or(methods().that().areDeclaredIn(""io.micrometer.dynatrace.DynatraceConfig"")
+                        .and().haveName(""validateV2""))
+                .should().beDeclaredIn(""io.micrometer.dynatrace.DynatraceConfig"")
+                .as(""DynatraceConfig should have versioned validation methods (validateV1 and validateV2)"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+ConsenSys/teku,https://github.com/ConsenSys/teku/pull/4962#discussion_r803264084,ajsutton,CONTRIBUTOR,teku/src/test/java/tech/pegasys/teku/cli/AbstractBeaconNodeCommandTest.java,,"""I wonder if instead of having to use a subclass of `BeaconNodeCommand` here we should just make the the `startLogging` method a non-static method on `LoggingConfigurator` (ie `startLogging(LoggingConfig config)` and then we can pass the instance of `LoggingConfigurator` into the `BeaconNodeCommand` constructor. For tests we'd pass a mock that does nothing.""",subclass,Yes,comentarios_classificados_pt5_5a_exec.csv,ConsenSys,teku,803264084.0,2022.0,360,51,2,25.5,8,375.0,287.0,662.0,17.0,10.0,4.0,7.0,11.0,8.0,10.0,9.8971,19.0,564429.0,772.0,372.0,263.0,Java,772.0,False,True,DESIGN_RULE,13,"logger, message, logging, log, oplog",topic_13_logger_message_logging,NO_ARCHITECTURAL_TEST_POSSIBLE,prompt_only,codestral-latest
+woowacourse-teams/2022-thankoo,https://github.com/woowacourse-teams/2022-thankoo/pull/500#discussion_r984504640,skullkim,COLLABORATOR,backend/src/main/java/com/woowacourse/thankoo/organization/domain/OrganizationValidator.java,12.0,"""Organization을 만들기 위해 기존 Organization이 필요하니 검증을 외부로 빼고 static method로 Organization을 생성하고 있네. 이 방식도 괜찮은거 같지만 나는 아예 팩토리를 하나 만들어 버리는게 더 좋지 않을까? 라는 생각이 드네. 팩토리를 만들어서 검증 로직을 그 안에 넣어 버리는 방식이야.
+ 지금 이 방식대로라면 Organization을 생성하기 위해 Organization 생성에 필요한 정보 뿐만 아니라 생성시 내부적으로 OrganizationValidator를 필요로 한다는 것까지 알아야 돼. 하지만 팩토리를 사용하면 정말 생성에 필요한 정보만 외부에서 알면 되지 않을까?
+ 대강 이런 식으로 하면 어떨까?
+ ```
+ public class OrganizationFactory {
+ 
+        private final OrganizationRepository organizationRepository;
+ 
+        public static Organization create(final String name,
+                                       final CodeGenerator codeGenerator,
+                                       final int limitedSize,
+                                       final OrganizationValidator organizationValidator) {
+             Organization organization = new Organization(name, codeGenerator, limitedSize);
+             validateOrganization(organization);
+             return organization;
+     }
+     
+     private void validateOrganization(final Organization organization) {
+         if (organizationRepository.existsByCode(organization.getCode())) {
+             throw new InvalidOrganizationException(ErrorType.INVALID_ORGANIZATION_CODE);
+         }
+ 
+         if (organizationRepository.existsByName(organization.getName())) {
+             throw new InvalidOrganizationException(ErrorType.INVALID_ORGANIZATION_NAME);
+         }
+     }
+ }
+ ```""",factory,Yes,comentarios_classificados_pt10_1a_exec.csv,woowacourse-teams,2022-thankoo,984504640.0,2022.0,1406,134,8,16.75,9,804.0,2.0,806.0,26.0,14.0,13.0,17.0,7.0,9.0,9.0,8.0985,14.0,115154.0,46.0,6.0,21.0,Java,46.0,False,False,DESIGN_RULE,16,"mvc, controller, domain, model view, key values",topic_16_mvc_controller_domain,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class OrganizationFactoryTest {
+    @Test
+    public void organization_factory_should_be_created() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""com.woowacourse.thankoo.organization"");
+        ArchRule rule = classes()
+                .that().haveSimpleName(""OrganizationFactory"")
+                .should().beTopLevelClasses()
+                .andShould().resideInAPackage(""..domain.."")
+                .as(""OrganizationFactory should be a top-level class in the domain package"");
+        rule.check(classes);
+    }
+
+    @Test
+    public void organization_factory_should_contain_validation_logic() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""com.woowacourse.thankoo.organization"");
+        ArchRule rule = classes()
+                .that().haveSimpleName(""OrganizationFactory"")
+                .should().accessClassesThat().haveSimpleName(""OrganizationRepository"")
+                .as(""OrganizationFactory should contain validation logic using OrganizationRepository"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+spring-projects/spring-authorization-server,https://github.com/spring-projects/spring-authorization-server/pull/145#discussion_r520692186,jgrandja,COLLABORATOR,oauth2-authorization-server/src/main/java/org/springframework/security/oauth2/server/authorization/token/JwtOAuth2TokenCustomizer.java,,"""I would prefer to introduce a general interface that would suit customizing the claims of a `Jwt` and opaque access token, e.g. `OAuth2TokenCustomizer`. We might need to introduce a hierarchy for customizing the `Jwt` header, something like `interface JwtTokenCustomizer extends OAuth2TokenCustomizer` and provides the additional operation for customizing the headers.""","interface, extends",Yes,comentarios_classificados_pt2_4a_exec.csv,spring-projects,spring-authorization-server,520692186.0,2020.0,370,50,3,16.6667,11,1430.0,215.0,1645.0,25.0,1.0,44.0,48.0,8.0,11.12,14.0,10.1467,24.0,6602.0,5096.0,1358.0,32.0,Java,5096.0,False,True,DESIGN_RULE,6,"auth, authentication, token, http, headers",topic_6_auth_authentication_token,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class TokenCustomizerHierarchyTest {
+    @Test
+    public void jwt_token_customizer_should_extend_oauth2_token_customizer() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.springframework.security.oauth2.server.authorization"");
+        ArchRule rule = classes()
+                .that().haveSimpleName(""JwtTokenCustomizer"")
+                .should().beInterfaces()
+                .andShould().implement(""org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+hibernate/hibernate-search,https://github.com/hibernate/hibernate-search/pull/3337#discussion_r1059947321,yrodiere,MEMBER,mapper/pojo-base/src/main/java/org/hibernate/search/mapper/pojo/massindexing/impl/PojoDefaultMassIndexer.java,,"""I would create those within BatchCoordinator, so as to keep the whole """"mass indexer agent"""" thing internal to the coordinator... and hide the ugliness under the carpet :x 
+ And in fact, it would be better to create the contexts in `BatchCoordinator#beforeBatch` rather than in the constructor, to avoid some side-effects of creating an agent (see https://hibernate.atlassian.net/browse/HSEARCH-4766 ).
+ 
+ That would mean passing the list of detached sessions  + the workspaceCreator to the constructor of `BatchCoordinator`, instead of the list of `BatchCoordinatorContext`.""",avoid,Yes,comentarios_classificados_pt6_1a_exec.csv,hibernate,hibernate-search,1059947321.0,2023.0,577,80,3,26.6667,12,645.0,116.0,761.0,29.0,7.0,23.0,27.0,20.0,11.6207,13.0,17.3103,26.0,118270.0,534.0,246.0,8.0,Java,534.0,True,False,DESIGN_RULE,8,"thread, task, cache, executor, threads",topic_8_thread_task_cache,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class MassIndexerArchitectureTest {
+    @Test
+    public void batch_coordinator_context_creation_should_be_internal_to_BatchCoordinator() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.hibernate.search.mapper.pojo.massindexing.impl"");
+
+        ArchRule rule = classes()
+                .that().resideInAPackage(""..impl.."")
+                .and().haveSimpleNameContaining(""BatchCoordinator"")
+                .should().onlyBeAccessed().byAnyPackage(""..impl.."", ""..spi.."");
+
+        rule.check(classes);
+    }
+
+    @Test
+    public void batch_coordinator_should_create_contexts_in_beforeBatch_method() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.hibernate.search.mapper.pojo.massindexing.impl"");
+
+        ArchRule rule = classes()
+                .that().resideInAPackage(""..impl.."")
+                .and().haveSimpleNameContaining(""BatchCoordinator"")
+                .should().onlyHaveDependentClassesThat()
+                .resideInAnyPackage(""..impl.."", ""..spi.."");
+
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+ergoplatform/ergo-appkit,https://github.com/ergoplatform/ergo-appkit/pull/204#discussion_r1013033921,MrStahlfelge,MEMBER,lib-api/src/main/java/org/ergoplatform/appkit/babelfee/BabelFeeOperations.java,,"""So what do you suggest? Adding a `withBabelFeeBox` method to the general `UnsignedTransactionBuilder` interface which all transaction builders implementing the interface have to fullfil is too much in my opinion. Extending the transaction builder is not possible as clients cannot instantiaate an own version of transaction builder, the implementation used is defined by blockchain context. The last method that I see is providing a method to BlockchainOperations that takes inputs and outputs and a transaction builder to do the necessary calls on the builder, but this is very unnatural for client code.
+ 
+ I don't agree that the builder has any access to internals; it delegates all calls and changes the parameters for the ones that need to be changed.""",interface,Yes,comentarios_classificados_pt10_1a_exec.csv,ergoplatform,ergo-appkit,1013033921.0,2022.0,758,119,5,23.8,8,784.0,21.0,805.0,12.0,19.0,54.0,54.0,6.0,7.4167,8.0,10.6515,16.0,6552.0,43.0,35.0,30.0,Java,43.0,False,False,DESIGN_RULE,12,"storage, store, transaction, transactions, kernel",topic_12_storage_store_transaction,"import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+public class BabelFeeOperationsTest {
+    @Test
+    public void babel_fee_operations_should_not_access_transaction_builder_directly() {
+        JavaClasses classes = new ClassFileImporter().importPackages(""org.ergoplatform.appkit"");
+        ArchRule rule = noClasses()
+                .that().resideInAPackage(""..babelfee.."")
+                .should().accessClassesThat().areAssignableTo(""org.ergoplatform.appkit.UnsignedTransactionBuilder"")
+                .as(""BabelFeeOperations should not access UnsignedTransactionBuilder directly"");
+        rule.check(classes);
+    }
+}",prompt_only,codestral-latest
+aws-amplify/amplify-android,https://github.com/aws-amplify/amplify-android/pull/432#discussion_r422267683,raphkim,CONTRIBUTOR,core/src/main/java/com/amplifyframework/predictions/models/VoiceType.java,24.0,"""Since it wasn't clear whether the intention was to completely remove language from the equation or if they wanted to keep core `VoiceType` as generic as possible, I decided to keep the core `VoiceType` interface match up with iOS and only introduce the language code in the plugin specific voice type.
+ 
+ This allows us to support bilingual voices by separating `AWSVoiceType#HINDI_ADITI` and `AWSVoiceType#INDIAN_ENGLISH_ADITI`""",interface,Yes,comentarios_classificados_pt7_2a_exec.csv,aws-amplify,amplify-android,422267683.0,2020.0,430,63,2,31.5,8,1094.0,1.0,1095.0,24.0,10.0,27.0,27.0,17.0,7.5833,9.0,10.942,18.0,65938.0,285.0,130.0,108.0,Java,285.0,False,True,DESIGN_RULE,17,"aws, amplify, plugin, ios, compression",topic_17_aws_amplify_plugin,NO_ARCHITECTURAL_TEST_POSSIBLE,prompt_only,codestral-latest

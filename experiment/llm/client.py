@@ -1,0 +1,252 @@
+"""Unified LLM client abstraction for Mistral and Anthropic.
+
+Normalized message format (used by all approach classes):
+  {"role": "system"|"user",  "content": str}
+  {"role": "assistant", "content": str, "tool_calls": [{"id": str, "name": str, "arguments": dict}]}
+  {"role": "tool", "tool_call_id": str, "content": str}
+
+Tool definitions are passed in Mistral's function-calling format;
+the Anthropic adapter converts them automatically.
+"""
+
+from __future__ import annotations
+
+import json
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+
+from experiment import config
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: dict
+
+
+@dataclass
+class ChatResponse:
+    content: str
+    tool_calls: list[ToolCall] = field(default_factory=list)
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    @property
+    def has_tool_calls(self) -> bool:
+        return bool(self.tool_calls)
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+
+class LLMClient(ABC):
+    @abstractmethod
+    def complete(
+        self,
+        messages: list[dict],
+        tools: list[dict] | None = None,
+    ) -> ChatResponse:
+        """Send messages and return a normalized ChatResponse."""
+        ...
+
+
+# ---------------------------------------------------------------------------
+# Mistral adapter
+# ---------------------------------------------------------------------------
+
+class MistralLLMClient(LLMClient):
+    def __init__(self, api_key: str):
+        from mistralai import Mistral
+        self._raw = Mistral(api_key=api_key)
+
+    def _to_mistral_messages(self, messages: list[dict]) -> list[dict]:
+        result = []
+        for msg in messages:
+            role = msg["role"]
+            if role == "assistant" and msg.get("tool_calls"):
+                mistral_tcs = [
+                    {
+                        "id": tc["id"],
+                        "type": "function",
+                        "function": {
+                            "name": tc["name"],
+                            "arguments": json.dumps(tc["arguments"]),
+                        },
+                    }
+                    for tc in msg["tool_calls"]
+                ]
+                result.append({
+                    "role": "assistant",
+                    "content": msg.get("content") or "",
+                    "tool_calls": mistral_tcs,
+                })
+            elif role == "tool":
+                result.append({
+                    "role": "tool",
+                    "tool_call_id": msg["tool_call_id"],
+                    "content": msg["content"],
+                })
+            else:
+                result.append(msg)
+        return result
+
+    def complete(self, messages: list[dict], tools: list[dict] | None = None) -> ChatResponse:
+        kwargs: dict = {
+            "model": config.MODEL_NAME,
+            "messages": self._to_mistral_messages(messages),
+            "temperature": config.TEMPERATURE,
+        }
+        if tools:
+            kwargs["tools"] = tools
+        response = self._raw.chat.complete(**kwargs)
+        choice = response.choices[0]
+
+        tool_calls = []
+        if choice.message.tool_calls:
+            for tc in choice.message.tool_calls:
+                tool_calls.append(ToolCall(
+                    id=tc.id,
+                    name=tc.function.name,
+                    arguments=json.loads(tc.function.arguments),
+                ))
+        usage = getattr(response, "usage", None)
+        return ChatResponse(
+            content=choice.message.content or "",
+            tool_calls=tool_calls,
+            input_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+            output_tokens=getattr(usage, "completion_tokens", 0) or 0,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Anthropic adapter
+# ---------------------------------------------------------------------------
+
+class AnthropicLLMClient(LLMClient):
+    def __init__(self, api_key: str):
+        import anthropic
+        self._raw = anthropic.Anthropic(api_key=api_key)
+
+    def _to_anthropic_tools(self, tools: list[dict]) -> list[dict]:
+        """Convert Mistral function format → Anthropic tool format."""
+        result = []
+        for t in tools:
+            fn = t["function"]
+            result.append({
+                "name": fn["name"],
+                "description": fn["description"],
+                "input_schema": fn["parameters"],
+            })
+        return result
+
+    def _to_anthropic_messages(self, messages: list[dict]) -> tuple[str | None, list[dict]]:
+        """Extract system and convert messages to Anthropic format.
+
+        Rules:
+        - system messages are extracted (Anthropic takes them separately)
+        - consecutive tool results are merged into a single user message
+        """
+        system: str | None = None
+        converted: list[dict] = []
+
+        for msg in messages:
+            role = msg["role"]
+
+            if role == "system":
+                system = msg["content"]
+                continue
+
+            if role == "user":
+                converted.append({"role": "user", "content": msg["content"]})
+                continue
+
+            if role == "assistant":
+                tcs = msg.get("tool_calls", [])
+                if tcs:
+                    content_blocks: list[dict] = []
+                    text = msg.get("content", "")
+                    if text:
+                        content_blocks.append({"type": "text", "text": text})
+                    for tc in tcs:
+                        content_blocks.append({
+                            "type": "tool_use",
+                            "id": tc["id"],
+                            "name": tc["name"],
+                            "input": tc["arguments"],
+                        })
+                    converted.append({"role": "assistant", "content": content_blocks})
+                else:
+                    converted.append({"role": "assistant", "content": msg.get("content", "")})
+                continue
+
+            if role == "tool":
+                result_block = {
+                    "type": "tool_result",
+                    "tool_use_id": msg["tool_call_id"],
+                    "content": msg["content"],
+                }
+                # Merge with previous user message if it already holds tool_results
+                if (converted
+                        and converted[-1]["role"] == "user"
+                        and isinstance(converted[-1]["content"], list)):
+                    converted[-1]["content"].append(result_block)
+                else:
+                    converted.append({"role": "user", "content": [result_block]})
+
+        return system, converted
+
+    def complete(self, messages: list[dict], tools: list[dict] | None = None) -> ChatResponse:
+        system, converted = self._to_anthropic_messages(messages)
+        kwargs: dict = {
+            "model": config.MODEL_NAME,
+            "max_tokens": config.MAX_TOKENS,
+            "messages": converted,
+            "temperature": config.TEMPERATURE,
+        }
+        if system:
+            kwargs["system"] = system
+        if tools:
+            kwargs["tools"] = self._to_anthropic_tools(tools)
+
+        response = self._raw.messages.create(**kwargs)
+
+        content_text = ""
+        tool_calls: list[ToolCall] = []
+        for block in response.content:
+            if block.type == "text":
+                content_text = block.text
+            elif block.type == "tool_use":
+                tool_calls.append(ToolCall(
+                    id=block.id,
+                    name=block.name,
+                    arguments=block.input,
+                ))
+        usage = getattr(response, "usage", None)
+        return ChatResponse(
+            content=content_text,
+            tool_calls=tool_calls,
+            input_tokens=getattr(usage, "input_tokens", 0) or 0,
+            output_tokens=getattr(usage, "output_tokens", 0) or 0,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Factory
+# ---------------------------------------------------------------------------
+
+def make_client() -> LLMClient:
+    """Instantiate the right client based on config.LLM_PROVIDER / config.MODEL_NAME."""
+    provider = config.LLM_PROVIDER
+    if not provider:
+        provider = "anthropic" if config.MODEL_NAME.startswith("claude") else "mistral"
+
+    if provider == "anthropic":
+        if not config.ANTHROPIC_API_KEY:
+            raise ValueError("ANTHROPIC_API_KEY is not set in .env")
+        return AnthropicLLMClient(api_key=config.ANTHROPIC_API_KEY)
+
+    if not config.MISTRAL_API_KEY:
+        raise ValueError("MISTRAL_API_KEY is not set in .env")
+    return MistralLLMClient(api_key=config.MISTRAL_API_KEY)

@@ -1,0 +1,516 @@
+repository,comment_url,author,author_association,file_path,line,comment_body,matched_keywords,owner,repo,comment_id,comment_year,test,syntactic_validity,correct_archunit_usage,semantic_alignment_score,violation_detection_potential,test_success,evaluation_explanation,obsoleta,regra clara ,teste de mutação,regra de design,DAVA PRA TER FEITO TESTE,agreement_syntactic_validity,agreement_correct_archunit_usage,agreement_semantic_alignment_score,agreement_violation_detection_potential,generated_test,approach,model
+slackhq/kaldb,https://github.com/slackhq/kaldb/pull/394#discussion_r1015991707,mansu,COLLABORATOR,kaldb/src/main/java/com/slack/kaldb/logstore/DocumentBuilder.java,15.0,"""Interfaces are public by default.""",interface,slackhq,kaldb,1015991707.0,2022.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class DocumentBuilderArchitectureTest {
+
+    @Test
+    public void interfacesShouldBePublic() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""com.slack.kaldb.logstore"");
+
+        ArchRule rule = classes()
+                .that().areInterfaces()
+                .should().bePublic();
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,TRUE,2,2,TRUE,"Regra clara e simples, teste que funciona",FALSE,TRUE,"- tirar ""public"" de alguma interface",,,TRUE,TRUE,TRUE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class InterfaceVisibilityTest {
+
+    @Test
+    public void interfacesShouldBePublic() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""com.slack.kaldb"");
+
+        ArchRule rule = classes()
+                .that().areInterfaces()
+                .should().bePublic();
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+bitcoinj/bitcoinj,https://github.com/bitcoinj/bitcoinj/pull/2924#discussion_r1152489782,schildbach,MEMBER,core/src/main/java/org/bitcoinj/core/Message.java,90.0,"""It basically means there is no serializer. We should actually pass `null`, but I didn't want to mix concepts.
+ 
+ Yes, messages should not know about their serializer. Currently they do, because they construct their child messages using the `MessageSerializer` interface. Makes no sense, they can as well construct it directly – see #2928.
+ 
+ Also some messages use just the protocol version to distinguish between an old and a new format (the message changed with some BIP). I've not yet a good solution for that, other than removing the serialization code entirely.""",interface,bitcoinj,bitcoinj,1152489782.0,2023.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+public class MessageArchitectureTest {
+
+    @Test
+    public void messagesShouldNotKnowAboutTheirSerializer() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.bitcoinj.core"");
+
+        ArchRule rule = noClasses()
+                .that().resideInAPackage(""..core.."")
+                .and().haveSimpleName(""Message"")
+                .should().dependOnClassesThat().haveSimpleName(""MessageSerializer"");
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,TRUE,2,2,TRUE,- verifica corretamente a regra,FALSE,TRUE,"- adicionar um campo de MessageSerializer
+- adicionar metodo default na interface que retorna MessageSerializaer
+- Adicionar metodo que tem parametro MessageSerializer na interface",,,TRUE,TRUE,FALSE,FALSE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+public class MessageSerializerArchitectureTest {
+
+    @Test
+    public void messagesShouldNotConstructMessageSerializer() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.bitcoinj.core"");
+
+        ArchRule rule = noClasses()
+                .that().haveSimpleName(""Message"")
+                .should().dependOnClassesThat()
+                .haveSimpleName(""MessageSerializer"");
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+hyperledger/besu,https://github.com/hyperledger/besu/pull/2621#discussion_r686529380,jframe,CONTRIBUTOR,consensus/qbft/src/main/java/org/hyperledger/besu/consensus/qbft/validation/ProposalPayloadValidator.java,,"""Perhaps pass the PkiBlockCreationConfiguration as an optional constructor argument to the MessageValidatorFactory you could then use that to test if PKI is enabled without the need to cast or use the context.""",factory,hyperledger,besu,686529380.0,2021.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class MessageValidatorFactoryTest {
+
+    @Test
+    public void messageValidatorFactoryShouldAcceptPkiBlockCreationConfiguration() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu.consensus.qbft.validation"");
+
+        ArchRule rule = classes()
+                .that().haveSimpleName(""MessageValidatorFactory"")
+                .should().haveRawConstructorParameters(""PkiBlockCreationConfiguration"");
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,FALSE,2,0,FALSE,Tá alinhado com a regra mas inventou um método do ArchUnit,FALSE,TRUE,,,,TRUE,TRUE,FALSE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.constructors;
+
+public class MessageValidatorFactoryArchitectureTest {
+
+    @Test
+    public void messageValidatorFactoryShouldAcceptPkiBlockCreationConfiguration() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu.consensus.qbft"");
+
+        ArchRule rule = constructors()
+                .that().haveName(""MessageValidatorFactory"")
+                .should().haveRawParameterTypes(""PkiBlockCreationConfiguration"");
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+telstra/open-kilda,https://github.com/telstra/open-kilda/pull/3433#discussion_r431103759,surabujin,COLLABORATOR,src-java/kilda-model/src/main/java/org/openkilda/model/BfdSession.java,141.0,"""Why you prefer interface as the base for mapper? If it will be abstract class, it will allow restricting access to method that can be restricted (there is not too many such methods now, but they exists). Also in opposite to weird syntax hack (default methods in interfaces), code in methods of abstract classes are natural.""","interface, abstract class",telstra,open-kilda,431103759.0,2020.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class MapperArchitectureTest {
+
+    @Test
+    public void mappersShouldBeAbstractClasses() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.openkilda.model"");
+
+        ArchRule rule = classes()
+                .that().haveSimpleNameEndingWith(""Mapper"")
+                .should().beAbstract();
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,FALSE,2,0,FALSE,- esta de acordo com a regra mas inventou metodo do archunit,FALSE,TRUE,,,,TRUE,FALSE,FALSE,FALSE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class MapperDesignArchitectureTest {
+
+    @Test
+    public void mappersShouldBeAbstractClasses() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.openkilda.model"");
+
+        ArchRule rule = classes()
+                .that().haveSimpleNameEndingWith(""Mapper"")
+                .should().beAbstract();
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+hyperledger/besu,https://github.com/hyperledger/besu/pull/4737#discussion_r1035782925,gezero,CONTRIBUTOR,ethereum/core/src/main/java/org/hyperledger/besu/ethereum/bonsai/BonsaiWorldStateUpdater.java,,"""I would strongly advise not to extend standard library classes unless you are very sure about what you are doing. This can create unforeseen consequences where you might break invariants of the parent class when you are not aware you are doing it. This goes double when dealing with concurrent collections. You can achieve similar behaviour using delegation instead of inheritance.
+ 
+ Even if you do not break any invariants now, it's an easy thing for the next developer making some simple change that break an invariant.""",inherit,hyperledger,besu,1035782925.0,2022.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+public class BonsaiWorldStateUpdaterArchitectureTest {
+
+    @Test
+    public void shouldNotExtendStandardLibraryClasses() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu"");
+
+        ArchRule rule = noClasses()
+                .that().resideInAPackage(""..bonsai.."")
+                .should().beAssignableTo(java.util.concurrent.ConcurrentHashMap.class);
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,TRUE,1,1,TRUE,- Qual standard libraries?,TRUE,FALSE,,,,TRUE,TRUE,TRUE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class InheritanceRestrictionTest {
+
+    @Test
+    public void classesShouldNotExtendStandardLibraryClasses() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu"");
+
+        ArchRule rule = classes()
+                .should().notBeAssignableTo(Object.class)
+                .because(""extending standard library classes can break invariants and cause unforeseen consequences"");
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+pentaho/pentaho-platform,https://github.com/pentaho/pentaho-platform/pull/5185#discussion_r1082512237,dcleao,CONTRIBUTOR,extensions/src/main/java/org/pentaho/platform/plugin/services/email/EmailService.java,,"""Agree with your interpretation of the likely original intent. The current/original interfaces seem independent of specific authentication mechanisms.
+ 
+ ---
+ 
+ Agree with multiple implementations of a generic `IEmailService`.
+ Today, when obtaining an instance of `IEmailService` from the PentahoSystem, the registration with the _key_ (bean id) `""""IEmailService""""` is requested:
+ 
+ ```java
+ IEmailService service = PentahoSystem.get( IEmailService.class, """"IEmailService"""", session );
+ ```
+ 
+ In the new approach, one would request for the registration having a certain property set. For example:
+ ```java
+ PentahoSystem.get( IEmailService.class, session, Collections.singletonMap( """"authType"""", """"XOAUTH2"""" ) );
+ ```
+ 
+ For backward compatibility, we could fallback to the old method, but only for the legacy authentication types, failing for the new authentication types.
+ 
+ ---
+ 
+ What about `IEmailConfiguration`? Should this still become a single """"mashup"""" interface, including configuration for all possible auth. mechanisms? Or, should sub-interfaces be defined for specific sub-types of configurations? Specific service implementations would require corresponding sub-types of configuration?""",interface,pentaho,pentaho-platform,1082512237.0,2023.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class EmailServiceArchitectureTest {
+
+    @Test
+    public void emailServiceShouldHaveMultipleImplementations() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.pentaho.platform.plugin.services.email"");
+
+        ArchRule rule = classes()
+                .that().implement(""org.pentaho.platform.plugin.services.email.IEmailService"")
+                .should().bePublic();
+
+        rule.check(importedClasses);
+    }
+
+    @Test
+    public void emailConfigurationShouldHaveSubInterfaces() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.pentaho.platform.plugin.services.email"");
+
+        ArchRule rule = classes()
+                .that().implement(""org.pentaho.platform.plugin.services.email.IEmailConfiguration"")
+                .should().beInterfaces();
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,TRUE,1,1,FALSE,- regra nao esta sendo seguida no codigo,FALSE,FALSE,,,,TRUE,TRUE,TRUE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class EmailServiceArchitectureTest {
+
+    @Test
+    public void emailServiceImplementationsShouldNotDependOnSpecificAuthMechanisms() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.pentaho.platform"");
+
+        ArchRule rule = classes()
+                .that().implement(""IEmailService"")
+                .should().notAccessClassesThat()
+                .haveNameMatching("".*XOAUTH2.*"")
+                .andShould().notAccessClassesThat()
+                .haveNameMatching("".*authType.*"");
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+hyperledger/besu,https://github.com/hyperledger/besu/pull/4058#discussion_r917189444,garyschulte,CONTRIBUTOR,ethereum/eth/src/main/java/org/hyperledger/besu/ethereum/eth/manager/EthProtocolManager.java,,"""I think we are leaking too much of the merge implementation details into protocol manager.  
+ 
+ How about either:
+ * extracting and encapsulate the merge specific behavior into an Optional """"PeerFilterAction"""" 
+ * or subclassing a merge-specific EthProtocolManager""",subclass,hyperledger,besu,917189444.0,2022.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+
+public class EthProtocolManagerArchitectureTest {
+
+    @Test
+    public void ethProtocolManagerShouldNotContainMergeSpecificBehavior() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu.ethereum.eth.manager"");
+
+        ArchRule rule = noClasses()
+                .that().resideInAPackage(""..eth.manager.."")
+                .should().dependOnClassesThat().haveSimpleName(""PeerFilterAction"");
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,TRUE,0,0,FALSE,"- está indo contra o que a regra diz e não está completa
+- passou porque a classe PeerFilterAction não existe",FALSE,FALSE,,,,TRUE,TRUE,FALSE,FALSE,NO_ARCHITECTURAL_TEST_POSSIBLE,rag,mistral-small-latest
+bitcoinj/bitcoinj,https://github.com/bitcoinj/bitcoinj/pull/2018#discussion_r474295445,msgilligan,MEMBER,core/src/main/java/org/bitcoinj/core/LegacyAddress.java,,"""> Yes, that's the general idea. But is there a reason for the additonal method? Couldn't it all be contained in three `compareTo()` impls? The leaves would call `super.compareTo()` for the comparison on `Address` level.
+ 
+ I thought about doing it that way (1), but decided against it because (a) it seemed wrong to have an implementation of `compareTo` for `Address` that (as a standalone method, that would be inherited by subclasses) was incorrect. It also leaves no unimplemented `abstract` method that subclasses might implement.
+ 
+ Instead I implemented (2) a `compareTo` method that along with the `abstract` `compareAddressTo` method forces subclasses to implement comparison between two objects of the subclass type.
+ 
+ A third way of doing it (3) would be to have an `abstract` `compareTo` in `Address` and provide a protected method that the subclass implementation of `compareTo` can call that will provide the ordering by netParams and subclass.
+ 
+ (3) might be a better way to go. I want to get this fixed, so I'm happy with any of the methods, but after implementing (2), I would say that (3) is my first choice, (2) my second choice, and (1) my last choice.
+ 
+ So let me know what you want me to do. I can implement (3) or (1) or leave it as it is.""","subclass, inherit",bitcoinj,bitcoinj,474295445.0,2020.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class LegacyAddressArchitectureTest {
+
+    @Test
+    public void addressShouldHaveAbstractCompareToMethod() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.bitcoinj.core"");
+
+        ArchRule rule = classes()
+                .that().haveSimpleName(""Address"")
+                .should().beAbstract()
+                .andShould().haveOnlyDeclaredMethods(""compareTo"");
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,FALSE,0,0,FALSE,"- inventou um metodo do ArchUnit
+- verificou se so tem um metodo declarado na classe e esse metodo é compareTo, mas a regra nao fala que tem que ser o unico",FALSE,FALSE,,,,TRUE,TRUE,TRUE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class AddressCompareToArchitectureTest {
+
+    @Test
+    public void addressSubclassesShouldImplementCompareTo() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.bitcoinj.core"");
+
+        ArchRule rule = classes()
+                .that().resideInAnyPackage(""org.bitcoinj.core"")
+                .and().haveSimpleNameEndingWith(""Address"")
+                .and().areNotAssignableTo(""org.bitcoinj.core.Address"")
+                .should().havePublicMethod(""compareTo"", Object.class);
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+hyperledger/besu,https://github.com/hyperledger/besu/pull/2634#discussion_r707609443,shemnon,MEMBER,ethereum/core/src/main/java/org/hyperledger/besu/ethereum/core/contract/CodeCache.java,,"""In general this WrappedAccount scheme won't work.  I would instead suggest `CodeAndHash` where the Hash and Code object are stored as fields, the `equals` method first compares the hash and the code, and the `hashCode` method only returns the `hashCode` of the `Hash`.  Use that as the key instead of any other Account object.  There can be a static factory or constructor too that takes the `Account` object.""",factory,hyperledger,besu,707609443.0,2021.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class CodeCacheArchitectureTest {
+
+    @Test
+    public void codeCacheShouldUseCodeAndHashStructure() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu.ethereum.core.contract"");
+
+        ArchRule rule = classes()
+                .that().haveSimpleName(""CodeCache"")
+                .should().haveOnlyFieldsThat().haveRawType(Hash.class)
+                .orShould().haveOnlyFieldsThat().haveRawType(Code.class);
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,FALSE,1,0,FALSE,"- Inventou um método
+- Está parcialmente de acordo com a regra mas tá muito restritivo. A regra tbm não é clara sobre se esse CodeHash é uma classe nova que ele tá sugerindo",FALSE,FALSE,,,,TRUE,TRUE,FALSE,TRUE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
+
+public class CodeCacheArchitectureTest {
+
+    @Test
+    public void codeCacheShouldNotUseWrappedAccountAsKey() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.hyperledger.besu.ethereum.core"");
+
+        ArchRule rule = classes()
+                .that().haveName(""CodeCache"")
+                .should().notHaveField(""account"")
+                .orShould().notHaveField(""wrappedAccount"")
+                .orShould().notHaveField(""accountObject"");
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+telstra/open-kilda,https://github.com/telstra/open-kilda/pull/3604#discussion_r455824826,surabujin,COLLABORATOR,src-java/network-topology/network-storm-topology/src/main/java/org/openkilda/wfm/topology/network/controller/isl/IslFsm.java,140.0,"""No... the idea here is to reset internal monitor state (ISL can reenter operational state), so you must not use any global monitor instances, you must create all of them here.""",must not use,telstra,open-kilda,455824826.0,2020.0,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noFields;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
+
+public class IslFsmArchitectureTest {
+
+    @Test
+    public void islFsmShouldNotUseGlobalMonitorInstances() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.openkilda.wfm.topology.network.controller.isl"");
+
+        ArchRule rule = noFields()
+                .that().areDeclaredIn(""org.openkilda.wfm.topology.network.controller.isl.IslFsm"")
+                .should().beStatic()
+                .andShould().beFinal()
+                .andShould().haveRawType(""org.openkilda.wfm.topology.network.controller.isl.IslFsm$Monitor"");
+
+        rule.check(importedClasses);
+    }
+
+    @Test
+    public void islFsmShouldCreateMonitorInstancesLocally() {
+        JavaClasses importedClasses = new ClassFileImporter()
+                .importPackages(""org.openkilda.wfm.topology.network.controller.isl"");
+
+        ArchRule rule = methods()
+                .that().areDeclaredIn(""org.openkilda.wfm.topology.network.controller.isl.IslFsm"")
+                .and().areNamed(""resetInternalMonitorState"")
+                .should().callMethodWhere(
+                        target -> target.getOwner().isEquivalentTo(""org.openkilda.wfm.topology.network.controller.isl.IslFsm$Monitor"")
+                                && target.getName().equals(""create"")
+                );
+
+        rule.check(importedClasses);
+    }
+}
+```",TRUE,FALSE,1,0,FALSE,"- assume os nomes das classes, mas a regra nao esta clara em relacao a isso (esta imprecisa)",FALSE,FALSE,,,,TRUE,FALSE,TRUE,FALSE,"```java
+import com.tngtech.archunit.core.domain.JavaClasses;
+import com.tngtech.archunit.core.importer.ClassFileImporter;
+import com.tngtech.archunit.lang.ArchRule;
+import org.junit.Test;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
+
+public class IslFsmArchitectureTest {
+
+    @Test
+    public void islFsmShouldNotUseGlobalMonitorInstances() {
+        JavaClasses classes = new ClassFileImporter()
+                .importPackages(""org.openkilda.wfm.topology.network"");
+
+        ArchRule rule = fields()
+                .that().haveNameMatching("".*monitor.*"")
+                .should().notBeStatic();
+
+        rule.check(classes);
+    }
+}
+```",rag,mistral-small-latest
+,,,,,,"0,75",,,,,,,,,,,,,,,,,,,,,,NO_ARCHITECTURAL_TEST_POSSIBLE,rag,mistral-small-latest

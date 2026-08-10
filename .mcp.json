@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "google-drive": {
+      "command": "npx",
+      "args": ["-y", "@piotr-agier/google-drive-mcp"],
+      "env": {
+        "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "C:\\Users\\andri\\.config\\google-drive-mcp\\gcp-oauth.keys.json"
+      }
+    }
+  }
+}

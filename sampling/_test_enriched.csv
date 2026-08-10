@@ -1,0 +1,230 @@
+repository,comment_url,author,author_association,file_path,line,comment_body,matched_keywords,is_design_restriction,source_file,owner,repo,comment_id,comment_year,num_characters,num_words,num_sentences,avg_sentence_length,comment_file_path_depth
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3294#discussion_r509142192,gemmellr,MEMBER,artemis-commons/src/main/java/org/apache/activemq/artemis/utils/collections/LinkedListImpl.java,124.0,"""This would seem to be the 'missing link' from the interface, whose absence that made the other methods presence seem off. Feels like either it should be added too, or a new interface etc per previous comments.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,509142192.0,2020.0,211,37,2,18.5,10
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3352#discussion_r527851496,michaelandrepearce,CONTRIBUTOR,artemis-server/src/main/java/org/apache/activemq/artemis/core/postoffice/impl/AddressImpl.java,,"""If you need something just for tests we would be better extracting interface and then in test injecting a mock or interception that checks the call count.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,527851496.0,2020.0,156,27,1,27.0,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3363#discussion_r552055483,clebertsuconic,CONTRIBUTOR,artemis-server/src/main/java/org/apache/activemq/artemis/core/postoffice/impl/PersistentDuplicateIDCache.java,,"""Can you add a comment here on why we did not use Inheritance and reusability?
+ 
+ I spoke with you on this.. I understand the issue.. but if we document with a Javadoc may prevent others from trying to use a single base class.""","base class, inherit",Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,552055483.0,2021.0,227,43,4,10.75,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3397#discussion_r555562814,franz1981,CONTRIBUTOR,artemis-server/src/main/java/org/apache/activemq/artemis/core/paging/cursor/PagedReferenceImpl.java,36.0,"""Yes but i was young :)
+ I didn't know that pages references are never placed on the queue, hence they don't need to extends node""",extends,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,555562814.0,2021.0,130,25,1,25.0,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3448#discussion_r574019026,michaelandrepearce,CONTRIBUTOR,artemis-protocols/artemis-amqp-protocol/src/main/java/org/apache/activemq/artemis/protocol/amqp/converter/CoreAmqpConverter.java,422.0,"""Can we use an interface here. And not concrete classes""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,574019026.0,2021.0,56,10,2,5.0,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3448#discussion_r574052199,michaelandrepearce,CONTRIBUTOR,artemis-protocols/artemis-amqp-protocol/src/main/java/org/apache/activemq/artemis/protocol/amqp/converter/CoreAmqpConverter.java,422.0,"""I got that you want to remove the current api. But still can have an interface even if an internal one""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,574052199.0,2021.0,104,21,2,10.5,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3448#discussion_r574066419,clebertsuconic,CONTRIBUTOR,artemis-protocols/artemis-amqp-protocol/src/main/java/org/apache/activemq/artemis/protocol/amqp/converter/CoreAmqpConverter.java,170.0,"""@michaelandrepearce I did not want to depend on JMS at the first time I implemented the converter. I did it back then because it was the easy route. (copy and paste the client API, depend on the interfaces and get done with it).
+ 
+ Now I need to remove the dependency. Using concrete classes is the way to go here.. I don't think there's much to discuss. .unless everybody is opposing to this change.. which I can't see it as a bad thing.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,574066419.0,2021.0,440,82,8,10.25,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3448#discussion_r574076088,clebertsuconic,CONTRIBUTOR,artemis-protocols/artemis-amqp-protocol/src/main/java/org/apache/activemq/artemis/protocol/amqp/converter/CoreAmqpConverter.java,422.0,"""the AMQP Protocol Head should not depend on JMS at all.. no need for it just for the interfaces definition that are not required.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,574076088.0,2021.0,131,24,2,12.0,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3456#discussion_r577527749,sebthom,CONTRIBUTOR,artemis-core-client/src/main/java/org/apache/activemq/artemis/core/remoting/impl/ssl/DefaultOpenSSLContextFactory.java,32.0,"""The SSLSupport class basically is such a config class, but it resides in the impl package.
+ Introduce something like an SSLContextConfig class on the API/SPI level would from my view be beneficial too, but it should then also be used for the JDK SSLContextFactory, e.g. the signature should change from
+ 
+ ```java
+    SSLContext getSSLContext(Map<String, Object> configuration,
+            String keystoreProvider, String keystorePath, String keystorePassword,
+            String truststoreProvider, String truststorePath, String truststorePassword,
+            String crlPath, String trustManagerFactoryPlugin, boolean trustAll) throws Exception;
+ ```
+ to
+ ```
+    SSLContext getSSLContext(SSLContextConfig config) throws Exception;
+ ```
+ 
+ I can do this in a backward compatible way using default methods, but I would get the OK to do so from at least two reviewers. @jbertram WDYT?""",factory,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,577527749.0,2021.0,886,112,4,28.0,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3569#discussion_r630167338,clebertsuconic,CONTRIBUTOR,artemis-server/src/main/java/org/apache/activemq/artemis/core/server/Queue.java,501.0,"""This is also breaking the contract on the Queue...
+ 
+ 
+ You have Queue::deliver already checking the message on handle(ref, consumer);
+ 
+ Whatever happens here needs to be treated inside handle.
+ 
+ Perhaps having a specialized version of handle would be a better choice.
+ 
+ 
+ having this canBeDelivered happened at the proceedDeliver can create a lot of other issues... like I'm predicting with leaving references and message on the journal and paging.""",contract,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,630167338.0,2021.0,454,67,5,13.4,10
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3590#discussion_r637285931,clebertsuconic,CONTRIBUTOR,artemis-cli/src/main/java/org/apache/activemq/artemis/cli/commands/messages/Transfer.java,,"""Can we make this consistent to ./artemis consumer... so this would come as --message-count ?
+ 
+ Can you check others...
+ 
+ if you want to expand towards those options.. isn't this something you could share a common base class with consumer?""",base class,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,637285931.0,2021.0,242,39,5,7.8,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3605#discussion_r644327253,franz1981,CONTRIBUTOR,artemis-journal/src/main/java/org/apache/activemq/artemis/core/journal/impl/JournalImpl.java,,"""Michael P spent some time to save boxed Long instances to be allocated and I think we should continue here: let's create a specific interface that can use primitive long and boolean""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,644327253.0,2021.0,183,32,1,32.0,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3794#discussion_r728659828,michaelandrepearce,CONTRIBUTOR,artemis-server/src/main/java/org/apache/activemq/artemis/core/management/impl/openmbean/OpenTypeSupport.java,333.0,"""The intent of protocol support is theyre a layer and self contained within their protocol modules, else we end up having all protocols just mis matching all over the place. Can we look to abstract out and interface whats needed in core server so that protocols can extend and then have protocol specifics in protocol module.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,728659828.0,2021.0,326,56,2,28.0,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3841#discussion_r744110439,michaelandrepearce,CONTRIBUTOR,artemis-core-client/src/main/java/org/apache/activemq/artemis/core/message/openmbean/MessageOpenTypeFactory.java,,"""This is a bit dangerous as it exposes class name to api, can we make this something more explicit e.g. add interface to message api such as (getProtocol) and then for the protocol implementation classes to implement that returning a constant value.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,744110439.0,2021.0,250,42,2,21.0,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/3983#discussion_r829945526,gemmellr,MEMBER,artemis-commons/src/main/java/org/apache/activemq/artemis/utils/SizeAwareMetric.java,,"""Given these only looks to be used to call an equivalent method on anther object, could they be combined into one callback and simply pass the boolean as well? Would need to use a custom callback interface though (or a BiConsumer with boxing). Not really a hardship given it would probably just be supplied with a lambda these days and never actually implemented.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,829945526.0,2022.0,364,63,3,21.0,9
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4099#discussion_r883657576,gemmellr,MEMBER,tests/integration-tests/src/test/java/org/apache/activemq/artemis/tests/integration/amqp/JMSTemporaryDestinationWithSecurityTest.java,,"""The non-AMQP tests shouldn't be in this package, they should go in the respective core and openwire related package trees. 2/3rds of the tests here dont use AMQP at all it seems, which just shouldnt be the case.
+ 
+ I'd suggest a subclass in each of the appropriate packages overriding something from a base class to provide the appropriate ConnectionSupplier / config. Or sticking this as-is in a specific cross-protocol handling package, related to the functionality.""","base class, subclass",Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,883657576.0,2022.0,470,75,4,18.75,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4101#discussion_r891298940,gemmellr,MEMBER,artemis-server/src/main/java/org/apache/activemq/artemis/core/paging/impl/Page.java,,"""This seems odd. If its no longer comparable, perhaps remove the interface?""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,891298940.0,2022.0,76,12,2,6.0,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4237#discussion_r983420108,gemmellr,MEMBER,artemis-server/src/main/java/org/apache/activemq/artemis/spi/core/security/jaas/AbstractPrincipalLoginModule.java,,"""Similar to earlier comments, this changes the logger used by the subclasses to all be the same name, making it no longer possible to tell which one the logging related to. Should instead make them pass in their own static logger to retain existing logging behaviour.""",subclass,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,983420108.0,2022.0,268,46,2,23.0,12
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4363#discussion_r1101634968,gemmellr,MEMBER,artemis-server/src/main/java/org/apache/activemq/artemis/core/server/impl/QueueImpl.java,,"""Rather than make it non-static and add a new reference to the parent queue object, it seems like all the Consumer impls passsed to addConsumer already have getQueue(). Could that be promoted to the interface and used instead to get the name for the toString?""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,1101634968.0,2023.0,260,45,2,22.5,11
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4362#discussion_r1111483997,brusdev,MEMBER,artemis-cli/src/test/java/org/apache/activemq/artemis/cli/commands/CreateTest.java,,"""CreateTest extend CliTestBase to inherit `temporaryFolder`
+ ```suggestion
+ public class CreateTest extends CliTestBase {
+ ```""","extends, inherit",Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,1111483997.0,2023.0,127,14,1,14.0,10
+apache/activemq-artemis,https://github.com/apache/activemq-artemis/pull/4385#discussion_r1121396429,clebertsuconic,CONTRIBUTOR,artemis-commons/src/main/java/org/apache/activemq/artemis/utils/NetworkUtil.java,30.0,"""This TestMode is a big concern for me.
+ 
+ I would play with interfaces, say make an interface called NetowrkResolver,
+ 
+ 
+ Then you would make a NetowrkUtil implement NetworkResolver, that would be a singleton.
+ 
+ NetworkConnection would get NetworkUtil.getInstance() as the NetworkResolver by default.
+ 
+ 
+ you make a method package private in NetworkConnection to replace the resolver by your test Instance.
+ 
+ 
+ You create an accessor that leaves on a test only.
+ 
+ 
+ There are a couple examples that are using Accessor at Package level exposing a public method.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,apache,activemq-artemis,1121396429.0,2023.0,567,83,6,13.8333,9
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/549#discussion_r396441452,BillyYccc,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/SqlClient.java,51.0,"""how about keeping the `prepare` APIs unchanged and replace the `SqlClient` APIs with:
+ ```
+ public interface SqlClient {
+     Statement<RowSet<Row>> createStatement(String sql);
+ 
+     void close();
+ }
+ ```
+ 
+ ```
+ public interface Statement<R> {
+ 
+     <K> Statement<R> addOption(PropertyKind<K> propertyKind);
+ 
+     <T> Statement<SqlResult<T>> asCollector(Collector<?, ?, T> collector);
+ 
+     Future<R> query();
+ 
+     Statement<R> query(Handler<AsyncResult<R>> handler);
+ 
+     Future<R> execute();
+ 
+     Statement<R> execute(Handler<AsyncResult<R>> handler);
+ 
+     Future<R> execute(Tuple params);
+ 
+     Statement<R> execute(Tuple params, Handler<AsyncResult<R>> handler);
+ 
+     Future<R> executeBatch(List<Tuple> batch);
+ 
+     Statement<R> executeBatch(List<Tuple> batch, Handler<AsyncResult<R>> handler);
+ 
+ }
+ ```
+ 
+ In this way the `Statement` interface is only a container for SQL string and could be used for `simple query`, one-shot `prepared query` and `prepared batch`. And the `SqlConnection#prepare` and `PreparedQuery` interface works as before""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,396441452.0,2020.0,1069,103,2,51.5,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/549#discussion_r396479953,aguibert,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/SqlClient.java,51.0,"""@BillyYccc What about `Cursor` and `RowStream` result types that only apply to prepared queries? I think it's important to have the return-type-setting `asXXX()` methods on the interface for consistency. This is the main reason why I had the extended `PreparedQuery` interface in the original proposal. If we can apply Cursor and RowStream results to non-prepared statements, then it wouldn't be an issue.
+ 
+ Also, I think it's important to have consistent naming convention on the query execution methods (i.e. `execute()` and `executeBatch()`), it's not really clear that `query()` is so similar to `execute()`, and having a separate `Query` and `PreparedQuery` interface would alleviate that.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,396479953.0,2020.0,697,103,6,17.1667,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/554#discussion_r397206860,aguibert,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/PreparedStatement.java,75.0,"""Since `cursor()` and `createStream()` are both different flavors of executing queries, it seems that they would be better suited on the `Query` interface. 
+ 
+ Basically there are 4 ways that a user can retrieve results from their query:
+  - RowSet<Row> (default way)
+  - Function<Row,U>
+  - Collector
+  - Cursor (prepared statement only)
+  - RowStream<Row> (prepared statement only)
+ 
+ I think it would be good if we only had 1 way of executing a query (via `execute` on the `Query` interface) and the result type could be selected prior to execution. For example:
+  - (nothing needed to get the default RowSet)
+  - `Query#mapping(Function<Row,U>)`
+  - `Query#collecting(Collector)`
+  - `Query#streaming(int fetchSize)` (proposed)
+  - `Query#withCursor()` (proposed)""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,397206860.0,2020.0,768,108,3,36.0,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/554#discussion_r397241470,vietj,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/PreparedStatement.java,75.0,"""As I said, using this from a pool is error prone. A cursor is an advanced feature and the user should use a connection to interact with a Cursor and it does not fit well with the `SqlClient` interface that provides exclusively one-shot operation that do not require any close operation to release the resource.""","should use, interface",Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,397241470.0,2020.0,312,55,2,27.5,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/554#discussion_r397287485,aguibert,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/Query.java,,"""I think we need to have a separate `PreparedQuery` interface, because the methods that accept a `Tuple` argument are only for prepared queries.
+ Currently both `createQuery()` and `createPreparedQuery()` return type `Query`. As @BillyYccc pointed out a user could try to send in params to a non-prepared query, which is invalid:
+ ```java
+ // Error: cannot set params on a non-prepared query
+ client.createQuery(SQL).execute(Tuple.of(""""foo""""));
+ ```""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,397287485.0,2020.0,450,62,3,20.6667,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/554#discussion_r397297854,aguibert,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/Query.java,,"""What is the opposition to having a separate `PreparedQuery` interface that extends the base `Query` interface? It seems like a good improvement to make the API more type-safe. We could catch these errors at compile-time as opposed to blowing up at runtime.""","interface, extends",Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,397297854.0,2020.0,258,42,3,14.0,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/574#discussion_r406114334,vietj,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/Transaction.java,29.0,"""I removed it for several reasons:
+ 
+ - I wanted to have the ability to have `Transaction` extends `Future<Void>` instead of having a `result()` field and extending `SqlClient` was preventing this (unless we annotated `SqlClient` with `@VertxGen(concrete = false)`)
+ - we might add in the future the `withTransaction` method to `SqlClient` and in this case it does not make sense to have `withTransaction` on `Transaction` in this situation""",extends,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,406114334.0,2020.0,441,67,1,67.0,7
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/874#discussion_r563033053,BillyYccc,MEMBER,vertx-sql-client/src/main/java/io/vertx/sqlclient/impl/pool/SqlConnectionPool.java,203.0,"""I'm wondering whether we can remove `Connection` interface and just wrap `SqlConnection` in `PooledConnection` instead as we have to wrap `Connection` in `SqlConnection` each time for connection acquirement.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,563033053.0,2021.0,209,28,1,28.0,9
+eclipse-vertx/vertx-sql-client,https://github.com/eclipse-vertx/vertx-sql-client/pull/1237#discussion_r975100349,franz1981,NONE,vertx-mysql-client/src/main/java/io/vertx/mysqlclient/impl/MySQLRowDesc.java,,"""ColumnNames aren'ts supposed to change -> I would override and throw unsupported exception on list modifiers .> or just save `ColumnNames` to extends `AbstractList` and keep it as it is ie a doman immutable class""","extends, override",Yes,comentarios_classificados_pt4_3a_exec.csv,eclipse-vertx,vertx-sql-client,975100349.0,2022.0,214,35,1,35.0,8
+DiscordSRV/DiscordSRV,https://github.com/DiscordSRV/DiscordSRV/pull/1186#discussion_r663419923,Dinty1,MEMBER,src/main/java/github/scarsz/discordsrv/api/events/DiscordServerCommandEvent.java,,"""You *really* should have this just implement the `Cancellable` interface and check if the event gets cancelled rather than doing this""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,DiscordSRV,DiscordSRV,663419923.0,2021.0,135,21,1,21.0,8
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/681#discussion_r376743547,ahmedahamid,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/zk/ZkAdapter.java,,"""Just thinking out loud (I'm not sure this is a great suggestion): I often feel a little nervous about such getters. Even though they're only intended for testing, there's not much preventing anyone (in the same package) from using it. Of course it can also be easily made accessible everywhere by just marking it public.
+ 
+ Would it be better if we introduce a visible-for-testing package private `createZkClient()` that tests can override to get access to the ZkClient? This would make `_zkClient` itself inaccessible through the API of `ZkAdapter`, but it also means we'd have to introduce a sub-type in tests (slightly tedious but that's exactly the point; make it more work to get access to ZkClient).
+ 
+ ```java
+ /***************** ZkAdapter.java *****************/
+ 
+ public void connect() {
+     ...
+     _zkclient = createZkClient();
+     ...
+ }
+ 
+ @VisibleForTesting
+ ZkClient createZkClient() {
+     return new ZkClient(_zkServers, _sessionTimeout, _connectionTimeout, _operationRetryMs);
+ }
+ 
+ /***************** TestZkAdapter.java *****************/
+ 
+ private SpyingZkAdapter createZkAdapter(String testCluster) {
+     return new SpyingZkAdapter(_zkConnectionString, testCluster, defaultTransportProviderName,  ZkClient.DEFAULT_SESSION_TIMEOUT,
+         ZkClient.DEFAULT_CONNECTION_TIMEOUT, null);
+ }
+ 
+ private static class SpyingZkAdapter extends ZkAdapter {
+     private ZkClient _zkClient;
+ 
+     public SpyingZkAdapter(String zkConnectionString, String testCluster, String defaultTransportProviderName,
+         int defaultSessionTimeout, int defaultConnectionTimeout, ZkAdapterListener listener) {
+         super(zkConnectionString, testCluster, defaultTransportProviderName, defaultSessionTimeout,
+             defaultConnectionTimeout, listener);
+     }
+ 
+     @Override
+     ZkClient createZkClient() {
+         _zkClient = spy(super.createZkClient());
+         return _zkClient;
+     }
+ 
+     public ZkClient getZkClient() {
+         return _zkClient;
+     }
+ }
+ 
+ @Test
+ public void testDeleteTasksWithPrefix() throws IOException {
+     ...
+     // Set operation timeout of 5secs so ZK doesn't end up retrying for the longer default
+     SpyingZkAdapter adapter =  createZkAdapter(testCluster);
+     ...
+ }
+ ```""","extends, override",Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,376743547.0,2020.0,2237,238,10,23.8,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/696#discussion_r401962322,ahmedahamid,COLLABORATOR,datastream-kafka/src/main/java/com/linkedin/datastream/kafka/KafkaProducerWrapper.java,237.0,"""@somandal 
+ I think that's okay; this method's intended to be overriden by another class in the same package. If it's marked `protected`, it'll be more visible than it needs to be, `private` wouldn't allow it to be overriden, and `public` is too permissive.""","intended to, override",Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,401962322.0,2020.0,259,43,2,21.5,8
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/705#discussion_r417666505,vmaheshw,COLLABORATOR,datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/mirrormaker/KafkaMirrorMakerConnectorTask.java,269.0,"""I think you should move this in a function in AbstractKafkaBasedConnectorTask and use that function and avoid using the map outside the class. You should also set the visibilty to private in that case.""",avoid,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,417666505.0,2020.0,203,34,2,17.0,10
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/737#discussion_r466656876,somandal,COLLABORATOR,datastream-common/src/main/java/com/linkedin/datastream/common/BrooklinEnvelope.java,,"""can we instead use `Headers` which is an Iterable of Header? This is what the ConsumerRecord's getHeaders() returns:
+ 
+ `    /**
+      * The headers
+      */
+     public Headers headers() {
+         return headers;
+     }`
+ 
+ And headers looks like this:
+ 
+ `public interface Headers extends Iterable<Header>`""","interface, extends",Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,466656876.0,2020.0,311,41,2,20.5,8
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/740#discussion_r468701276,somandal,COLLABORATOR,datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java,,"""Since this is an abstract class which needs to be extended by actual Connectors, can we take a metrics prefix as input and use that to construct the metrics instead? This way, the metrics will be more meaningful, and it'll be easier to differentiate between different connectors that use this as their base.
+ 
+ You can look at `AbstractKafkaBasedConnectorTask` to see how connector tasks that extend it construct and pass their metrics prefix. We do want both the extending class name and the connector name to be part of the metrics prefix. This is because we have many connectors which use the same class.""",abstract class,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,468701276.0,2020.0,609,103,5,20.6,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/740#discussion_r468703292,somandal,COLLABORATOR,datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java,572.0,"""Since this is an abstract class, you need to fix all the extenders of this class to call super.getMetricsInfos() in their override of getMetricsInfos(), along with their existing code to return all metrics, otherwise this metric won't be picked up by them. Any in-house Connectors need to be fixed too.""","abstract class, override",Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,468703292.0,2020.0,304,50,2,25.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/792#discussion_r560724441,vmaheshw,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/StickyMulticastStrategy.java,,"""Do you think it will make more sense to make this private and expose the apis to get and modify to avoid the Derived classes from abusing it?""",avoid,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,560724441.0,2021.0,143,28,1,28.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/800#discussion_r570632990,somandal,COLLABORATOR,datastream-server/src/test/java/com/linkedin/datastream/server/assignment/TestStickyPartitionAssignment.java,430.0,"""We'd either need to extend MetricsAware or extend the AssignmentStrategy interface to add a method for deregistration of metrics. Is that okay with you? Also, depending on how this is done, will need to see how easy it is to simulate in tests.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,570632990.0,2021.0,245,43,3,14.3333,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r626180239,jzakaryan,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadBasedPartitionAssignmentStrategy.java,,"""Should this be an interface and injected in the `LoadBasedPartitionAssignmentStrategy` constructor? Do we plan to have multiple implementations for this, and swap one with another?""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,626180239.0,2021.0,182,25,2,12.5,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r627110377,vmaheshw,COLLABORATOR,datastream-server-api/src/main/java/com/linkedin/datastream/server/ClusterThroughputInfo.java,,"""what is the purpose of this setter? I think exposing these method let the user change the cluster name without replacing the partition-info, which can result in incorrect mapping. We should avoid exposing such apis""",avoid,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,627110377.0,2021.0,216,35,3,11.6667,8
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r627619248,vmaheshw,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadBasedPartitionAssignmentStrategyFactory.java,,"""Can you extend `StickyPartitionAssignmentStrategyFactory`? Most of this code is duplicate and you should be able to get rid of it.""",factory,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,627619248.0,2021.0,132,20,2,10.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r627806363,jzakaryan,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadBasedPartitionAssignmentStrategy.java,51.0,"""Why? I think interfaces should come first.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,627806363.0,2021.0,44,7,2,3.5,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r629744679,atoomula,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadBasedPartitionAssigner.java,21.0,"""Shouldn't this be a pluggable interface ?""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,629744679.0,2021.0,43,7,1,7.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/824#discussion_r629748112,shrinandthakkar,COLLABORATOR,datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamResources.java,,"""DatastreamResources should only depend upon the DatastreamStore Iface and not on something which implements it, like zk. consider implementing some helper functions in the store Iface which helps retrieve zk- related data.""",implements,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,629748112.0,2021.0,224,32,2,16.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/823#discussion_r629755118,jzakaryan,COLLABORATOR,datastream-server/src/main/java/com/linkedin/datastream/server/assignment/LoadBasedPartitionAssigner.java,21.0,"""We had this discussion with Vaibhav as well. For now we'll keep it as a class. When we have multiple implementations, we'll make it an interface.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,629755118.0,2021.0,147,26,3,8.6667,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/822#discussion_r630357397,shrinandthakkar,COLLABORATOR,datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamStore.java,,"""Umm no, since DatastreamResources should only depend upon the DatastreamStore Iface and not on something which implements it, like zk. that's why I made helper functions in the store Iface which helps retrieve zk- related data.""",implements,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,630357397.0,2021.0,229,36,2,18.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/822#discussion_r630422323,vmaheshw,COLLABORATOR,datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamStore.java,,"""Since this is a generic `DatastreamStore` interface, exposing these APIs do not make sense. You are making a very strong assumption that DatastreamStore will have a dedicated path for connector task and reading that path will give you the instance. This is all what `ZookeeperBackedDatastreamStore` does, but it is not mandatory for the other Datastream to do. IMHO, you should just expose a method that returns the instance when connector and tasks are provided.""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,630422323.0,2021.0,465,74,4,18.5,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/822#discussion_r630587740,jzakaryan,COLLABORATOR,datastream-server-restli/src/main/java/com/linkedin/datastream/server/dms/DatastreamStore.java,,"""This seems out of place when compared to the rest of the methods in this interface. I would suggest to have a method for retrieving hostname, which will have `connectorName` and `taskName` as arguments. That way you won't leak the raw data from the store (which, as mentioned in another comment, may not even be in JSON).""",interface,Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,630587740.0,2021.0,323,57,3,19.0,9
+linkedin/brooklin,https://github.com/linkedin/brooklin/pull/825#discussion_r631472957,somandal,COLLABORATOR,datastream-kafka-connector/src/main/java/com/linkedin/datastream/connectors/kafka/AbstractKafkaConnector.java,,"""Should this only be added for KafkaMirrorMakerConnector, since other connectors that use this abstract base class don't necessarily use regexes (KafkaConnector,  MySqlKafkaConnector)? Perhaps override the `validateUpdateDatastreams` function in the KafkaMirrorMakerConnector, call the super's `validateUpdateDatastreams` and add the logic for source regex validation there?""","base class, override",Yes,comentarios_classificados_pt4_3a_exec.csv,linkedin,brooklin,631472957.0,2021.0,375,43,2,21.5,9

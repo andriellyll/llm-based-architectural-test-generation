@@ -1,0 +1,19 @@
+=== Sumário das features ===
+
+                         count        mean         std   min      25%      50%     75%     max  null_count
+num_characters            50.0  343.440000  346.378710  43.0  162.500  247.500  423.75  2237.0           0
+num_words                 50.0   50.420000   38.383186   7.0   27.250   42.000   62.75   238.0           0
+num_sentences             50.0    2.740000    1.838478   1.0    2.000    2.000    3.00    10.0           0
+avg_sentence_length       50.0   20.063668   11.253511   3.5   12.725   18.875   24.70    67.0           0
+comment_file_path_depth   50.0    9.500000    1.619398   7.0    9.000    9.000   11.00    12.0           0
+
+
+
+=== Matriz de correlação ===
+
+                         num_characters  num_words  num_sentences  avg_sentence_length  comment_file_path_depth
+num_characters                 1.000000   0.970910       0.701383             0.339365                -0.204655
+num_words                      0.970910   1.000000       0.769705             0.338495                -0.182387
+num_sentences                  0.701383   0.769705       1.000000            -0.224628                 0.044556
+avg_sentence_length            0.339365   0.338495      -0.224628             1.000000                -0.342032
+comment_file_path_depth       -0.204655  -0.182387       0.044556            -0.342032                 1.000000
