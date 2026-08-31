@@ -13,6 +13,8 @@ class GenerationApproach(ABC):
         file_path: str,
         topic_id: int | None = None,
         project_context: str | None = None,
+        owner: str = "",
+        repo: str = "",
     ) -> str:
         """Return generated ArchUnit Java test or the string NO_ARCHITECTURAL_TEST_POSSIBLE."""
         ...

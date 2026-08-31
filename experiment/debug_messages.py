@@ -7,9 +7,9 @@ Two modes:
                - Agent: each iteration, tool calls, tool results, final output
 
 Usage:
-    python -m experiment.debug_messages --input sampling/sample_10_mixed.csv --row 0
-    python -m experiment.debug_messages --input sampling/sample_10_mixed.csv --row 0 --approach rag
-    python -m experiment.debug_messages --input sampling/sample_10_mixed.csv --row 0 --approach agent --run
+    python -m experiment.debug_messages --input data/sample_10_mixed.csv --row 0
+    python -m experiment.debug_messages --input data/sample_10_mixed.csv --row 0 --approach rag
+    python -m experiment.debug_messages --input data/sample_10_mixed.csv --row 0 --approach agent --run
 """
 
 import argparse
@@ -92,7 +92,7 @@ def dry_run(approach_name, design_rule, file_path, topic_id, project_context):
 # Run mode: actually call the model with verbose tracing
 # ---------------------------------------------------------------------------
 
-def run_verbose(approach_name, design_rule, file_path, topic_id, project_context):
+def run_verbose(approach_name, design_rule, file_path, topic_id, project_context, owner="", repo=""):
 
     if approach_name == "prompt_only":
         from experiment.approaches.prompt_only import PromptOnlyApproach
@@ -119,40 +119,46 @@ def run_verbose(approach_name, design_rule, file_path, topic_id, project_context
         from experiment.approaches.agent import AgentApproach
         approach = AgentApproach()
 
-        # Patch _call_tool to print each tool call
+        # Patch _call_tool to print each tool call and its result
         original_call_tool = approach._call_tool
 
         def verbose_call_tool(name, arguments):
-            print(f"\n  >> TOOL: {name}")
+            print(f"\n  >> TOOL CALL: {name}")
             for k, v in arguments.items():
-                v_str = str(v)
-                print(f"     {k}: {v_str[:120]!r}")
+                print(f"     {k}: {str(v)[:200]!r}")
             result = original_call_tool(name, arguments)
-            preview = (result or "")[:300]
-            print(f"     result ({len(result or '')} chars): {preview!r}")
+            preview = (result or "")[:500]
+            suffix = "..." if len(result or "") > 500 else ""
+            print(f"     RESULT ({len(result or '')} chars):\n{preview}{suffix}")
             return result
 
         approach._call_tool = verbose_call_tool
 
-        # Patch client.complete to show each iteration
+        # Patch client.complete to show each iteration header
         original_complete = approach._client.complete
         iteration_counter = [0]
 
-        def verbose_complete(messages, tools=None):
+        def verbose_complete(messages, tools=None, **kwargs):
             iteration_counter[0] += 1
             n = iteration_counter[0]
             print(f"\n{SEP}")
             print(f"=== Iteration {n}  ({len(messages)} messages in history) ===")
-            response = original_complete(messages, tools=tools)
-            content_preview = (response.content or "")[:200]
+            response = original_complete(messages, tools=tools, **kwargs)
+            content_preview = (response.content or "")[:300]
             tool_names = [tc.name for tc in response.tool_calls]
-            print(f"  content  : {content_preview!r}")
-            print(f"  tool_calls: {tool_names}")
+            print(f"  tool_calls : {tool_names}")
+            if content_preview:
+                print(f"  content    : {content_preview!r}")
+            print(f"  tokens     : in={response.input_tokens} out={response.output_tokens} cached={response.cached_tokens}")
             return response
 
         approach._client.complete = verbose_complete
 
-        result = approach.generate(design_rule, file_path, topic_id=topic_id, project_context=project_context)
+        result = approach.generate(
+            design_rule, file_path,
+            topic_id=topic_id, project_context=project_context,
+            owner=owner, repo=repo,
+        )
         print(f"\n{SEP}")
         print("=== FINAL OUTPUT ===")
         print(result)
@@ -165,23 +171,32 @@ def run_verbose(approach_name, design_rule, file_path, topic_id, project_context
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, required=True)
-    parser.add_argument("--row", type=int, default=0, help="0-based row index")
+    parser.add_argument("--row", type=int, nargs="+", default=[0],
+                        help="One or more 0-based row indices (e.g. --row 0 1 2)")
     parser.add_argument("--approach", choices=["prompt_only", "rag", "agent"], default="prompt_only")
     parser.add_argument("--run", action="store_true", help="Actually call the model (default: dry-run)")
     args = parser.parse_args()
 
-    row = _load_row(args.input, args.row)
-    design_rule, file_path, owner, repo, comment_id, topic_id = _parse_row(row)
-
     from experiment.github_context import fetch_project_context
-    project_context = fetch_project_context(owner, repo, file_path, comment_id=comment_id)
 
-    _print_header(args.row, owner, repo, file_path, topic_id, design_rule, project_context)
+    BIG_SEP = "=" * 70
 
-    if args.run:
-        run_verbose(args.approach, design_rule, file_path, topic_id, project_context)
-    else:
-        dry_run(args.approach, design_rule, file_path, topic_id, project_context)
+    for row_index in args.row:
+        if len(args.row) > 1:
+            print(f"\n{BIG_SEP}")
+            print(f"  ROW {row_index}")
+            print(f"{BIG_SEP}\n")
+
+        row = _load_row(args.input, row_index)
+        design_rule, file_path, owner, repo, comment_id, topic_id = _parse_row(row)
+        project_context = fetch_project_context(owner, repo, file_path, comment_id=comment_id, comment=design_rule)
+
+        _print_header(row_index, owner, repo, file_path, topic_id, design_rule, project_context)
+
+        if args.run:
+            run_verbose(args.approach, design_rule, file_path, topic_id, project_context, owner=owner, repo=repo)
+        else:
+            dry_run(args.approach, design_rule, file_path, topic_id, project_context)
 
 
 if __name__ == "__main__":

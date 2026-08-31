@@ -46,6 +46,8 @@ class RAGApproach(GenerationApproach):
         file_path: str,
         topic_id: int | None = None,
         project_context: str | None = None,
+        owner: str = "",
+        repo: str = "",
     ) -> str:
         from experiment import config
         docs = retrieve(design_rule, k=config.RAG_TOP_K)
@@ -53,4 +55,7 @@ class RAGApproach(GenerationApproach):
         response = self._client.complete(messages)
         self.last_input_tokens = response.input_tokens
         self.last_output_tokens = response.output_tokens
+        self.last_cached_tokens = response.cached_tokens
+        self.last_reasoning = response.reasoning
+        self.last_finish_reason = response.finish_reason
         return response.content.strip()
