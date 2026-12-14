@@ -46,7 +46,7 @@ Evaluation covers four phases:
 
 All data files are hosted on Zenodo:
 
-> **[Dataset link — TODO: add Zenodo DOI after upload]**
+> [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25210473.svg)](https://doi.org/10.5281/zenodo.25210473)
 
 Download and extract the archive so the following paths exist relative to this repo root:
 
