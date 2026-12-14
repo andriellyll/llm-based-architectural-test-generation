@@ -25,6 +25,7 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 TOGETHER_API_KEY = os.getenv("TOGETHER_API_KEY")
 MINIMAX_API_KEY = os.getenv("MINIMAX_API_KEY")
 DEEPINFRA_API_KEY = os.getenv("DEEPINFRA_API_KEY")
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 
 # PostgreSQL / LlamaIndex PGVectorStore settings
 # Matches constants.py from the original experiment (db_creation.py)

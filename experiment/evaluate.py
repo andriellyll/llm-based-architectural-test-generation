@@ -28,10 +28,7 @@ ROOT = Path(__file__).parent.parent
 
 SKIP_VALUES = {"NO_ARCHITECTURAL_TEST_POSSIBLE", "ERROR", ""}
 EVAL_FIELDS = [
-    "syntactic_validity",
-    "correct_archunit_usage",
     "semantic_alignment_score",
-    "violation_detection_potential",
     "explanation",
 ]
 
@@ -61,14 +58,17 @@ def evaluate_file(input_path: Path, output_path: Path):
 
     client = Mistral(api_key=config.MISTRAL_API_KEY)
 
-    # Load already-evaluated rows for checkpointing
+    # Load already-evaluated rows for checkpointing; skip rows with api_error so they are retried
     done_urls: set[str] = set()
+    cached_rows: list[dict] = []
     if output_path.exists():
         with open(output_path, encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 url = row.get("comment_url", "").strip()
-                if url and any(row.get(ef) for ef in EVAL_FIELDS):
+                is_api_error = str(row.get("explanation", "")).startswith("api_error:")
+                if url and any(row.get(ef) for ef in EVAL_FIELDS) and not is_api_error:
                     done_urls.add(url)
+                    cached_rows.append(row)
 
     with open(input_path, newline="", encoding="utf-8") as infile:
         reader = csv.DictReader(infile)
@@ -82,16 +82,18 @@ def evaluate_file(input_path: Path, output_path: Path):
         and r.get("comment_url", "").strip() not in done_urls
     ]
 
-    print(f"Evaluating {len(to_eval)} rows from {input_path.name}")
+    print(f"Evaluating {len(to_eval)} rows from {input_path.name} ({len(cached_rows)} already done)")
 
-    write_header = not output_path.exists()
+    # Rewrite output keeping only successful rows, so api_error rows are replaced on retry
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", newline="", encoding="utf-8") as outfile:
+        writer = csv.DictWriter(outfile, fieldnames=all_fields, extrasaction="ignore")
+        writer.writeheader()
+        for row in cached_rows:
+            writer.writerow(row)
 
     with open(output_path, "a", newline="", encoding="utf-8") as outfile:
         writer = csv.DictWriter(outfile, fieldnames=all_fields, extrasaction="ignore")
-        if write_header:
-            writer.writeheader()
-
         for i, row in enumerate(to_eval, 1):
             design_rule = row.get("comment_body", "").strip()
             test_code = row.get("generated_test", "").strip()
@@ -118,7 +120,7 @@ def evaluate_file(input_path: Path, output_path: Path):
 
             score = scores.get("semantic_alignment_score", "?")
             print(f"  [{i}/{len(to_eval)}] semantic={score}  {design_rule[:60]!r}")
-            time.sleep(1)
+            time.sleep(4)
 
     print(f"Done. Results written to {output_path}\n")
 
@@ -140,12 +142,8 @@ def _print_summary(path: Path):
         nums = [float(v) for v in vals if v not in ("", None)]
         return f"{sum(nums)/len(nums):.2f}" if nums else "N/A"
 
-    syntactic = sum(1 for r in generated if str(r.get("syntactic_validity", "")).lower() == "true")
-    archunit = sum(1 for r in generated if str(r.get("correct_archunit_usage", "")).lower() == "true")
     aligned = sum(1 for r in generated if r.get("semantic_alignment_score", "0") not in ("0", "", None))
-
     sem_scores = [r.get("semantic_alignment_score", "") for r in generated]
-    vio_scores = [r.get("violation_detection_potential", "") for r in generated]
 
     approach = rows[0].get("approach", path.stem) if rows else path.stem
     model = rows[0].get("model", "?") if rows else "?"
@@ -158,11 +156,8 @@ def _print_summary(path: Path):
     print(f"  NO_ARCHITECTURAL_TEST    : {no_test}  ({pct(no_test, total)})")
     print(f"  Tests generated          : {len(generated)}  ({pct(len(generated), total)})")
     print()
-    print(f"  Syntactic validity       : {pct(syntactic, len(generated))}")
-    print(f"  Correct ArchUnit usage   : {pct(archunit, len(generated))}")
     print(f"  Semantic alignment ≥1   : {pct(aligned, len(generated))}")
     print(f"  Avg semantic score       : {avg(sem_scores)}  (0-2)")
-    print(f"  Avg violation detection  : {avg(vio_scores)}  (0-2)")
     print()
 
 

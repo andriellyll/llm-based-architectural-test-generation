@@ -358,6 +358,11 @@ class DeepInfraLLMClient(_OpenAICompatLLMClient):
     _BASE_URL = "https://api.deepinfra.com/v1/openai"
 
 
+class DeepSeekLLMClient(_OpenAICompatLLMClient):
+    """OpenAI-compatible client for DeepSeek API (api.deepseek.com)."""
+    _BASE_URL = "https://api.deepseek.com/v1"
+
+
 # ---------------------------------------------------------------------------
 # Factory
 # ---------------------------------------------------------------------------
@@ -392,6 +397,11 @@ def make_client() -> LLMClient:
         if not config.DEEPINFRA_API_KEY:
             raise ValueError("DEEPINFRA_API_KEY is not set in .env")
         return DeepInfraLLMClient(api_key=config.DEEPINFRA_API_KEY)
+
+    if provider == "deepseek":
+        if not config.DEEPSEEK_API_KEY:
+            raise ValueError("DEEPSEEK_API_KEY is not set in .env")
+        return DeepSeekLLMClient(api_key=config.DEEPSEEK_API_KEY)
 
     if not config.MISTRAL_API_KEY:
         raise ValueError("MISTRAL_API_KEY is not set in .env")

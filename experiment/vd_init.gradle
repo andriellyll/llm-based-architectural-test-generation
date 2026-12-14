@@ -1,0 +1,66 @@
+// Gradle init script used by violation_detection.py to build old project snapshots.
+// JCenter was shut down, so some build-script dependencies of 2019-2022 builds are no
+// longer resolvable: add a mirror that still serves them and bump versions that only
+// existed on JCenter to the nearest version on Maven Central.
+
+def patchRepos = { RepositoryHandler repos ->
+    repos.mavenCentral()
+    repos.gradlePluginPortal()
+    repos.maven { url 'https://groovy.jfrog.io/artifactory/libs-release' }
+}
+
+def patchVersions = { ConfigurationContainer configs ->
+    configs.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'nu.studer' && details.requested.name == 'java-ordered-properties') {
+                details.useVersion '1.0.4'
+            }
+        }
+    }
+}
+
+allprojects {
+    buildscript {
+        patchRepos(repositories)
+        patchVersions(configurations)
+    }
+}
+
+// `vdClasspath -Dvd.cpfile=<file>`: writes the module's compile classpath (dependency jars;
+// for Android, the classes jars of AARs) so generated tests can reference dependency types
+allprojects {
+    task vdClasspath {
+        doLast {
+            def conf = ['debugCompileClasspath', 'compileClasspath']
+                    .collect { configurations.findByName(it) }.find { it != null }
+            def files = [] as LinkedHashSet
+            if (conf) {
+                ['android-classes-jar', 'android-classes', 'jar'].each { type ->
+                    try {
+                        files.addAll(conf.incoming.artifactView {
+                            lenient(true)
+                            attributes { it.attribute(Attribute.of('artifactType', String), type) }
+                        }.files.files)
+                    } catch (ignored) { }
+                }
+            }
+            new File(System.getProperty('vd.cpfile')).text = files.findAll { it.exists() }.join('\n')
+        }
+    }
+}
+
+// -Dvd.substitute=group:artifact=version;... : SNAPSHOT/pre-release dependencies that are
+// no longer published, replaced by the nearest release (computed by violation_detection.py)
+def substitutes = (System.getProperty('vd.substitute') ?: '').tokenize(';').collectEntries {
+    def (ga, v) = it.tokenize('='); [(ga): v]
+}
+if (substitutes) {
+    allprojects {
+        configurations.all {
+            resolutionStrategy.eachDependency { details ->
+                def v = substitutes["${details.requested.group}:${details.requested.name}"]
+                if (v) details.useVersion v
+            }
+        }
+    }
+}

@@ -255,52 +255,56 @@ Only if the comment contains absolutely no structural design information (e.g., 
 
 def get_evaluation_prompt(rule, test_code):
     return f"""
-Evaluate the following generated ArchUnit test.
+You are a strict evaluator assessing whether a generated ArchUnit test correctly represents an architectural rule expressed in a code review comment.
 
-Architectural Rule (natural language):
+Architectural Rule (code review comment):
 "{rule}"
 
-Generated Test:
+Generated ArchUnit Test:
 ```java
 {test_code}
 ```
 
-Evaluation Criteria:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCORING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. syntactic_validity (true/false)
+  2 — Clearly represents the rule
+      The test verifies the correct type of constraint (dependency, package placement,
+      inheritance, annotation, etc.) with the right direction, scope, and entities.
+      Minor simplifications are acceptable if the essence is intact.
 
-* Is the test valid Java syntax?
-* Ignore missing imports unless they break structure.
+  1 — Partially represents the rule
+      The test genuinely attempts to encode the rule but is materially incomplete:
+        - The comment implies two constraints and the test captures only one.
+        - The scope is substantially too wide or too narrow.
+      A test that only superficially resembles the rule (shares vocabulary but checks
+      the wrong thing) does NOT qualify for 1 — give it 0.
 
-2. correct_archunit_usage (true/false)
+  0 — Does not represent the rule
+      Use this score liberally. Examples that deserve 0:
+        - The test checks a completely different type of constraint than the rule.
+        - The test is a generic boilerplate that does not encode the specific rule.
+        - The test checks the opposite direction of the constraint (e.g., checks A→B when the rule is about B→A).
+        - The test mentions the same classes or packages as the comment but verifies
+          something unrelated to what was asked.
+      Score 0 is the correct default when alignment is unclear or ambiguous.
 
-* Are ArchUnit APIs used correctly?
-* Are classes, layers, or dependencies expressed using valid ArchUnit constructs?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-3. semantic_alignment_score (0-2)
-   0 = The test does not represent the rule.
-   1 = The test partially represents the rule but is incomplete, overly broad, or imprecise.
-   2 = The test clearly and correctly represents the rule.
-
-4. violation_detection_potential (0-2)
-   0 = The test would not fail if the rule were violated.
-   1 = The test might fail in some violation scenarios but lacks robustness.
-   2 = The test would reliably fail if the rule were violated.
-
-Important:
-
-* Be strict.
-* If unsure, prefer the lower score.
-* Do not justify excessively.
-* Return ONLY valid JSON.
+* Evaluate ONLY semantic alignment — whether the test represents the rule.
+* Do NOT penalize for syntax errors, compilation issues, or incorrect ArchUnit API usage.
+* Do NOT penalize for generic package names such as com.example (the model had no access to the real codebase).
+* Do NOT evaluate whether you agree with the architectural rule itself.
+* When in doubt, give the lower score. A lenient score is a worse error than a strict one.
+* Score 0 is expected to be common — many generated tests miss the rule entirely.
 
 Return ONLY valid JSON in this format:
 
 {{
-"syntactic_validity": true/false,
-"correct_archunit_usage": true/false,
-"semantic_alignment_score": 0-2,
-"violation_detection_potential": 0-2,
-"explanation": "technical explanation (max 3 sentences)"
+"semantic_alignment_score": 0,
+"explanation": "one or two sentences explaining the score"
 }}
 """

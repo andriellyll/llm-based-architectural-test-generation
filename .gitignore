@@ -204,4 +204,31 @@ cython_debug/
 # Marimo
 marimo/_static/
 marimo/_lsp/
+
+# ── Project-specific ──────────────────────────────────────────────────────────
+
+# Large data files — hosted on Zenodo (see README for download link)
+data/
+dataset_collection/*.csv
+sampling/*.csv
+sampling/*.npy
+sampling/results_test/
+results/
+
+# Keep experiment/lib JARs (specific versions matter for reproducibility)
+!experiment/lib/
+
+# Scratch / temp
+scratch_out.txt
+tmp-validate-prompt/
+test_deepseek.py
+test_syntax_tool.py
+AEKeyDisplayNameImplementationTest.java
+"[new] valid_tests_for_violation_detection.csv"
+"analysis_manual_eval copy.ipynb"
+
+# Local tool configs
+.mcp.json
+.claude/
+.env
 __marimo__/
