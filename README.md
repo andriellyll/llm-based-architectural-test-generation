@@ -3,7 +3,7 @@
 Replication package for the master's thesis:
 
 > **Generating Architectural Tests from Code Review Comments Using Large Language Models**  
-> Andrielly Lucena — Universidade Federal de Pernambuco (UFPE), 2026
+> Andrielly Lucena — Universidade Federal de Campina Grande (UFCG), 2026
 
 ---
 
@@ -185,7 +185,7 @@ Open and run the notebooks in order:
 @mastersthesis{lucena2026llm,
   author  = {Lucena, Andrielly},
   title   = {Generating Architectural Tests from Code Review Comments Using Large Language Models},
-  school  = {Universidade Federal de Pernambuco},
+  school  = {Universidade Federal de Campina Grande},
   year    = {2026},
 }
 ```
